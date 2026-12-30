@@ -61,12 +61,11 @@ public class MatchingController {
     }
 
     /**
-     * So số lượng đủ/thiếu từng nguyên liệu của 1 công thức với tủ lạnh người dùng đang đăng nhập —
-     * dùng cho màn Chi tiết công thức (vào thẳng từ Tìm kiếm/link, không chỉ từ Gợi ý) và màn xác
-     * nhận "Đã nấu xong" (tự điền số lượng sắp trừ kho).
+     * Cho biết từng nguyên liệu của 1 công thức còn nhiều, sắp hết hay không có trong tủ lạnh của
+     * người dùng đang đăng nhập.
      *
      * @param id id công thức cần kiểm tra
-     * @return so sánh đủ/thiếu cho từng nguyên liệu của công thức
+     * @return mức còn lại của từng nguyên liệu của công thức
      * @throws com.dishcover.common.exception.ResourceNotFoundException nếu không tìm thấy công thức
      */
     @GetMapping("/recipes/{id}/availability")

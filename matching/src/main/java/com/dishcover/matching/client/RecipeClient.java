@@ -72,8 +72,7 @@ public class RecipeClient {
     }
 
     /**
-     * Lấy chi tiết 1 công thức theo id — dùng cho endpoint availability (so số lượng đủ/thiếu nguyên
-     * liệu), khác {@link #getAllRecipesWithIngredients} vốn lấy toàn bộ để chấm điểm gợi ý.
+     * Lấy chi tiết 1 công thức theo id — dùng cho endpoint availability, khác {@link #getAllRecipesWithIngredients} vốn lấy toàn bộ để chấm điểm gợi ý.
      *
      * @param id id công thức bên Recipe Service
      * @return chi tiết công thức

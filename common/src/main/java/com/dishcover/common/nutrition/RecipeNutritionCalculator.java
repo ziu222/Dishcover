@@ -7,9 +7,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Tính calo/macro mỗi khẩu phần từ danh sách nguyên liệu 1 công thức — dùng chung cho Recipe
- * Service (tính lúc ghi, lưu vào document — CLAUDE.md phần "hạ tầng dùng chung"), và tái dùng ở
- * Matching Service (so số lượng đủ/thiếu) qua {@link UnitConverter} riêng.
+ * Tính calo/macro mỗi khẩu phần từ danh sách nguyên liệu 1 công thức — Recipe Service
+ * gọi lúc ghi và lưu kết quả vào document.
  *
  * <p>Công thức chuẩn: {@code calo = (gram/100) * calo_per_100g}, cộng dồn mọi nguyên liệu rồi chia
  * số khẩu phần. Không tính được 1 nguyên liệu (unit lạ, nguyên liệu ngoài catalog) → bỏ qua đóng góp

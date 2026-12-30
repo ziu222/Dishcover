@@ -21,7 +21,6 @@ import org.springframework.web.client.RestClient;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -242,6 +241,32 @@ class MatchingServiceTest {
         recipeServer.verify(); // không expect lời gọi nào
     }
 
+    /** Sắp hết vẫn nấu được nên tính là có; đã hết thì tính là thiếu. */
+    @Test
+    void suggestTreatsLowAsAvailable() {
+        MatchingService service = buildService();
+        inventoryServer.expect(requestTo("http://inventory/inventory/items"))
+                .andRespond(withSuccess("""
+                        [{"normalizedName":"trung ga","status":"FRESH","level":"LOW"},
+                         {"normalizedName":"ca chua","status":"USED","level":"OUT"}]
+                        """, MediaType.APPLICATION_JSON));
+        userServer.expect(requestTo("http://user/users/me/dietary-preferences"))
+                .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
+        userServer.expect(requestTo("http://user/users/me/calorie-goal"))
+                .andRespond(withSuccess("", MediaType.APPLICATION_JSON));
+        recipeServer.expect(requestTo(RECIPES_URL))
+                .andRespond(withSuccess("""
+                        {"content":[{"id":"r1","ingredients":[
+                          {"name":"Trứng gà","normalizedName":"trung ga","essential":true,"weight":1.0},
+                          {"name":"Cà chua","normalizedName":"ca chua","essential":true,"weight":1.0}]}],"last":true}
+                        """, MediaType.APPLICATION_JSON));
+
+        RecipeMatchResponse result = service.suggest(BEARER, 5).get(0);
+
+        assertEquals(List.of("Trứng gà"), result.matchedIngredients());
+        assertEquals(List.of("Cà chua"), result.missingIngredients());
+    }
+
     @Test
     void suggestRanksRecipeMatchingTagPreferenceHigher() {
         MatchingService service = buildService();
@@ -284,47 +309,33 @@ class MatchingServiceTest {
     }
 
     @Test
-    void availabilityComparesQuantityAgainstInventory() {
+    void availabilityReturnsLevels() {
         MatchingService service = buildService();
-
         recipeServer.expect(requestTo("http://recipe/recipes/r1"))
                 .andRespond(withSuccess("""
                         {"id":"r1","name":"Món test","slug":"mon-test","imageUrl":null,
                          "ingredients":[
-                           {"name":"Trứng gà","normalizedName":"trung ga","amount":300,"unit":"g","essential":true,"weight":1.0},
-                           {"name":"Cà chua","normalizedName":"ca chua","amount":500,"unit":"g","essential":true,"weight":1.0},
-                           {"name":"Muối","normalizedName":"muoi","amount":10,"unit":"g","essential":false,"weight":0.3},
-                           {"name":"Hành lá","normalizedName":"hanh la","amount":1,"unit":"nhánh","essential":false,"weight":0.3}
+                           {"name":"Trứng gà","normalizedName":"trung ga","amount":3,"unit":"quả","essential":true,"weight":1.0},
+                           {"name":"Cà chua","normalizedName":"ca chua","essential":true,"weight":1.0},
+                           {"name":"Muối","normalizedName":"muoi","essential":false,"weight":0.3},
+                           {"name":"Hành lá","normalizedName":"hanh la","essential":false,"weight":0.3},
+                           {"name":"Tỏi","normalizedName":"toi","essential":false,"weight":0.3}
                          ]}
                         """, MediaType.APPLICATION_JSON));
-
         inventoryServer.expect(requestTo("http://inventory/inventory/items"))
                 .andExpect(header("Authorization", BEARER))
                 .andRespond(withSuccess("""
-                        [{"id":1,"normalizedName":"trung ga","quantity":200,"unit":"g","status":"FRESH"},
-                         {"id":2,"normalizedName":"muoi","quantity":50,"unit":"g","status":"FRESH"},
-                         {"id":3,"normalizedName":"hanh la","quantity":2,"unit":"nhánh","status":"FRESH"}]
+                        [{"id":1,"normalizedName":"trung ga","status":"FRESH","level":"PLENTY"},
+                         {"id":2,"normalizedName":"ca chua","status":"EXPIRING_SOON","level":"LOW"},
+                         {"id":3,"normalizedName":"muoi","status":"USED","level":"OUT"},
+                         {"id":4,"normalizedName":"hanh la","status":"EXPIRED","level":"PLENTY"}]
                         """, MediaType.APPLICATION_JSON));
 
         RecipeAvailabilityResponse result = service.checkAvailability("r1", BEARER);
 
-        assertEquals("r1", result.recipeId());
-        Map<String, IngredientAvailabilityResponse> byName = result.ingredients().stream()
-                .collect(java.util.stream.Collectors.toMap(IngredientAvailabilityResponse::normalizedName, i -> i));
-
-        assertEquals("PARTIAL", byName.get("trung ga").status()); // cần 300g, có 200g
-        assertEquals(100.0, byName.get("trung ga").shortfallAmount(), 1e-9);
-
-        assertEquals("MISSING", byName.get("ca chua").status()); // không có trong tủ lạnh
-        assertEquals(500.0, byName.get("ca chua").shortfallAmount(), 1e-9);
-
-        assertEquals("SUFFICIENT", byName.get("muoi").status()); // cần 10g, có 50g
-        assertEquals(0, byName.get("hanh la").availableGrams(), 1e-9); // "nhánh" không có unitToGram -> gram=0
-        // catalog fixture (IngredientEntry.basic) không có unitToGram cho "nhánh" -> không quy đổi được lượng cần,
-        // nhưng lô hành lá vẫn tồn tại trong tủ lạnh -> UNKNOWN (khác MISSING)
-        assertEquals("UNKNOWN", byName.get("hanh la").status());
-
-        recipeServer.verify();
-        inventoryServer.verify();
+        assertEquals(List.of("PLENTY", "LOW", "OUT", "OUT", "OUT"),
+                result.ingredients().stream().map(IngredientAvailabilityResponse::level).toList());
+        assertEquals(3.0, result.ingredients().get(0).neededAmount());
+        assertEquals("quả", result.ingredients().get(0).neededUnit());
     }
 }
