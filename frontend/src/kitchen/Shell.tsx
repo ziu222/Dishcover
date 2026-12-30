@@ -78,7 +78,7 @@ function Frame() {
                       <span className="tab-icon">
                         <Icon weight={isActive ? 'fill' : 'regular'} />
                         {path === '/di-cho' && left > 0 && (
-                          <b key={left} aria-label={'còn ' + left + ' thứ cần mua'}>
+                          <b key={left} aria-label={'còn ' + left + ' thứ phải mua'}>
                             {left}
                           </b>
                         )}

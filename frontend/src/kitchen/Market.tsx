@@ -11,8 +11,18 @@ import {
   Plus,
   ShareNetwork,
   Trash,
+  type Icon,
 } from '@phosphor-icons/react'
-import { keyOf, stockKey, food, type Food, type Line, type ListItem } from './model'
+import {
+  keyOf,
+  kindOf,
+  stockKey,
+  food,
+  type Food,
+  type Kind,
+  type Line,
+  type ListItem,
+} from './model'
 import { load, useKitchen } from './store'
 import { Notice, Sheet } from './ui'
 import './market.css'
@@ -26,38 +36,53 @@ const stores = [
   ['Co.op Online', 'https://cooponline.vn/?s='],
   ['MM Mega Market', 'https://mmpro.vn/catalogsearch/result/?q='],
 ]
+const kinds: [Kind, string, string, Icon][] = [
+  ['must', 'Phải mua', '', Basket],
+  ['extra', 'Nên mua thêm', 'Thiếu những thứ này vẫn nấu được.', Plus],
+  ['low', 'Sắp hết, kiểm tra lại', 'Nhà còn một ít. Xem có đủ dùng không.', House],
+]
 function Checklist({
   list,
   toggle,
+  keep,
   remove,
 }: {
   list: Line[]
   toggle: (i: number) => void
+  keep?: (i: number) => void
   remove?: (i: number) => void
 }) {
   const [open, set] = useState(-1)
   return (
     <>
-      {[false, true].map((review) => {
-        const rows = list.filter((l) => l.review === review)
+      {kinds.map(([kind, title, note, Icon]) => {
+        const rows = list.filter((l) => kindOf(l) === kind)
         if (!rows.length) return null
         return (
-          <section className="group-block" key={String(review)}>
+          <section className="group-block" key={kind}>
             <h2>
-              {review ? <House weight="duotone" /> : <Basket weight="duotone" />}
-              {review ? 'Xem lại ở nhà' : 'Cần mua'}{' '}
+              <Icon weight="duotone" />
+              {title}{' '}
               <small>
                 {rows.filter((l) => l.checked).length}/{rows.length}
               </small>
             </h2>
+            {note && <p>{note}</p>}
             <div className="paper">
               {rows.map((l) => {
                 const i = list.indexOf(l)
+                const ask = keep && kind === 'low' && !l.checked
                 return (
                   <div className="market-row" key={l.name}>
                     <div className="between">
                       <label>
-                        <input type="checkbox" checked={!!l.checked} onChange={() => toggle(i)} />
+                        {!ask && (
+                          <input
+                            type="checkbox"
+                            checked={!!l.checked}
+                            onChange={() => toggle(i)}
+                          />
+                        )}
                         <span>
                           <strong>{l.name}</strong>
                           {l.sources.map((s) => (
@@ -76,6 +101,16 @@ function Checklist({
                         </button>
                       )}
                     </div>
+                    {ask && (
+                      <div className="ask" role="group" aria-label={l.name}>
+                        <button className="outline" onClick={() => keep(i)}>
+                          Nhà còn đủ
+                        </button>
+                        <button className="outline" onClick={() => toggle(i)}>
+                          Đã mua
+                        </button>
+                      </div>
+                    )}
                     {remove && open === i && (
                       <div className="stores">
                         <strong>Tìm mua</strong>
@@ -115,10 +150,11 @@ function Checklist({
 function Share({ list, close }: { list: Line[]; close: () => void }) {
   const [message, set] = useState('')
   const [link] = useState(() => {
-    const rows = list.map(({ name, sources, review, checked }) => ({
+    const rows = list.map(({ name, sources, review, low, checked }) => ({
       name,
       sources,
       review,
+      low,
       checked,
     }))
     return (
@@ -161,15 +197,17 @@ export function Market() {
   const { list } = book
   const [sharing, setSharing] = useState(false)
   const [name, type] = useState('')
-  const left = list.filter((l) => !l.checked && !l.review).length
+  const must = list.filter((l) => !l.review)
+  const left = must.filter((l) => !l.checked).length
   const got = list.filter((l) => l.checked).length
   const duplicate = list.some((l) => keyOf(name) === keyOf(l.name))
-  function toggle(i: number) {
+  function toggle(i: number, enough = false) {
     const row = { ...list[i] },
       now = stock[stockKey(row.name)]
     const mark = (f: Food) => f.level + ' ' + f.expiry
     if (!row.checked) {
-      const bought = food(now?.name || row.name)
+      const bought: Food =
+        enough && now ? { ...now, level: 'plenty' } : food(now?.name || row.name)
       // Chưa đọc được tủ lạnh thì không biết trước đó có gì, nên bỏ tick sẽ không hoàn lại.
       const known = !pantry.loading && !pantry.error
       row.before = known ? now : undefined
@@ -231,7 +269,7 @@ export function Market() {
             Đi chợ <em>mua gì?</em>
           </h1>
           <p>
-            Danh sách đang trống. Thêm nguyên liệu bên dưới hoặc chốt bữa tối để xem những thứ còn
+            Danh sách đang trống. Thêm nguyên liệu bên dưới hoặc chọn bữa tối để xem những thứ còn
             thiếu.
           </p>
           {addLine}
@@ -242,7 +280,7 @@ export function Market() {
       </section>
     )
   const done = (
-    <button className="primary" disabled={!got} onClick={finish}>
+    <button className="primary" disabled={!got && !!left} onClick={finish}>
       <Check />
       Đi chợ xong
     </button>
@@ -262,29 +300,32 @@ export function Market() {
           <h2 aria-live="polite">
             {left ? (
               <>
-                Còn <em>{left} thứ</em> cần mua
+                Còn <em>{left} thứ</em> phải mua
               </>
-            ) : got === list.length ? (
-              'Đã mua đủ rồi!'
             ) : (
-              'Chỉ còn đồ cần xem lại'
+              'Đã đủ đồ chính!'
             )}
           </h2>
-          <p>
-            {got} / {list.length} thứ đã về nhà
-          </p>
-          <div className="progress" aria-hidden="true">
-            <i style={{ transform: `scaleX(${got / list.length})` }} />
-          </div>
+          {must.length > 0 && (
+            <>
+              <p>
+                Đã mua {must.length - left} / {must.length}
+              </p>
+              <div className="progress" aria-hidden="true">
+                <i style={{ transform: `scaleX(${1 - left / must.length})` }} />
+              </div>
+            </>
+          )}
           <div className="desktop-only">{done}</div>
         </div>
       </aside>
       <section className="market-list">
-        <p>Chỉ đánh dấu khi đồ đã về đến nhà.</p>
+        <p>Tick món đã mua, Larder tự thêm vào Tủ lạnh.</p>
         {addLine}
         <Checklist
           list={list}
           toggle={toggle}
+          keep={(i) => toggle(i, true)}
           remove={(i) => patch({ list: list.filter((_, j) => j !== i) })}
         />
         <div className="actions mobile-only">{done}</div>
