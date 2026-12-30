@@ -39,6 +39,8 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
             "me", Set.of("me"),
             "gluten", Set.of("gluten"),
             "hat", Set.of("hat"));
+    private static final Set<String> VEGETARIAN_VALUES = Set.of("chay", "an chay");
+    private static final String VEGAN_VALUE = "thuan chay";
 
     /** Một mục người dùng đã khai, đúng cặp type/value mà User Service lưu. */
     public record Preference(String type, String value) {
@@ -52,17 +54,23 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
         Set<String> groups = new HashSet<>();
         Set<String> ingredients = new HashSet<>();
         List<String> unrecognized = new ArrayList<>();
+        boolean vegetarian = false;
+        boolean vegan = false;
 
         for (Preference p : preferences) {
             if (!isRecognized(p.type(), p.value(), catalog)) {
                 unrecognized.add(p.value());
                 continue;
             }
+            String value = normalize(p.value());
             if ("ALLERGY".equals(p.type())) {
-                addAllergy(normalize(p.value()), catalog, groups, ingredients);
+                addAllergy(value, catalog, groups, ingredients);
+            } else if ("DIET".equals(p.type())) {
+                vegetarian = true;
+                vegan |= VEGAN_VALUE.equals(value);
             }
         }
-        return new DietProfile(Set.copyOf(groups), Set.copyOf(ingredients), false, false,
+        return new DietProfile(Set.copyOf(groups), Set.copyOf(ingredients), vegetarian, vegan,
                 false, List.copyOf(unrecognized));
     }
 
@@ -71,6 +79,7 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
         String v = normalize(value);
         return switch (type) {
             case "ALLERGY" -> ALLERGY_GROUPS.containsKey(v) || catalog.lookup(v).isPresent();
+            case "DIET" -> VEGETARIAN_VALUES.contains(v) || VEGAN_VALUE.equals(v);
             default -> true;
         };
     }

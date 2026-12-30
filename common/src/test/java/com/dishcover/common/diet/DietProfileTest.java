@@ -47,6 +47,22 @@ class DietProfileTest {
     }
 
     @Test
+    void vegetarianAndVeganDiets() {
+        for (String value : List.of("Chay", "Ăn chay")) {
+            assertTrue(profile("DIET", value).vegetarian(), value);
+            assertFalse(profile("DIET", value).vegan(), value);
+        }
+        assertTrue(profile("DIET", "Thuần chay").vegetarian());
+        assertTrue(profile("DIET", "Thuần chay").vegan());
+    }
+
+    @Test
+    void unknownDietIsReportedNotIgnored() {
+        assertEquals(List.of("keto"), profile("DIET", "keto").unrecognized());
+        assertFalse(DietProfile.isRecognized("DIET", "keto", catalog));
+    }
+
+    @Test
     void otherPreferenceTypesAreIgnored() {
         assertTrue(DietProfile.isRecognized("HOUSEHOLD_SIZE", "2 người", catalog));
         assertEquals(new DietProfile(Set.of(), Set.of(), false, false, false, List.of()),
