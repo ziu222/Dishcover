@@ -91,6 +91,11 @@ class IngredientCatalogTest {
     }
 
     @Test
+    void foodsMadeWithFishSauceBelongToFishGroup() {
+        assertGroups(Map.of("cha lua", Set.of("ca"), "kim chi", Set.of("ca", "hai_san")));
+    }
+
+    @Test
     void lookupUnknownReturnsEmpty() {
         assertTrue(catalog.lookup("nguyên liệu không tồn tại xyz").isEmpty());
     }
