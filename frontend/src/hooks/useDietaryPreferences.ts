@@ -28,7 +28,8 @@ export function useDietaryPreferences() {
 
   const add = useCallback(async (type: DietaryType, value: string) => {
     const created = await api<DietaryPreference>(BASE, { method: 'POST', body: { type, value } })
-    setState((s) => ({ ...s, items: [...s.items, created] }))
+    // Thêm lại mục đã có thì server trả đúng mục cũ
+    setState((s) => ({ ...s, items: [...s.items.filter((i) => i.id !== created.id), created] }))
   }, [])
 
   const remove = useCallback(async (id: number) => {

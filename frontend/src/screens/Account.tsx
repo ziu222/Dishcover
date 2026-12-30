@@ -53,14 +53,19 @@ function AddPreferenceForm({
   const [error, setError] = useState<string | null>(null)
   const presets = type === 'ALLERGY' ? ALLERGY_PRESETS : DIET_PRESETS
 
+  function switchType(next: DietaryType) {
+    setType(next)
+    setValue('')
+    setError(null)
+  }
+
   async function submit(e: FormEvent) {
     e.preventDefault()
-    const trimmed = value.trim()
-    if (!trimmed || saving) return
+    if (!value || saving) return
     setSaving(true)
     setError(null)
     try {
-      await onAdd(type, trimmed)
+      await onAdd(type, value)
       setValue('')
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Thêm thất bại, thử lại.')
@@ -72,10 +77,10 @@ function AddPreferenceForm({
   return (
     <form onSubmit={submit} className="rounded-card border border-line-soft bg-white p-5">
       <div className="mb-3 flex gap-2">
-        <Chip active={type === 'ALLERGY'} onClick={() => setType('ALLERGY')}>
+        <Chip active={type === 'ALLERGY'} onClick={() => switchType('ALLERGY')}>
           Dị ứng
         </Chip>
-        <Chip active={type === 'DIET'} onClick={() => setType('DIET')}>
+        <Chip active={type === 'DIET'} onClick={() => switchType('DIET')}>
           Chế độ ăn
         </Chip>
       </div>
@@ -86,6 +91,7 @@ function AddPreferenceForm({
             key={p}
             type="button"
             onClick={() => setValue(p)}
+            aria-pressed={value === p}
             className={cn(
               'rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors',
               value === p
@@ -98,19 +104,10 @@ function AddPreferenceForm({
         ))}
       </div>
 
-      <div className="flex gap-2">
-        <input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder={type === 'ALLERGY' ? 'VD: hải sản' : 'VD: chay'}
-          maxLength={50}
-          className="w-full rounded-xl border border-line bg-card px-4 py-2.5 text-[15px] text-ink placeholder:text-mist outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
-        />
-        <Button type="submit" loading={saving} disabled={!value.trim()}>
-          <Plus weight="bold" className="size-4" />
-          Thêm
-        </Button>
-      </div>
+      <Button type="submit" loading={saving} disabled={!value}>
+        <Plus weight="bold" className="size-4" />
+        Thêm
+      </Button>
       {error && <p className="mt-2 text-xs text-expired">{error}</p>}
     </form>
   )
