@@ -230,6 +230,15 @@ class AuthFlowIntegrationTest {
     }
 
     @Test
+    void fishSauceExceptionAccepted() throws Exception {
+        String token = register("fish-sauce@b.com", "secret1");
+        addPreference(token, "ALLERGY_EXCEPTION", "nước mắm, dầu hào").andExpect(status().isCreated());
+        addPreference(token, "ALLERGY_EXCEPTION", "tôm")
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("UNKNOWN_DIET_VALUE"));
+    }
+
+    @Test
     void badTypeRejectedByValidation() throws Exception {
         String token = register("bad@b.com", "secret1");
         mvc.perform(post("/users/me/dietary-preferences")
