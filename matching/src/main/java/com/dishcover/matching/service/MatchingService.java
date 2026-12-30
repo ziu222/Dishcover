@@ -219,7 +219,11 @@ public class MatchingService {
                 .map(RecipeIngredientDto::name)
                 .toList();
         return new RecipeMatchResponse(recipe.id(), recipe.name(), recipe.slug(), score,
-                matched, missing, recipe.imageUrl());
+                matched, missing, recipe.imageUrl(), ingredientNames(recipe), recipe.dietaryFlags());
+    }
+
+    private static List<String> ingredientNames(RecipeDetailDto recipe) {
+        return recipe.ingredients().stream().map(RecipeIngredientDto::normalizedName).toList();
     }
 
     private int clamp(Integer topN) {

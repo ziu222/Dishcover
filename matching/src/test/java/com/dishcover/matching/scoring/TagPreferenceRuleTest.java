@@ -14,7 +14,7 @@ class TagPreferenceRuleTest {
     private final TagPreferenceRule rule = new TagPreferenceRule();
 
     private RecipeDetailDto recipeWithTags(List<String> tags) {
-        return new RecipeDetailDto("id", "n", "s", null, List.of(), null, tags);
+        return new RecipeDetailDto("id", "n", "s", null, List.of(), null, tags, null);
     }
 
     private MatchingContext ctx(Set<String> preferredTags) {
