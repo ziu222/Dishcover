@@ -202,6 +202,67 @@ class HybridRetrieverTest {
         assertEquals(List.of("trung ga", "ca chua"), result.get(0).matchedIngredients());
     }
 
+    private void userDeclared(String type, String value) {
+        when(userClient.getDietaryPreferences(anyString())).thenReturn(List.of(
+                new DietaryPreferenceDto(1L, type, value)));
+    }
+
+    private static RecipeMatchDto matchWith(List<String> ingredientNames) {
+        return new RecipeMatchDto("r1", "Salad", "salad", 0.8, List.of(), List.of("Phô mai dê"), null,
+                ingredientNames, null);
+    }
+
+    @Test
+    void usesNormalizedNameNotDisplayName() {
+        when(recipeClient.searchByCategory(anyString())).thenReturn(List.of(new RecipeDetailDto("r9", "Gỏi", "goi",
+                List.of(new RecipeIngredientDto("Tôm sú bóc vỏ", "tom")), null)));
+        userDeclared("ALLERGY", "Hải sản");
+
+        assertTrue(retriever.retrieve("Bearer x", "Gợi ý món dễ làm", List.of()).isEmpty());
+    }
+
+    @Test
+    void unknownIngredientBlockedInProactiveChannels() {
+        when(matchingClient.searchByIngredients(anyString(), any(), anyInt()))
+                .thenReturn(List.of(matchWith(List.of("goat cheese"))));
+        userDeclared("ALLERGY", "Sữa");
+
+        assertTrue(retriever.retrieve("Bearer x", "có rau", List.of("rau")).isEmpty());
+    }
+
+    @Test
+    void unknownIngredientWarnedWhenAskedByName() {
+        when(recipeClient.searchByName(anyString())).thenReturn(List.of(new RecipeDetailDto("r1", "Salad", "salad",
+                List.of(new RecipeIngredientDto("Phô mai dê", "goat cheese")), null)));
+        userDeclared("ALLERGY", "Sữa");
+
+        List<RetrievedRecipe> result = retriever.retrieve("Bearer x", "Salad làm sao?", List.of());
+
+        assertEquals(1, result.size());
+        assertEquals(List.of("nguyên liệu chưa xác định: goat cheese"), result.get(0).dietaryConflicts());
+    }
+
+    @Test
+    void vegetarianDietBlocksUnflaggedRecipe() {
+        when(recipeClient.searchByCategory(anyString())).thenReturn(List.of(
+                new RecipeDetailDto("r1", "Canh", "canh", List.of(new RecipeIngredientDto("Cà chua", "ca chua")), null),
+                new RecipeDetailDto("r2", "Canh chay", "canh-chay",
+                        List.of(new RecipeIngredientDto("Cà chua", "ca chua")), List.of("vegetarian"))));
+        userDeclared("DIET", "Chay");
+
+        assertEquals(List.of("r2"), retriever.retrieve("Bearer x", "Gợi ý món dễ làm", List.of())
+                .stream().map(RetrievedRecipe::recipeId).toList());
+    }
+
+    /** Matching bản cũ chưa trả ingredientNames -> không biết món có gì -> không an toàn. */
+    @Test
+    void oldMatchingResponseWithoutNamesIsUnsafeForAllergicUser() {
+        when(matchingClient.searchByIngredients(anyString(), any(), anyInt())).thenReturn(List.of(matchWith(null)));
+        userDeclared("ALLERGY", "Sữa");
+
+        assertTrue(retriever.retrieve("Bearer x", "có rau", List.of("rau")).isEmpty());
+    }
+
     @Test
     void mergedChannelsDedupeSameRecipeId() {
         when(matchingClient.searchByIngredients(anyString(), any(), anyInt())).thenReturn(List.of(

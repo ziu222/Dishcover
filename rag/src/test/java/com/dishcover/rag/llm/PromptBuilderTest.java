@@ -44,11 +44,11 @@ class PromptBuilderTest {
     void candidateWithDietaryConflictsRendersWarningMarker() {
         List<RetrievedRecipe> candidates = List.of(
                 new RetrievedRecipe("r1", "Phở bò", "pho-bo",
-                        List.of(), List.of("Nước mắm", "Thăn bò"), null, List.of("Nước mắm")));
+                        List.of(), List.of("Nước mắm", "Thăn bò"), null, List.of("Nước mắm", "không có nhãn ăn chay")));
 
         String prompt = builder.build("Dị ứng: hải sản", candidates, List.of(), "cho tôi công thức phở bò");
 
-        assertTrue(prompt.contains("⚠ LƯU Ý: chứa Nước mắm"));
+        assertTrue(prompt.contains("[⚠ LƯU Ý: Nước mắm, không có nhãn ăn chay — có thể không hợp đặc điểm ăn uống đã khai báo]"));
     }
 
     @Test
@@ -61,6 +61,6 @@ class PromptBuilderTest {
 
         // Rule 3 (văn bản tĩnh) LUÔN nhắc tới "⚠ LƯU Ý" như mô tả quy ước — chỉ kiểm tra marker
         // ĐỘNG gắn theo từng công thức cụ thể không xuất hiện khi không có xung đột.
-        assertTrue(!prompt.contains("⚠ LƯU Ý: chứa"));
+        assertTrue(!prompt.contains("[⚠ LƯU Ý:"));
     }
 }
