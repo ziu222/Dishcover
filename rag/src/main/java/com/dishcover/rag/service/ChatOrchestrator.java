@@ -1,5 +1,7 @@
 package com.dishcover.rag.service;
 
+import com.dishcover.common.diet.DietProfile;
+import com.dishcover.common.ingredient.IngredientCatalog;
 import com.dishcover.rag.client.DietaryPreferenceDto;
 import com.dishcover.rag.client.RagUserClient;
 import com.dishcover.rag.dto.ChatDtos.ChatRequest;
@@ -28,16 +30,19 @@ public class ChatOrchestrator {
     private final PromptBuilder promptBuilder;
     private final LlmGateway llmGateway;
     private final ConversationHistoryStore historyStore;
+    private final IngredientCatalog catalog;
 
     public ChatOrchestrator(IngredientExtractor ingredientExtractor, HybridRetriever hybridRetriever,
                              RagUserClient ragUserClient, PromptBuilder promptBuilder,
-                             LlmGateway llmGateway, ConversationHistoryStore historyStore) {
+                             LlmGateway llmGateway, ConversationHistoryStore historyStore,
+                             IngredientCatalog catalog) {
         this.ingredientExtractor = ingredientExtractor;
         this.hybridRetriever = hybridRetriever;
         this.ragUserClient = ragUserClient;
         this.promptBuilder = promptBuilder;
         this.llmGateway = llmGateway;
         this.historyStore = historyStore;
+        this.catalog = catalog;
     }
 
     /**
@@ -53,10 +58,21 @@ public class ChatOrchestrator {
      *         Service không xác nhận được dietary-preferences (fail-closed)
      */
     public ChatResponse handle(String bearerToken, ChatRequest request) {
+        List<DietaryPreferenceDto> prefs = ragUserClient.getDietaryPreferences(bearerToken);
+        String unrecognized = prefs.stream()
+                .filter(p -> !DietProfile.isRecognized(p.type(), p.value(), catalog))
+                .map(DietaryPreferenceDto::value)
+                .collect(Collectors.joining(", "));
+        if (!unrecognized.isEmpty()) {
+            return new ChatResponse("Hồ sơ ăn uống có mục mình chưa nhận ra: " + unrecognized
+                    + ". Bạn hãy xóa và chọn lại ở Tài khoản để mình gợi ý món an toàn nhé.",
+                    List.of(), false, List.of());
+        }
+
         List<String> ingredients = ingredientExtractor.extract(request.message());
         List<RetrievedRecipe> candidates = hybridRetriever.retrieve(bearerToken, request.message(), ingredients);
 
-        String dietaryText = formatDietaryText(ragUserClient.getDietaryPreferences(bearerToken));
+        String dietaryText = formatDietaryText(prefs);
         List<ConversationTurn> history = historyStore.recentTurns(request.conversationId());
 
         String prompt = promptBuilder.build(dietaryText, candidates, history, request.message());

@@ -1,5 +1,6 @@
 package com.dishcover.rag.service;
 
+import com.dishcover.common.ingredient.IngredientCatalog;
 import com.dishcover.rag.client.DietaryPreferenceDto;
 import com.dishcover.rag.client.RagUserClient;
 import com.dishcover.rag.dto.ChatDtos.ChatRequest;
@@ -36,7 +37,8 @@ class ChatOrchestratorTest {
     private final ConversationHistoryStore historyStore = Mockito.mock(ConversationHistoryStore.class);
 
     private final ChatOrchestrator orchestrator = new ChatOrchestrator(
-            extractor, retriever, userClient, promptBuilder, llmGateway, historyStore);
+            extractor, retriever, userClient, promptBuilder, llmGateway, historyStore,
+            IngredientCatalog.loadDefault());
 
     private final RetrievedRecipe candidate = new RetrievedRecipe(
             "r1", "Trứng chiên cà chua", "trung-chien-ca-chua",
@@ -60,6 +62,21 @@ class ChatOrchestratorTest {
         assertFalse(response.fallback());
         assertEquals("Nấu trứng chiên nhé", response.answer());
         assertEquals(List.of("r1"), response.sourceRecipeIds());
+    }
+
+    /** Không lọc được thì mọi món đều bị chặn — phải nói lý do thay vì để LLM trả lời "không có món". */
+    @Test
+    void unrecognizedDietValueAsksUserToFixProfileWithoutCallingLlm() {
+        when(userClient.getDietaryPreferences(anyString())).thenReturn(List.of(
+                new DietaryPreferenceDto(1L, "ALLERGY", "tôm càng xanh")));
+
+        ChatResponse response = orchestrator.handle(BEARER, new ChatRequest("có trứng nấu gì?", "c1"));
+
+        assertEquals("Hồ sơ ăn uống có mục mình chưa nhận ra: tôm càng xanh. "
+                + "Bạn hãy xóa và chọn lại ở Tài khoản để mình gợi ý món an toàn nhé.", response.answer());
+        assertTrue(response.sourceRecipeIds().isEmpty());
+        assertFalse(response.fallback());
+        Mockito.verifyNoInteractions(llmGateway);
     }
 
     @Test
