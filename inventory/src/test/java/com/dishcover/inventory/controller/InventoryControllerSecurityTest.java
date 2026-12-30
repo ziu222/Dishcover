@@ -16,6 +16,7 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -71,6 +72,26 @@ class InventoryControllerSecurityTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"items\":[{\"ingredientName\":\"Cà chua\",\"quantity\":1,\"unit\":\"quả\"}]}"))
                 .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void changeLevelsWithoutTokenReturns401() throws Exception {
+        mvc.perform(patch("/inventory/items/levels")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[{\"ingredientName\":\"Tỏi\",\"level\":\"OUT\"}]}"))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void changeLevelsRejectsUnknownLevelAndEmptyList() throws Exception {
+        mvc.perform(patch("/inventory/items/levels").header("Authorization", token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[{\"ingredientName\":\"Tỏi\",\"level\":\"HALF\"}]}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(patch("/inventory/items/levels").header("Authorization", token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"items\":[]}"))
+                .andExpect(status().isUnprocessableEntity());
     }
 
     /** Danh sách gợi ý tên nguyên liệu (autocomplete) cũng chỉ yêu cầu JWT hợp lệ, không public. */
