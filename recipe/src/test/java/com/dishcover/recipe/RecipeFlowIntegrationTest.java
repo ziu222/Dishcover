@@ -94,6 +94,7 @@ class RecipeFlowIntegrationTest {
                         "trung ga", recipe.get("ingredients").get(0).get("normalizedName").asText());
                 org.junit.jupiter.api.Assertions.assertEquals("scoring-test", recipe.get("tags").get(0).asText());
                 org.junit.jupiter.api.Assertions.assertFalse(recipe.has("steps"));
+                org.junit.jupiter.api.Assertions.assertTrue(recipe.has("dietaryFlags"));
                 return;
             }
         }

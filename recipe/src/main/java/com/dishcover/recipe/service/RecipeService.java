@@ -110,7 +110,7 @@ public class RecipeService {
      */
     public Page<RecipeScoringResponse> listWithIngredients(Pageable pageable) {
         return repo.findAll(pageable).map(r -> new RecipeScoringResponse(r.getId(), r.getName(), r.getSlug(),
-                r.getImageUrl(), toIngredients(r), toNutrition(r), r.getTags()));
+                r.getImageUrl(), toIngredients(r), toNutrition(r), r.getTags(), r.getDietaryFlags()));
     }
 
     /**
