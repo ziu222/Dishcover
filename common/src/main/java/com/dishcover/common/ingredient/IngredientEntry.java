@@ -14,6 +14,9 @@ import java.util.Map;
  * unitToGram: quy đổi CHỈ cho đơn vị ĐẾM riêng của nguyên liệu này (VD "quả"→50g cho trứng gà) —
  * null/rỗng nếu nguyên liệu không dùng đơn vị đếm. Đơn vị đo lường chung (g/kg/ml/muỗng...) quy đổi
  * ở {@link com.dishcover.common.nutrition.UnitConverter}, không lặp lại ở đây.
+ *
+ * <p>allergenGroups: mọi nhóm dị ứng của nguyên liệu, không bao giờ null. Thực phẩm chế biến có thể
+ * thuộc nhiều nhóm (VD Mì trứng: gluten, trung).
  */
 public record IngredientEntry(
         String canonicalName,
@@ -21,7 +24,7 @@ public record IngredientEntry(
         List<String> aliases,
         String category,
         Integer shelfLifeDays,
-        String allergenGroup,
+        List<String> allergenGroups,
         Double caloriesPer100g,
         Double proteinPer100g,
         Double carbPer100g,
@@ -29,10 +32,14 @@ public record IngredientEntry(
         String defaultState,
         Map<String, Double> unitToGram
 ) {
+    public IngredientEntry {
+        allergenGroups = allergenGroups == null ? List.of() : List.copyOf(allergenGroups);
+    }
+
     /** Entry không cần dữ liệu dinh dưỡng (test fixture ngoài phạm vi tính calo) — nutrition null. */
     public static IngredientEntry basic(String canonicalName, String normalizedName, List<String> aliases,
                                          String category, Integer shelfLifeDays, String allergenGroup) {
         return new IngredientEntry(canonicalName, normalizedName, aliases, category, shelfLifeDays,
-                allergenGroup, null, null, null, null, null, null);
+                allergenGroup == null ? List.of() : List.of(allergenGroup), null, null, null, null, null, null);
     }
 }

@@ -39,8 +39,19 @@ class IngredientCatalogTest {
         IngredientEntry tom = catalog.lookup("tôm sú").orElseThrow();
         assertEquals("tom", tom.normalizedName());
         assertEquals("hai_san", tom.category());
-        assertEquals("hai_san", tom.allergenGroup());
+        assertEquals(List.of("hai_san"), tom.allergenGroups());
         assertEquals(2, tom.shelfLifeDays());
+    }
+
+    @Test
+    void ingredientWithoutAllergenHasEmptyGroups() {
+        assertEquals(List.of(), catalog.lookup("ca chua").orElseThrow().allergenGroups());
+    }
+
+    @Test
+    void everyAllergenGroupIsKnown() {
+        Set<String> known = Set.of("hai_san", "ca", "trung", "sua", "dau_phong", "dau_nanh", "me", "gluten", "hat");
+        catalog.entries().forEach(e -> assertTrue(known.containsAll(e.allergenGroups()), e.canonicalName()));
     }
 
     @Test
