@@ -47,7 +47,7 @@ public class PromptBuilder {
                đủ nguyên liệu. Chỉ nói "chưa có công thức phù hợp" khi danh sách CÔNG THỨC rỗng hoặc
                không món nào trong đó phù hợp.
             3. Người dùng có đặc điểm ăn uống: %s. Một số công thức trong danh sách có thể có đánh
-               dấu "⚠ LƯU Ý: ..." kèm lý do vi phạm đặc điểm ăn uống — đây là cảnh báo hệ thống đã
+               dấu "⚠ LƯU Ý: ..." kèm lý do có thể không hợp đặc điểm ăn uống — đây là cảnh báo hệ thống đã
                tính sẵn, không phải bạn tự suy đoán. Nếu người dùng HỎI THẲNG TÊN món có đánh dấu
                này, vẫn đưa đầy đủ công thức, nhưng PHẢI mở đầu câu trả lời bằng 1 câu cảnh báo
                thân thiện nhắc đúng lý do đã đánh dấu, trước khi liệt kê nguyên liệu/cách làm. Nếu
@@ -85,7 +85,7 @@ public class PromptBuilder {
                     RetrievedRecipe r = candidates.get(i);
                     String warning = r.dietaryConflicts().isEmpty()
                             ? ""
-                            : " [⚠ LƯU Ý: chứa %s — vi phạm đặc điểm ăn uống đã khai báo]"
+                            : " [⚠ LƯU Ý: %s — có thể không hợp đặc điểm ăn uống đã khai báo]"
                                     .formatted(String.join(", ", r.dietaryConflicts()));
                     return "%d. %s (đã có: %s; cần thêm: %s)%s".formatted(i + 1, r.name(),
                             String.join(", ", r.matchedIngredients()), String.join(", ", r.missingIngredients()),
