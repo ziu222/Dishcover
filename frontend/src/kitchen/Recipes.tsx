@@ -7,8 +7,8 @@ import {
   Basket,
   WarningCircle,
 } from '@phosphor-icons/react'
-import { useKitchen, useDish, useCatalog } from './store'
-import { conflicts, keyOf, needs, slugs, status } from './model'
+import { useKitchen, useDish, useCatalog, useSuggestions } from './store'
+import { addToMeal, conflicts, day, household, keyOf, needs, slugs, status } from './model'
 import { DIET_NOTE, DIFFICULTY_VI } from '../lib/labels'
 import { Photo, Meta, Back, Notice } from './ui'
 
@@ -107,7 +107,8 @@ export function Detail() {
   return <Recipe key={id} id={id} />
 }
 function Recipe({ id }: { id: string }) {
-  const { stock, pantry, url, prefs, preferences } = useKitchen()
+  const { book, patch, stock, pantry, url, prefs, preferences } = useKitchen()
+  const safe = useSuggestions()
   const nav = useNavigate()
   const { value: r, loading, error, reload } = useDish(id)
   if (loading) return <Notice />
@@ -118,6 +119,18 @@ function Recipe({ id }: { id: string }) {
       </Notice>
     )
   const risks = conflicts(r, prefs)
+  // Bữa tối nay đã nấu xong thì thêm vào bữa ngày mai.
+  const later = !!book.meals[day()]?.cooked
+  const date = day(later ? 1 : 0),
+    dinner = later ? 'bữa ngày mai' : 'bữa tối'
+  const toMeal = url() + (later ? '?mai' : '')
+  const added = !!book.meals[date]?.ids.includes(id)
+  const waiting = preferences.loading || pantry.loading || safe.loading
+  const blocked = !waiting && (safe.error || !safe.cleared(r))
+  function add() {
+    patch(addToMeal(book, r!, date, stock, household(prefs)))
+    nav(toMeal)
+  }
   const picky = prefs.some((p) => p.type === 'ALLERGY' || p.type === 'DIET')
   const ingredients = (
     <section className="ingredients">
@@ -196,14 +209,40 @@ function Recipe({ id }: { id: string }) {
           ) : (
             picky && <p className="diet-note">{DIET_NOTE}</p>
           )}
-          <button
-            className={risks.length || preferences.error ? 'outline wide' : 'primary'}
-            disabled={!r.steps.length || preferences.loading}
-            onClick={() => nav(url('/cong-thuc/' + id + '/nau'))}
-          >
-            <CookingPot />
-            {risks.length ? 'Vẫn nấu món này' : 'Bắt đầu nấu'}
-          </button>
+          {!risks.length && !preferences.error && blocked && !added && (
+            <p className="diet-note">
+              Chưa xác nhận được món này hợp hồ sơ ăn uống, nên chưa thêm vào {dinner} được.
+            </p>
+          )}
+          {pantry.error && !added && (
+            <p className="diet-note">Tải lại tủ lạnh để thêm món vào {dinner}.</p>
+          )}
+          <div className="recipe-actions">
+            {added ? (
+              <button className="outline" onClick={() => nav(toMeal)}>
+                Xem {dinner}
+              </button>
+            ) : (
+              !risks.length &&
+              !preferences.error && (
+                <button
+                  className="outline"
+                  disabled={!r.steps.length || waiting || blocked || pantry.error}
+                  onClick={add}
+                >
+                  Thêm vào {dinner}
+                </button>
+              )
+            )}
+            <button
+              className={risks.length || preferences.error ? 'outline wide' : 'primary'}
+              disabled={!r.steps.length || preferences.loading}
+              onClick={() => nav(url('/cong-thuc/' + id + '/nau'))}
+            >
+              <CookingPot />
+              {risks.length ? 'Vẫn nấu món này' : 'Bắt đầu nấu'}
+            </button>
+          </div>
         </aside>
       </div>
     </>
