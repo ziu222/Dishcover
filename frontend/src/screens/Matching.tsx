@@ -5,6 +5,7 @@ import { useMatching } from '../hooks/useMatching'
 import { Button } from '../components/Button'
 import { Spinner } from '../components/Spinner'
 import { EmptyState } from '../components/EmptyState'
+import { DIET_NOTE } from '../lib/labels'
 import type { RecipeMatch } from '../types'
 
 const PLACEHOLDER =
@@ -102,7 +103,7 @@ function MatchCard({ match, best }: { match: RecipeMatch; best: boolean }) {
 }
 
 export function Matching() {
-  const { matches, loading, error, reload } = useMatching()
+  const { matches, loading, error, errorCode, reload } = useMatching()
 
   return (
     <div className="px-6 py-9 lg:px-10">
@@ -125,17 +126,26 @@ export function Matching() {
       ) : error ? (
         <div className="mx-auto max-w-md py-20 text-center">
           <p className="text-[15px] text-muted">{error}</p>
-          <Button variant="secondary" className="mt-5" onClick={reload}>
-            Thử lại
-          </Button>
+          {errorCode === 'DIET_PROFILE_UNRECOGNIZED' ? (
+            <Link to="/tai-khoan" className="mt-5 inline-block">
+              <Button>Sửa hồ sơ ăn uống</Button>
+            </Link>
+          ) : (
+            <Button variant="secondary" className="mt-5" onClick={reload}>
+              Thử lại
+            </Button>
+          )}
         </div>
       ) : matches.length === 0 ? (
         <EmptyState
-          title="Tủ lạnh chưa đủ để gợi ý"
-          hint="Thêm vài nguyên liệu đang có, hệ thống sẽ chấm điểm từng công thức theo đúng những gì bạn nhập."
+          title="Chưa có món phù hợp"
+          hint="Thêm nguyên liệu vào tủ lạnh, hoặc xem lại hồ sơ ăn uống nếu bạn đã khai nhiều hạn chế."
         >
           <Link to="/tu-lanh">
             <Button>Đi đến tủ lạnh ảo</Button>
+          </Link>
+          <Link to="/tai-khoan">
+            <Button variant="secondary">Xem hồ sơ ăn uống</Button>
           </Link>
         </EmptyState>
       ) : (
@@ -160,6 +170,7 @@ export function Matching() {
               <MatchCard match={m} best={idx === 0} />
             </motion.div>
           ))}
+          <p className="text-[13px] leading-relaxed text-faint">{DIET_NOTE}</p>
         </motion.div>
       )}
     </div>
