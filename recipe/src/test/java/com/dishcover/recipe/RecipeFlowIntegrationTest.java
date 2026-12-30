@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -232,6 +233,29 @@ class RecipeFlowIntegrationTest {
                 .andExpect(jsonPath("$.nutrition.incomplete").value(false))
                 .andReturn().getResponse().getContentAsString();
         createdIds.add(mapper.readTree(body).get("id").asText());
+    }
+
+    /** Không biết nồi này mấy người ăn thì không được báo calo cả nồi thành calo một người. */
+    @Test
+    void createWithoutServingsLeavesNutritionEmpty() throws Exception {
+        String tag = "test-" + System.nanoTime();
+        String id = create("Món thiếu khẩu phần " + tag, tag);
+        mvc.perform(get("/recipes/" + id))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.servings").value(nullValue()))
+                .andExpect(jsonPath("$.nutrition").value(nullValue()));
+    }
+
+    @Test
+    void addingServingsComputesNutrition() throws Exception {
+        String tag = "test-" + System.nanoTime();
+        String id = create("Món bổ sung khẩu phần " + tag, tag);
+        mvc.perform(patch("/recipes/" + id)
+                        .header("Authorization", auth())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"servings\":2}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nutrition.caloriesPerServing").isNumber());
     }
 
     @Test

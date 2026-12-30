@@ -35,10 +35,10 @@ public class Recipe {
     private List<RecipeIngredient> ingredients;
     private List<RecipeStep> steps;
 
-    /** Số khẩu phần — mẫu số chia calo/macro tổng thành calo/macro mỗi khẩu phần. Mặc định 1 nếu thiếu. */
+    /** Số khẩu phần — mẫu số chia calo/macro tổng thành calo/macro mỗi khẩu phần. Null khi không rõ. */
     private Integer servings;
 
-    /** Calo/macro mỗi khẩu phần, tính tại thời điểm ghi (create/update) qua RecipeNutritionCalculator. */
+    /** Calo/macro mỗi khẩu phần (null khi thiếu servings), tính tại thời điểm ghi (create/update) qua RecipeNutritionCalculator. */
     private RecipeNutrition nutrition;
 
     @Field("image_url")
