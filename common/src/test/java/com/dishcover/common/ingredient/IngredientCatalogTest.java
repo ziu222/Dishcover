@@ -75,9 +75,24 @@ class IngredientCatalogTest {
                 "banh quy", Set.of("gluten", "sua", "trung"),
                 "pate", Set.of("sua", "gluten", "trung"),
                 "xuc xich", Set.of("gluten", "dau_nanh", "sua"),
-                "cha ca", Set.of("hai_san", "gluten"),
-                "ca vien", Set.of("hai_san", "gluten"),
-                "tom vien", Set.of("hai_san", "gluten")));
+                "cha ca", Set.of("ca", "gluten"),
+                "ca vien", Set.of("ca", "gluten"),
+                "tom vien", Set.of("hai_san", "ca", "gluten")));
+    }
+
+    @Test
+    void fishIsSeparateFromOtherSeafood() {
+        assertGroups(Map.of(
+                "ca hoi", Set.of("ca"),
+                "ca ngu hop", Set.of("ca"),
+                "nuoc mam", Set.of("ca"),
+                "tom", Set.of("hai_san"),
+                "mam tom", Set.of("hai_san")));
+    }
+
+    @Test
+    void foodsMadeWithFishSauceBelongToFishGroup() {
+        assertGroups(Map.of("cha lua", Set.of("ca"), "kim chi", Set.of("ca", "hai_san")));
     }
 
     @Test
