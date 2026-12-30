@@ -132,6 +132,97 @@ class InventoryFlowIntegrationTest {
         list(uid).andExpect(jsonPath("$.length()").value(0));
     }
 
+    /** Hoàn tác và "còn dùng được" gửi kèm hạn dùng. */
+    @Test
+    void levelsRestoreGivenExpiry() throws Exception {
+        long uid = System.nanoTime();
+        LocalDate expiry = LocalDate.now().plusDays(4);
+        setLevel(uid, add(uid, "Cà chua", expiry), "OUT");
+
+        changeLevels(uid, change("Cà chua", "LOW", expiry)).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].level").value("LOW"))
+                .andExpect(jsonPath("$[0].expiryDate").value(expiry.toString()));
+    }
+
+    @Test
+    void levelsKeepExpiryWhenOnlyLevelChanges() throws Exception {
+        long uid = System.nanoTime();
+        LocalDate expiry = LocalDate.now().plusDays(4);
+        add(uid, "Cà chua", expiry);
+
+        changeLevels(uid, change("Cà chua bi", "LOW", null)).andExpect(status().isOk());
+
+        list(uid).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].level").value("LOW"))
+                .andExpect(jsonPath("$[0].expiryDate").value(expiry.toString()));
+    }
+
+    @Test
+    void levelsGiveNewExpiryWhenRestocked() throws Exception {
+        long uid = System.nanoTime();
+        setLevel(uid, add(uid, "Cà chua", LocalDate.now().minusDays(4)), "OUT");
+
+        changeLevels(uid, change("Cà chua", "PLENTY", null)).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].expiryDate").value(LocalDate.now().plusDays(7).toString()));
+    }
+
+    /** Câu hỏi sau khi nấu có cả nguyên liệu chưa từng nằm trong tủ. */
+    @Test
+    void levelsCreateMissingItem() throws Exception {
+        long uid = System.nanoTime();
+
+        changeLevels(uid, change("Cà chua", "LOW", null)).andExpect(status().isOk());
+
+        list(uid).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].level").value("LOW"))
+                .andExpect(jsonPath("$[0].expiryDate").value(LocalDate.now().plusDays(7).toString()));
+    }
+
+    @Test
+    void levelsIgnoreMissingItemMarkedOut() throws Exception {
+        long uid = System.nanoTime();
+
+        changeLevels(uid, change("Cà chua", "OUT", null)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(0));
+
+        list(uid).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void levelsAreRepeatable() throws Exception {
+        long uid = System.nanoTime();
+        add(uid, "Tỏi", null);
+        String[] changes = {change("Tỏi", "OUT", null), change("Cà chua", "LOW", null)};
+
+        changeLevels(uid, changes);
+        String once = list(uid).andReturn().getResponse().getContentAsString();
+        changeLevels(uid, changes);
+
+        assertEquals(once, list(uid).andReturn().getResponse().getContentAsString());
+    }
+
+    @Test
+    void levelsNeverTouchAnotherUser() throws Exception {
+        long owner = System.nanoTime();
+        add(owner, "Cà chua", null);
+
+        changeLevels(owner + 1, change("Cà chua", "OUT", null));
+
+        list(owner).andExpect(jsonPath("$[0].level").value("PLENTY"));
+    }
+
+    @Test
+    void levelsRejectWholeRequestOnBadName() throws Exception {
+        long uid = System.nanoTime();
+        add(uid, "Cà chua", null);
+
+        changeLevels(uid, change("Cà chua", "OUT", null), change("???", "LOW", null))
+                .andExpect(status().isUnprocessableEntity());
+
+        list(uid).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].level").value("PLENTY"));
+    }
+
     @Test
     void deletingUserAlsoClearsLegacyCopy() throws Exception {
         long uid = System.nanoTime();
@@ -149,6 +240,18 @@ class InventoryFlowIntegrationTest {
 
     private ResultActions list(long uid) throws Exception {
         return mvc.perform(get("/inventory/items").header("Authorization", auth(uid))).andExpect(status().isOk());
+    }
+
+    private ResultActions changeLevels(long uid, String... changes) throws Exception {
+        return mvc.perform(patch("/inventory/items/levels")
+                .header("Authorization", auth(uid))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"items\":[" + String.join(",", changes) + "]}"));
+    }
+
+    private static String change(String name, String level, LocalDate expiry) {
+        return "{\"ingredientName\":\"" + name + "\",\"level\":\"" + level + "\",\"expiryDate\":"
+                + (expiry == null ? "null" : "\"" + expiry + "\"") + "}";
     }
 
     private ResultActions setLevel(long uid, long id, String level) throws Exception {

@@ -4,6 +4,7 @@ import com.dishcover.common.security.AuthenticatedUser;
 import com.dishcover.inventory.dto.InventoryDtos.AddItemRequest;
 import com.dishcover.inventory.dto.InventoryDtos.BatchAddRequest;
 import com.dishcover.inventory.dto.InventoryDtos.InventoryItemResponse;
+import com.dishcover.inventory.dto.InventoryDtos.LevelChangesRequest;
 import com.dishcover.inventory.dto.InventoryDtos.UpdateItemRequest;
 import com.dishcover.inventory.service.InventoryService;
 import jakarta.validation.Valid;
@@ -110,6 +111,19 @@ public class InventoryController {
     public InventoryItemResponse update(@AuthenticationPrincipal AuthenticatedUser me, @PathVariable Long id,
                                         @Valid @RequestBody UpdateItemRequest req) {
         return service.update(me.userId(), id, req);
+    }
+
+    /**
+     * Đổi mức nhiều nguyên liệu trong một lần: sau khi nấu, hoàn tác, đặt hạn mới cho đồ quá hạn.
+     *
+     * @param me người dùng đã xác thực, lấy từ JWT
+     * @param req các nguyên liệu và mức mới
+     * @return các dòng đã đổi
+     */
+    @PatchMapping("/levels")
+    public List<InventoryItemResponse> changeLevels(@AuthenticationPrincipal AuthenticatedUser me,
+                                                    @Valid @RequestBody LevelChangesRequest req) {
+        return service.changeLevels(me.userId(), req.items());
     }
 
     /**
