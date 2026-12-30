@@ -3,10 +3,12 @@ package com.dishcover.common.diet;
 import com.dishcover.common.ingredient.IngredientCatalog;
 import com.dishcover.common.ingredient.IngredientEntry;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -18,7 +20,7 @@ import static com.dishcover.common.text.VietnameseTextNormalizer.normalize;
  * cho Matching và RAG để hai nơi không lọc lệch nhau.
  *
  * @param allergenGroups     nhóm dị ứng đã khai (VD "hai_san")
- * @param allergyIngredients nguyên liệu dị ứng không thuộc nhóm nào (normalizedName, VD "thit bo")
+ * @param allergyIngredients nguyên liệu dị ứng không thuộc nhóm nào (normalizedName, VD "ca chua")
  * @param vegetarian         ăn chay; luôn true khi {@code vegan} true
  * @param vegan              thuần chay
  * @param fishSauceAllowed   dị ứng cá/hải sản nhưng dùng được nước mắm, dầu hào
@@ -66,7 +68,7 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
             }
             String value = normalize(p.value());
             if ("ALLERGY".equals(p.type())) {
-                addAllergy(value, catalog, groups, ingredients);
+                addAllergy(p.value(), catalog, groups, ingredients);
             } else if ("DIET".equals(p.type())) {
                 vegetarian = true;
                 vegan |= VEGAN_VALUE.equals(value);
@@ -82,22 +84,37 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
     public static boolean isRecognized(String type, String value, IngredientCatalog catalog) {
         String v = normalize(value);
         return switch (type) {
-            case "ALLERGY" -> ALLERGY_GROUPS.containsKey(v) || catalog.lookup(v).isPresent();
+            case "ALLERGY" -> ALLERGY_GROUPS.containsKey(v) || allergyIngredient(value, catalog).isPresent();
             case "DIET" -> VEGETARIAN_VALUES.contains(v) || VEGAN_VALUE.equals(v);
             case "ALLERGY_EXCEPTION" -> FISH_SAUCE_VALUE.equals(v);
             default -> true;
         };
     }
 
+    /**
+     * Dị ứng khai theo tên nguyên liệu phải khớp cả dấu: {@code lookup} bỏ dấu nên "bò" ra Bơ, "dừa" ra
+     * Dứa. Thịt chưa được nhận vì catalog chưa có nhóm gà/bò/heo, khớp một tên sẽ sót các phần khác.
+     */
+    private static Optional<IngredientEntry> allergyIngredient(String value, IngredientCatalog catalog) {
+        String typed = lowerNfc(value);
+        return catalog.lookup(value)
+                .filter(e -> !"thit".equals(e.category()))
+                .filter(e -> lowerNfc(e.canonicalName()).equals(typed)
+                        || e.aliases().stream().anyMatch(a -> lowerNfc(a).equals(typed)));
+    }
+
+    private static String lowerNfc(String s) {
+        return s == null ? "" : Normalizer.normalize(s.trim().toLowerCase(Locale.ROOT), Normalizer.Form.NFC);
+    }
+
     private static void addAllergy(String value, IngredientCatalog catalog,
                                    Set<String> groups, Set<String> ingredients) {
-        Set<String> group = ALLERGY_GROUPS.get(value);
+        Set<String> group = ALLERGY_GROUPS.get(normalize(value));
         if (group != null) {
             groups.addAll(group);
             return;
         }
-        Optional<IngredientEntry> entry = catalog.lookup(value);
-        entry.ifPresent(e -> {
+        allergyIngredient(value, catalog).ifPresent(e -> {
             if (e.allergenGroups().isEmpty()) {
                 ingredients.add(e.normalizedName());
             }

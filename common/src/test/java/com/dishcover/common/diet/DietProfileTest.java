@@ -35,7 +35,8 @@ class DietProfileTest {
     @Test
     void ingredientAllergyUsesItsGroupsOrItself() {
         assertEquals(Set.of("hai_san", "ca"), profile("ALLERGY", "Tôm").allergenGroups());
-        assertEquals(Set.of("thit bo"), profile("ALLERGY", "Thịt bò").allergyIngredients());
+        assertEquals(Set.of("ca chua"), profile("ALLERGY", " cà CHUA").allergyIngredients());
+        assertEquals(Set.of("ca chua"), profile("ALLERGY", "tomato").allergyIngredients());
     }
 
     @Test
@@ -44,6 +45,23 @@ class DietProfileTest {
         assertFalse(DietProfile.isRecognized("ALLERGY", "tôm càng xanh", catalog));
         assertFalse(DietProfile.isRecognized("ALLERGY", " ", catalog));
         assertTrue(DietProfile.isRecognized("ALLERGY", "hai san", catalog));
+    }
+
+    /** Bỏ dấu thì "bò" thành "bo" và khớp nhầm Bơ: lọc sữa trong khi người dùng dị ứng thịt bò. */
+    @Test
+    void ingredientNameMustMatchWithDiacritics() {
+        for (String value : List.of("bò", "dừa", "ngò", "bo")) {
+            assertEquals(List.of(value), profile("ALLERGY", value).unrecognized(), value);
+            assertFalse(DietProfile.isRecognized("ALLERGY", value, catalog), value);
+        }
+    }
+
+    /** Catalog chưa có nhóm gà/bò/heo: khớp đúng "Thịt gà" vẫn để lọt Đùi gà, Nước dùng gà. */
+    @Test
+    void meatAllergyIsUnrecognizedUntilMeatGroupsExist() {
+        for (String value : List.of("Thịt gà", "Thịt bò", "Thịt heo")) {
+            assertEquals(List.of(value), profile("ALLERGY", value).unrecognized(), value);
+        }
     }
 
     @Test

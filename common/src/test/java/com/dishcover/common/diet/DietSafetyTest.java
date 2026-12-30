@@ -31,7 +31,7 @@ class DietSafetyTest {
         assertEquals(List.of("Cá hồi"), conflicts(allergy("HẢI SẢN "), List.of("ca hoi"), List.of()));
         assertEquals(List.of("Cá hồi"), conflicts(allergy("Cá"), List.of("ca hoi"), List.of()));
         assertEquals(List.of("Tôm khô"), conflicts(allergy("Tôm"), List.of("tom kho"), List.of()));
-        assertEquals(List.of("Thịt bò"), conflicts(allergy("Thịt bò"), List.of("thit bo"), List.of()));
+        assertEquals(List.of("Cà chua"), conflicts(allergy("Cà chua"), List.of("ca chua"), List.of()));
         assertEquals(List.of("Mì trứng"), conflicts(allergy("Trứng"), List.of("mi trung"), List.of()));
         assertEquals(List.of(), conflicts(allergy("Cá"), List.of("tom", "ca chua"), List.of()));
     }
@@ -41,7 +41,7 @@ class DietSafetyTest {
         assertEquals(List.of("nguyên liệu chưa xác định: goat cheese"),
                 conflicts(allergy("Sữa"), List.of("goat cheese"), List.of()));
         assertEquals(List.of("nguyên liệu chưa xác định: goat cheese"),
-                conflicts(allergy("Thịt bò"), List.of("goat cheese"), List.of()));
+                conflicts(allergy("Cà chua"), List.of("goat cheese"), List.of()));
         assertEquals(List.of(), conflicts(List.of(), List.of("goat cheese"), null));
     }
 
