@@ -102,7 +102,7 @@ function MatchCard({ match, best }: { match: RecipeMatch; best: boolean }) {
 }
 
 export function Matching() {
-  const { matches, loading, error, reload } = useMatching()
+  const { matches, loading, error, errorCode, reload } = useMatching()
 
   return (
     <div className="px-6 py-9 lg:px-10">
@@ -125,9 +125,15 @@ export function Matching() {
       ) : error ? (
         <div className="mx-auto max-w-md py-20 text-center">
           <p className="text-[15px] text-muted">{error}</p>
-          <Button variant="secondary" className="mt-5" onClick={reload}>
-            Thử lại
-          </Button>
+          {errorCode === 'DIET_PROFILE_UNRECOGNIZED' ? (
+            <Link to="/tai-khoan" className="mt-5 inline-block">
+              <Button>Sửa hồ sơ ăn uống</Button>
+            </Link>
+          ) : (
+            <Button variant="secondary" className="mt-5" onClick={reload}>
+              Thử lại
+            </Button>
+          )}
         </div>
       ) : matches.length === 0 ? (
         <EmptyState
