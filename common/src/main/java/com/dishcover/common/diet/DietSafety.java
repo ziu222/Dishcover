@@ -69,23 +69,28 @@ public final class DietSafety {
             addAllergyConflicts(profile, known, unknown, recipeFlags, reasons);
         }
         if (profile.vegetarian()) {
-            addVegetarianConflicts(known, recipeFlags, reasons);
+            addVegetarianConflicts(profile.vegan(), known, recipeFlags, reasons);
         }
         return List.copyOf(reasons);
     }
 
-    private static void addVegetarianConflicts(List<IngredientEntry> known, Collection<String> flags,
-                                               Set<String> reasons) {
+    private static void addVegetarianConflicts(boolean vegan, List<IngredientEntry> known,
+                                               Collection<String> flags, Set<String> reasons) {
         for (IngredientEntry e : known) {
             // Không xét category "hai_san": Rong biển nằm trong đó nhưng là thực vật.
             if ("thit".equals(e.category()) || intersects(e.allergenGroups(), FISH_GROUPS)
-                    || HIDDEN_MEATS.contains(e.normalizedName())) {
+                    || HIDDEN_MEATS.contains(e.normalizedName())
+                    || vegan && (intersects(e.allergenGroups(), Set.of("trung", "sua"))
+                            || "mat ong".equals(e.normalizedName()))) {
                 reasons.add(e.canonicalName());
             }
         }
-        if (!intersects(flags, Set.of("vegetarian", "vegan"))
-                || intersects(flags, Set.of("contains_meat", "contains_seafood"))) {
-            reasons.add("không có nhãn ăn chay");
+        Set<String> required = vegan ? Set.of("vegan") : Set.of("vegetarian", "vegan");
+        Set<String> forbidden = vegan
+                ? Set.of("contains_meat", "contains_seafood", "contains_dairy", "contains_egg")
+                : Set.of("contains_meat", "contains_seafood");
+        if (!intersects(flags, required) || intersects(flags, forbidden)) {
+            reasons.add(vegan ? "không có nhãn thuần chay" : "không có nhãn ăn chay");
         }
     }
 

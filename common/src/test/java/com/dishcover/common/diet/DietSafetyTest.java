@@ -99,6 +99,25 @@ class DietSafetyTest {
     }
 
     @Test
+    void veganAlsoExcludesEggDairyAndHoney() {
+        List<Preference> vegan = List.of(pref("DIET", "Thuần chay"));
+        assertEquals(List.of(), conflicts(vegan, List.of("ca chua"), List.of("vegan")));
+        assertEquals(List.of("Mật ong"), conflicts(vegan, List.of("mat ong"), List.of("vegan")));
+        assertEquals(List.of("Trứng gà"), conflicts(vegan, List.of("trung ga"), List.of("vegan")));
+        assertEquals(List.of("Sữa tươi"), conflicts(vegan, List.of("sua tuoi"), List.of("vegan")));
+        assertEquals(List.of("không có nhãn thuần chay"),
+                conflicts(vegan, List.of("ca chua"), List.of("vegan", "contains_dairy")));
+        assertEquals(List.of("không có nhãn thuần chay"),
+                conflicts(vegan, List.of("ca chua"), List.of("vegetarian")));
+    }
+
+    @Test
+    void dietAndAllergyApplyTogether() {
+        assertEquals(List.of("Đậu hũ"), conflicts(
+                List.of(pref("DIET", "Thuần chay"), pref("ALLERGY", "Đậu nành")), List.of("dau hu"), List.of("vegan")));
+    }
+
+    @Test
     void recipeFlagCountsOnlyWhenNoIngredientExplainsIt() {
         assertEquals(List.of("nhãn công thức báo có sữa"),
                 conflicts(allergy("Sữa"), List.of("ca chua"), List.of("contains_dairy")));
