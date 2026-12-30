@@ -1,0 +1,67 @@
+package com.dishcover.common.diet;
+
+import com.dishcover.common.diet.DietProfile.Preference;
+import com.dishcover.common.ingredient.IngredientCatalog;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class DietSafetyTest {
+
+    private final IngredientCatalog catalog = IngredientCatalog.loadDefault();
+    private final DietSafety safety = new DietSafety(catalog);
+
+    private List<String> conflicts(List<Preference> prefs, List<String> ingredients, List<String> flags) {
+        return safety.conflicts(DietProfile.of(prefs, catalog), ingredients, flags);
+    }
+
+    private static Preference pref(String type, String value) {
+        return new Preference(type, value);
+    }
+
+    private static List<Preference> allergy(String value) {
+        return List.of(pref("ALLERGY", value));
+    }
+
+    @Test
+    void allergyBlocksEveryIngredientOfItsGroups() {
+        assertEquals(List.of("Tôm"), conflicts(allergy("hải sản"), List.of("tom"), List.of()));
+        assertEquals(List.of("Cá hồi"), conflicts(allergy("HẢI SẢN "), List.of("ca hoi"), List.of()));
+        assertEquals(List.of("Cá hồi"), conflicts(allergy("Cá"), List.of("ca hoi"), List.of()));
+        assertEquals(List.of("Tôm khô"), conflicts(allergy("Tôm"), List.of("tom kho"), List.of()));
+        assertEquals(List.of("Thịt bò"), conflicts(allergy("Thịt bò"), List.of("thit bo"), List.of()));
+        assertEquals(List.of("Mì trứng"), conflicts(allergy("Trứng"), List.of("mi trung"), List.of()));
+        assertEquals(List.of(), conflicts(allergy("Cá"), List.of("tom", "ca chua"), List.of()));
+    }
+
+    @Test
+    void unknownIngredientIsUnsafeOnlyForAllergicUser() {
+        assertEquals(List.of("nguyên liệu chưa xác định: goat cheese"),
+                conflicts(allergy("Sữa"), List.of("goat cheese"), List.of()));
+        assertEquals(List.of("nguyên liệu chưa xác định: goat cheese"),
+                conflicts(allergy("Thịt bò"), List.of("goat cheese"), List.of()));
+        assertEquals(List.of(), conflicts(List.of(), List.of("goat cheese"), null));
+    }
+
+    @Test
+    void missingIngredientListIsUnsafeForAllergicUser() {
+        assertEquals(List.of("nguyên liệu chưa xác định"), conflicts(allergy("Sữa"), null, null));
+        assertEquals(List.of("nguyên liệu chưa xác định"), conflicts(allergy("Sữa"), List.of(), List.of()));
+        assertEquals(List.of(), conflicts(List.of(), null, null));
+    }
+
+    @Test
+    void unrecognizedProfileEntryMakesEveryRecipeUnsafe() {
+        assertEquals(List.of("mục chưa nhận ra trong hồ sơ: tôm càng xanh"),
+                conflicts(allergy("tôm càng xanh"), List.of("ca chua"), List.of()));
+    }
+
+    @Test
+    void recipeFlagCountsOnlyWhenNoIngredientExplainsIt() {
+        assertEquals(List.of("nhãn công thức báo có sữa"),
+                conflicts(allergy("Sữa"), List.of("ca chua"), List.of("contains_dairy")));
+        assertEquals(List.of(), conflicts(allergy("Cá"), List.of("tom"), List.of("contains_seafood")));
+    }
+}
