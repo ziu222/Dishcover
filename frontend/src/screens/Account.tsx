@@ -23,6 +23,7 @@ import { Field } from '../components/Field'
 import { Spinner } from '../components/Spinner'
 import { ApiError } from '../lib/api'
 import { cn } from '../lib/cn'
+import { DIET_NOTE } from '../lib/labels'
 import type { CalorieGoal, DietaryPreference, DietaryType } from '../types'
 
 const ALLERGY_PRESETS = ['Hải sản', 'Cá', 'Trứng', 'Sữa', 'Đậu phộng', 'Đậu nành', 'Mè', 'Gluten', 'Hạt']
@@ -508,7 +509,7 @@ export function Account() {
 
         <div className="flex items-start gap-2.5 rounded-card border border-dashed border-line px-4 py-3.5 text-[13px] leading-relaxed text-faint">
           <ShieldWarning className="mt-0.5 size-4 shrink-0" />
-          Thông tin dị ứng chỉ dùng để lọc gợi ý — luôn kiểm tra kỹ nguyên liệu trước khi nấu.
+          {DIET_NOTE}
         </div>
 
         {/* Mục tiêu calo */}

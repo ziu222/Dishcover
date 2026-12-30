@@ -6,6 +6,10 @@ export const DIFFICULTY_VI: Record<Difficulty, string> = {
   HARD: 'Khó',
 }
 
+/** Câu nhắc dùng chung ở Tài khoản và màn Gợi ý. */
+export const DIET_NOTE =
+  'Gợi ý dựa trên thông tin bạn khai và dữ liệu công thức, hãy kiểm tra nhãn sản phẩm nếu bạn dị ứng nặng.'
+
 /** dietary_flags của backend → nhãn tiếng Việt (seed data dùng cả 2 dạng: vegan/vegetarian và contains_*). */
 const DIETARY_VI: Record<string, string> = {
   vegetarian: 'Chay',
