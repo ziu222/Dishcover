@@ -5,6 +5,7 @@ import { useMatching } from '../hooks/useMatching'
 import { Button } from '../components/Button'
 import { Spinner } from '../components/Spinner'
 import { EmptyState } from '../components/EmptyState'
+import { DIET_NOTE } from '../lib/labels'
 import type { RecipeMatch } from '../types'
 
 const PLACEHOLDER =
@@ -137,11 +138,14 @@ export function Matching() {
         </div>
       ) : matches.length === 0 ? (
         <EmptyState
-          title="Tủ lạnh chưa đủ để gợi ý"
-          hint="Thêm vài nguyên liệu đang có, hệ thống sẽ chấm điểm từng công thức theo đúng những gì bạn nhập."
+          title="Chưa có món phù hợp"
+          hint="Thêm nguyên liệu vào tủ lạnh, hoặc xem lại hồ sơ ăn uống nếu bạn đã khai nhiều hạn chế."
         >
           <Link to="/tu-lanh">
             <Button>Đi đến tủ lạnh ảo</Button>
+          </Link>
+          <Link to="/tai-khoan">
+            <Button variant="secondary">Xem hồ sơ ăn uống</Button>
           </Link>
         </EmptyState>
       ) : (
@@ -166,6 +170,7 @@ export function Matching() {
               <MatchCard match={m} best={idx === 0} />
             </motion.div>
           ))}
+          <p className="text-[13px] leading-relaxed text-faint">{DIET_NOTE}</p>
         </motion.div>
       )}
     </div>
