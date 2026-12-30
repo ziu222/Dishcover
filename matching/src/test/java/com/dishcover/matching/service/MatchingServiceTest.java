@@ -161,6 +161,25 @@ class MatchingServiceTest {
     }
 
     @Test
+    void matchResponseCarriesIngredientNamesAndFlags() {
+        MatchingService service = buildService();
+        recipeServer.expect(requestTo(RECIPES_URL))
+                .andRespond(withSuccess("""
+                        {"content":[
+                        {"id":"r1","name":"Trứng chiên cà chua","slug":"trung-chien-ca-chua","imageUrl":null,
+                         "ingredients":[{"name":"Trứng gà ta","normalizedName":"trung ga","essential":true,"weight":1.0},
+                                        {"name":"Cà chua bi","normalizedName":"ca chua","essential":true,"weight":1.0}],
+                         "dietaryFlags":["vegetarian"]}
+                        ],"last":true}
+                        """, MediaType.APPLICATION_JSON));
+
+        RecipeMatchResponse result = service.searchByIngredients(List.of("Trứng gà"), 5).get(0);
+
+        assertEquals(List.of("trung ga", "ca chua"), result.ingredientNames());
+        assertEquals(List.of("vegetarian"), result.dietaryFlags());
+    }
+
+    @Test
     void suggestRanksRecipeMatchingTagPreferenceHigher() {
         MatchingService service = buildService();
 

@@ -21,6 +21,8 @@ public final class MatchingDtos {
      *                            so khớp nội bộ dùng normalizedName, nhưng trả ra client bằng tên thật
      * @param missingIngredients tên hiển thị (có dấu) nguyên liệu công thức cần nhưng người dùng chưa có
      * @param imageUrl URL ảnh minh họa công thức, có thể null
+     * @param ingredientNames normalizedName mọi nguyên liệu của công thức — RAG dùng để lọc an toàn
+     * @param dietaryFlags nhãn chay và chất gây dị ứng của công thức, có thể null
      */
     public record RecipeMatchResponse(
             String recipeId,
@@ -29,7 +31,9 @@ public final class MatchingDtos {
             double score,
             List<String> matchedIngredients,
             List<String> missingIngredients,
-            String imageUrl
+            String imageUrl,
+            List<String> ingredientNames,
+            List<String> dietaryFlags
     ) {
     }
 
