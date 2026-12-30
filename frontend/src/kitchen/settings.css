@@ -1,0 +1,244 @@
+.kitchen {
+  & .account-home {
+    max-width: 1020px;
+    margin: auto;
+    display: grid;
+    gap: 18px;
+  }
+  & .profile-cover {
+    display: flex;
+    flex-direction: column;
+  }
+  & .home-scene {
+    width: 100%;
+    height: clamp(126px, 34vw, 225px);
+    object-fit: cover;
+    object-position: 50% 52%;
+  }
+  & .home-owner {
+    padding: 0 16px 18px;
+    display: flex;
+    align-items: start;
+    gap: 14px;
+  }
+  & .home-owner h2 {
+    margin-top: 14px;
+    font-size: 25px;
+  }
+  & .home-owner p {
+    font-size: 13px;
+  }
+  & .portrait {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 70px;
+    aspect-ratio: 1;
+    font: 500 26px/1 var(--serif);
+    background: #ead3b8;
+    color: #643a27;
+    overflow: hidden;
+    border: 4px solid var(--paper);
+    border-radius: 50%;
+  }
+  & .portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  & .home-owner .portrait {
+    margin-top: -20px;
+  }
+  & .profile-links {
+    display: grid;
+    gap: 12px;
+  }
+  & .profile-links a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+  }
+  & .profile-art {
+    width: 62px;
+    aspect-ratio: 1;
+    mix-blend-mode: multiply;
+    object-fit: contain;
+    flex: none;
+  }
+  & .profile-links strong {
+    display: block;
+    font: 500 23px/1.2 var(--serif);
+    letter-spacing: -0.02em;
+  }
+  & .profile-links small {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-top: 3px;
+  }
+  & .profile-links svg {
+    margin-left: auto;
+    font-size: 20px;
+    color: var(--clay);
+    transition: transform 0.25s;
+  }
+  & .profile-links a:last-child .profile-art {
+    padding: 2px;
+  }
+  & .profile-links a:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+  & .profile-links a:hover svg {
+    transform: translate(1px, -2px);
+  }
+  & .preferences-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-direction: row-reverse;
+  }
+  & .preferences-heading .profile-art {
+    width: 46px;
+  }
+  & .household-count {
+    padding: 16px 0 0;
+    text-align: center;
+  }
+  & .household-count legend {
+    margin: auto;
+    font-size: 16px;
+  }
+  & .household-count output {
+    font: 500 30px var(--serif);
+    padding-top: 6px;
+    min-width: 106px;
+  }
+  & .portrait-preview {
+    display: flex;
+    justify-content: center;
+  }
+  & .preferences .picks button[aria-pressed='true'] {
+    background: var(--olive);
+    color: white;
+  }
+  & .preferences fieldset legend {
+    font-weight: 500;
+  }
+  & .preferences .household-count .counter {
+    gap: 18px;
+  }
+  @media (max-width: 359px) {
+    & .profile-links a {
+      padding: 14px 10px;
+      gap: 10px;
+    }
+    & .profile-links .profile-art {
+      width: 50px;
+    }
+  }
+  @media (min-width: 640px) {
+    & .profile-links a {
+      gap: 24px;
+      padding: 16px 24px;
+    }
+    & .profile-links .profile-art {
+      width: 82px;
+    }
+    & .profile-links strong {
+      font-size: 28px;
+    }
+    & .profile-links small {
+      font-size: 14px;
+    }
+    & .home-owner h2 {
+      font-size: 30px;
+    }
+    & .home-owner p {
+      font-size: 15px;
+    }
+    & .home-owner .portrait {
+      width: 88px;
+    }
+  }
+  @media (min-width: 880px) {
+    & .account-home {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 28px 40px;
+      align-items: stretch;
+      margin-top: 2vh;
+    }
+    & .account-home > h1 {
+      grid-column: 1/-1;
+    }
+    & .profile-cover .home-scene {
+      flex: 1;
+      min-height: 250px;
+    }
+    & .home-owner {
+      padding: 0 18px 30px;
+      align-items: center;
+      flex-direction: column;
+      gap: 0;
+      text-align: center;
+    }
+    & .home-owner .portrait {
+      margin-top: -44px;
+      width: 96px;
+      font-size: 34px;
+      border-width: 5px;
+    }
+    & .profile-links {
+      grid-template-rows: repeat(3, 1fr);
+      gap: 16px;
+    }
+    & .profile-links a {
+      padding: 18px clamp(16px, 2.2vw, 30px);
+    }
+    & .profile-links .profile-art {
+      width: clamp(74px, 7vw, 98px);
+    }
+    & .profile-links svg {
+      font-size: 24px;
+    }
+    & .preferences.settings {
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 35% 1fr;
+      gap: 22px 40px;
+      align-items: start;
+    }
+    & .preferences > .text-link {
+      grid-column: 1/-1;
+    }
+    & .preferences .preferences-heading {
+      flex-direction: column;
+      padding: 36px 0;
+    }
+    & .preferences-heading .profile-art {
+      width: clamp(152px, 17vw, 220px);
+    }
+    & .preferences .preferences-heading h1 {
+      font-size: 44px;
+    }
+    & .preferences.settings > .paper {
+      margin: 0;
+      padding: 32px;
+    }
+    & .preferences .stack {
+      gap: 20px;
+    }
+    & .preferences .household-count {
+      padding-top: 28px;
+    }
+    & .preferences .household-count legend {
+      font: 500 30px/1.25 var(--serif);
+      text-wrap: balance;
+    }
+    & .portrait-preview .portrait {
+      width: 96px;
+      font-size: 32px;
+    }
+  }
+}

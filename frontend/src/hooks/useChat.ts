@@ -12,7 +12,7 @@ export interface ChatMessage {
   dietaryWarnings?: string[]
 }
 
-interface ChatResponse {
+export interface ChatResponse {
   answer: string
   sourceRecipeIds: string[]
   fallback: boolean
@@ -20,7 +20,7 @@ interface ChatResponse {
 }
 
 /** Chat RAG — POST /rag-service/chat. 1 conversationId cố định suốt phiên chat (lịch sử lưu server-side TTL 30'). */
-export function useChat() {
+export function useChat(previewReply?: (text: string) => ChatResponse) {
   const [conversationId] = useState(() => crypto.randomUUID())
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [sending, setSending] = useState(false)
@@ -30,13 +30,18 @@ export function useChat() {
       const trimmed = text.trim()
       if (!trimmed || sending) return
 
-      setMessages((m) => [...m, { id: crypto.randomUUID(), role: 'user', content: trimmed }])
+      const question: ChatMessage = { id: crypto.randomUUID(), role: 'user', content: trimmed }
+      setMessages((m) =>
+        m.at(-1)?.error && m.at(-2)?.content === trimmed ? m.slice(0, -1) : [...m, question],
+      )
       setSending(true)
       try {
-        const res = await api<ChatResponse>('/rag-service/chat', {
-          method: 'POST',
-          body: { message: trimmed, conversationId },
-        })
+        const res = previewReply
+          ? previewReply(trimmed)
+          : await api<ChatResponse>('/rag-service/chat', {
+              method: 'POST',
+              body: { message: trimmed, conversationId },
+            })
         setMessages((m) => [
           ...m,
           {
@@ -58,7 +63,7 @@ export function useChat() {
         setSending(false)
       }
     },
-    [conversationId, sending],
+    [conversationId, sending, previewReply],
   )
 
   return { messages, sending, send }
