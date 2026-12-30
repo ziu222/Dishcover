@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Navigate, Outlet, Route, Routes } from 'react-router-dom'
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { Login } from './screens/Login'
 import { Register } from './screens/Register'
 import { VerifyOtp } from './screens/VerifyOtp'
@@ -9,20 +9,17 @@ import { Landing } from './screens/Landing'
 import { MaintenanceScreen } from './components/MaintenanceScreen'
 import { setMaintenanceListener } from './lib/maintenanceSignal'
 
-const Home = lazy(() => import('./screens/Home').then((module) => ({ default: module.Home })))
-const Search = lazy(() => import('./screens/Search').then((module) => ({ default: module.Search })))
-const Fridge = lazy(() => import('./screens/Fridge').then((module) => ({ default: module.Fridge })))
-const Matching = lazy(() =>
-  import('./screens/Matching').then((module) => ({ default: module.Matching })),
-)
+const Shell = lazy(() => import('./kitchen/Shell').then((m) => ({ default: m.Shell })))
+const Today = lazy(() => import('./kitchen/Today').then((m) => ({ default: m.Today })))
+const Pantry = lazy(() => import('./kitchen/Pantry').then((m) => ({ default: m.Pantry })))
+const Market = lazy(() => import('./kitchen/Market').then((m) => ({ default: m.Market })))
+const Shared = lazy(() => import('./kitchen/Market').then((m) => ({ default: m.Shared })))
+const Cook = lazy(() => import('./kitchen/Cook').then((m) => ({ default: m.Cook })))
+const Find = lazy(() => import('./kitchen/Recipes').then((m) => ({ default: m.Find })))
+const Detail = lazy(() => import('./kitchen/Recipes').then((m) => ({ default: m.Detail })))
+const Settings = lazy(() => import('./kitchen/Settings').then((m) => ({ default: m.Settings })))
 const Chatbot = lazy(() =>
   import('./screens/Chatbot').then((module) => ({ default: module.Chatbot })),
-)
-const Account = lazy(() =>
-  import('./screens/Account').then((module) => ({ default: module.Account })),
-)
-const RecipeDetail = lazy(() =>
-  import('./screens/RecipeDetail').then((module) => ({ default: module.RecipeDetail })),
 )
 const About = lazy(() => import('./screens/About').then((module) => ({ default: module.About })))
 const AdminRecipes = lazy(() =>
@@ -73,6 +70,22 @@ function RequireAdmin() {
   return user?.role === 'ADMIN' ? <Outlet /> : <Navigate to="/" replace />
 }
 
+function kitchenRoutes() {
+  return (
+    <>
+      <Route index element={<Today />} />
+      <Route path="tu-lanh" element={<Pantry />} />
+      <Route path="di-cho" element={<Market />} />
+      <Route path="tim-kiem" element={<Find />} />
+      <Route path="cong-thuc/:id" element={<Detail />} />
+      <Route path="cong-thuc/:id/nau" element={<Cook />} />
+      <Route path="nau/:date" element={<Cook />} />
+      <Route path="tai-khoan/:page?" element={<Settings />} />
+      <Route path="chatbot" element={<Chatbot />} />
+    </>
+  )
+}
+
 export function App() {
   const [maintenanceBlocked, setMaintenanceBlocked] = useState(false)
 
@@ -92,11 +105,10 @@ export function App() {
       }
     >
       <Routes>
-        <Route path="/" element={<EntryPage />}>
-          <Route element={<AppShell />}>
-            <Route index element={<Home />} />
-          </Route>
+        <Route path="/xem-thu" element={<Shell demo />}>
+          {kitchenRoutes()}
         </Route>
+        <Route path="/chia-se" element={<Shared />} />
         <Route path="/landing" element={<Landing />} />
         <Route path="/ve-chung-toi" element={<About />} />
         <Route element={<RequireAdmin />}>
@@ -110,13 +122,11 @@ export function App() {
         <Route element={<RequireAuth />}>
           {/* Không bọc AppShell — wizard full-screen riêng, cùng kiểu Login/Register/VerifyOtp. */}
           <Route path="/chao-mung" element={<Onboarding />} />
-          <Route element={<AppShell />}>
-            <Route path="/tim-kiem" element={<Search />} />
-            <Route path="/tu-lanh" element={<Fridge />} />
-            <Route path="/goi-y" element={<Matching />} />
-            <Route path="/chatbot" element={<Chatbot />} />
-            <Route path="/tai-khoan" element={<Account />} />
-            <Route path="/cong-thuc/:id" element={<RecipeDetail />} />
+          <Route path="/goi-y" element={<Navigate to="/" replace />} />
+        </Route>
+        <Route element={<EntryPage />}>
+          <Route path="/" element={<Shell />}>
+            {kitchenRoutes()}
           </Route>
         </Route>
         <Route path="/login" element={<Login />} />
@@ -130,6 +140,8 @@ export function App() {
 
 function EntryPage() {
   const { isAuthenticated, checking } = useAuth()
+  const { pathname } = useLocation()
+  if (pathname !== '/' && (checking || !isAuthenticated)) return <RequireAuth />
   // Public content can render while the server verifies the session.
   return !checking && isAuthenticated ? <Outlet /> : <Landing />
 }
