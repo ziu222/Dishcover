@@ -93,11 +93,10 @@ export interface InventoryItem {
   id: number
   ingredientName: string
   normalizedName: string
-  quantity: number | null
-  unit: string | null
   expiryDate: string | null // 'YYYY-MM-DD'
   source: string
   status: InventoryStatus
+  level: 'PLENTY' | 'LOW' | 'OUT'
 }
 
 /** RecognizedIngredientDto — GET /image-service/recognize, 1 nguyên liệu Vision API nhận diện được. */

@@ -25,7 +25,7 @@ const tabs = [
   ['/tu-lanh', 'Tủ lạnh', Lockers],
 ] as const
 function Frame() {
-  const { demo, user, logout, url, failure, book } = useKitchen()
+  const { demo, user, logout, url, failure, dismiss, book } = useKitchen()
   const { pathname } = useLocation(),
     nav = useNavigate()
   const [open, set] = useState(false)
@@ -144,10 +144,15 @@ function Frame() {
           </div>
         </header>
       )}
-      {failure && <p role="alert">Không thể lưu thay đổi trên trình duyệt này.</p>}
       <main className={cook ? 'cooking' : chat ? 'chat' : 'workspace'}>
         <Outlet />
       </main>
+      {failure && (
+        <div className="toast" role="alert">
+          <span>{failure}</span>
+          <button onClick={dismiss}>Đóng</button>
+        </div>
+      )}
     </div>
   )
 }

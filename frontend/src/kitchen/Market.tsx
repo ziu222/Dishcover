@@ -12,7 +12,7 @@ import {
   ShareNetwork,
   Trash,
 } from '@phosphor-icons/react'
-import { keyOf, food, type Line, type ListItem } from './model'
+import { keyOf, stockKey, food, type Food, type Line, type ListItem } from './model'
 import { load, useKitchen } from './store'
 import { Notice, Sheet } from './ui'
 import './market.css'
@@ -156,7 +156,7 @@ function Share({ list, close }: { list: Line[]; close: () => void }) {
   )
 }
 export function Market() {
-  const { book, patch, stock, url } = useKitchen(),
+  const { book, patch, stock, pantry, adjust, url } = useKitchen(),
     nav = useNavigate()
   const { list } = book
   const [sharing, setSharing] = useState(false)
@@ -166,18 +166,18 @@ export function Market() {
   const duplicate = list.some((l) => keyOf(name) === keyOf(l.name))
   function toggle(i: number) {
     const row = { ...list[i] },
-      k = keyOf(row.name),
-      next = { ...book.stock }
+      now = stock[stockKey(row.name)]
+    const mark = (f: Food) => f.level + ' ' + f.expiry
     if (!row.checked) {
-      row.before = next[k]
-      next[k] = food(stock[k]?.name || row.name)
-      row.receipt = JSON.stringify(next[k])
-    } else if (JSON.stringify(next[k]) === row.receipt) {
-      if (row.before) next[k] = row.before
-      else delete next[k]
-    }
+      const bought = food(now?.name || row.name)
+      // Chưa đọc được tủ lạnh thì không biết trước đó có gì, nên bỏ tick sẽ không hoàn lại.
+      const known = !pantry.loading && !pantry.error
+      row.before = known ? now : undefined
+      row.receipt = known ? mark(bought) : undefined
+      adjust([bought])
+    } else if (now && mark(now) === row.receipt) adjust([row.before ?? { ...now, level: 'out' }])
     row.checked = !row.checked
-    patch({ stock: next, list: list.map((l, j) => (j === i ? row : l)) })
+    patch({ list: list.map((l, j) => (j === i ? row : l)) })
   }
   function finish() {
     patch({ list: list.filter((l) => !l.checked) })
