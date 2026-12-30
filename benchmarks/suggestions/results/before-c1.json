@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-29T15:19:08.486Z",
+  "url": "http://localhost:8084/matching/suggestions?topN=20",
+  "concurrency": 1,
+  "seconds": 20,
+  "warmup": 10,
+  "machine": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12850HX",
+    "threads": 24,
+    "ramGB": 32,
+    "node": "v26.8.1"
+  },
+  "results": [
+    {
+      "requests": 28,
+      "errors": 0,
+      "rps": 1.4,
+      "p50": 714.5,
+      "p95": 840.7,
+      "p99": 866
+    },
+    {
+      "requests": 35,
+      "errors": 0,
+      "rps": 1.7,
+      "p50": 571.3,
+      "p95": 817.2,
+      "p99": 829
+    },
+    {
+      "requests": 31,
+      "errors": 0,
+      "rps": 1.5,
+      "p50": 654.9,
+      "p95": 725,
+      "p99": 764.5
+    }
+  ]
+}

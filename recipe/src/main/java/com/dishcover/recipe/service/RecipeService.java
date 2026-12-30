@@ -12,6 +12,7 @@ import com.dishcover.recipe.dto.RecipeDtos.NutritionResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeDetailResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeIngredientRequest;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeIngredientResponse;
+import com.dishcover.recipe.dto.RecipeDtos.RecipeScoringResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeStepRequest;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeStepResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeSummaryResponse;
@@ -101,6 +102,15 @@ public class RecipeService {
             page = repo.findAll(pageable);
         }
         return page.map(this::toSummary);
+    }
+
+    /**
+     * @param pageable thông tin phân trang
+     * @return trang công thức kèm nguyên liệu, đủ dữ liệu cho Matching chấm điểm
+     */
+    public Page<RecipeScoringResponse> listWithIngredients(Pageable pageable) {
+        return repo.findAll(pageable).map(r -> new RecipeScoringResponse(r.getId(), r.getName(), r.getSlug(),
+                r.getImageUrl(), toIngredients(r), toNutrition(r), r.getTags()));
     }
 
     /**
@@ -246,21 +256,27 @@ public class RecipeService {
                 r.getDifficulty(), r.getTags(), r.getImageUrl());
     }
 
-    private RecipeDetailResponse toDetail(Recipe r) {
-        List<RecipeIngredientResponse> ingredients = r.getIngredients().stream()
+    private List<RecipeIngredientResponse> toIngredients(Recipe r) {
+        return r.getIngredients().stream()
                 .map(i -> new RecipeIngredientResponse(
                         i.getName(), i.getNormalizedName(), i.getAmount(), i.getUnit(), i.isEssential(), i.getWeight()))
                 .toList();
+    }
+
+    private NutritionResponse toNutrition(Recipe r) {
+        RecipeNutrition n = r.getNutrition();
+        return n == null ? null
+                : new NutritionResponse(n.caloriesPerServing(), n.proteinPerServing(),
+                        n.carbPerServing(), n.fatPerServing(), n.incomplete());
+    }
+
+    private RecipeDetailResponse toDetail(Recipe r) {
         List<RecipeStepResponse> steps = r.getSteps().stream()
                 .map(s -> new RecipeStepResponse(s.getOrder(), s.getTitle(), s.getContent(), s.getDurationMinutes()))
                 .toList();
-        RecipeNutrition n = r.getNutrition();
-        NutritionResponse nutrition = n == null ? null
-                : new NutritionResponse(n.caloriesPerServing(), n.proteinPerServing(),
-                        n.carbPerServing(), n.fatPerServing(), n.incomplete());
         return new RecipeDetailResponse(r.getId(), r.getName(), r.getSlug(), r.getCookTimeMinutes(),
-                r.getDifficulty(), r.getTags(), r.getDietaryFlags(), ingredients, steps,
-                r.getServings(), nutrition,
+                r.getDifficulty(), r.getTags(), r.getDietaryFlags(), toIngredients(r), steps,
+                r.getServings(), toNutrition(r),
                 r.getImageUrl(), r.getVideoUrl());
     }
 }

@@ -13,46 +13,42 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 
 /**
  * Bug thật phát hiện lúc live-verify Stage 8 (2026-09-07, docs/specs/diet-direction-recommendation.md):
- * RecipeClient gửi size=500 nhưng Recipe Service tự kẹp về max-page-size=100
- * (recipe/application.yml) — client trước đây chỉ lấy ĐÚNG 1 trang, bỏ sót mọi công thức ở trang
- * sau khi tổng công thức > 100 (153 công thức thật lúc phát hiện, mất 53 cái — gần hết batch
+ * Recipe Service kẹp size về max-page-size=100 (recipe/application.yml) — client trước
+ * đây chỉ lấy ĐÚNG 1 trang, bỏ sót mọi công thức ở trang sau khi tổng công thức > 100 (153 công thức thật lúc phát hiện, mất 53 cái — gần hết batch
  * Spoonacular Stage 7, seed SAU CÙNG nên rơi vào trang bị bỏ sót). Ảnh hưởng TOÀN BỘ
  * /matching/suggestions, không riêng gì TagPreferenceRule.
  */
 class RecipeClientTest {
 
+    private static final String URL = "http://recipe/recipes/with-ingredients?size=100&page=";
+
+    /** Mỗi trang đúng 1 lời gọi: MockRestServiceServer báo lỗi nếu client gọi thêm URL nào khác. */
     @Test
     void getAllRecipesWithIngredientsFetchesEveryPageNotJustTheFirst() {
         RestClient.Builder builder = RestClient.builder();
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
         RecipeClient client = new RecipeClient(builder, "http://recipe");
 
-        server.expect(requestTo("http://recipe/recipes?size=500"))
+        server.expect(requestTo(URL + 0))
                 .andRespond(withSuccess("""
-                        {"content":[{"id":"r1"},{"id":"r2"}],"last":false}
+                        {"content":[
+                          {"id":"r1","name":"r1","slug":"r1","imageUrl":null,"tags":["chay"],
+                           "nutrition":{"caloriesPerServing":320.0},
+                           "ingredients":[{"name":"Cà chua","normalizedName":"ca chua","essential":true,"weight":1.0}]},
+                          {"id":"r2","name":"r2","slug":"r2","imageUrl":null,"ingredients":[]}
+                        ],"last":false}
                         """, MediaType.APPLICATION_JSON));
-        server.expect(requestTo("http://recipe/recipes?size=500&page=1"))
+        server.expect(requestTo(URL + 1))
                 .andRespond(withSuccess("""
-                        {"content":[{"id":"r3"}],"last":true}
-                        """, MediaType.APPLICATION_JSON));
-
-        server.expect(requestTo("http://recipe/recipes/r1"))
-                .andRespond(withSuccess("""
-                        {"id":"r1","name":"r1","slug":"r1","imageUrl":null,"ingredients":[]}
-                        """, MediaType.APPLICATION_JSON));
-        server.expect(requestTo("http://recipe/recipes/r2"))
-                .andRespond(withSuccess("""
-                        {"id":"r2","name":"r2","slug":"r2","imageUrl":null,"ingredients":[]}
-                        """, MediaType.APPLICATION_JSON));
-        server.expect(requestTo("http://recipe/recipes/r3"))
-                .andRespond(withSuccess("""
-                        {"id":"r3","name":"r3","slug":"r3","imageUrl":null,"ingredients":[]}
+                        {"content":[{"id":"r3","name":"r3","slug":"r3","imageUrl":null,"ingredients":[]}],"last":true}
                         """, MediaType.APPLICATION_JSON));
 
         List<RecipeDetailDto> result = client.getAllRecipesWithIngredients();
 
-        assertEquals(3, result.size());
         assertEquals(List.of("r1", "r2", "r3"), result.stream().map(RecipeDetailDto::id).toList());
+        assertEquals("ca chua", result.get(0).ingredients().get(0).normalizedName());
+        assertEquals(320.0, result.get(0).nutrition().caloriesPerServing());
+        assertEquals(List.of("chay"), result.get(0).tags());
         server.verify();
     }
 
@@ -62,18 +58,12 @@ class RecipeClientTest {
         MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
         RecipeClient client = new RecipeClient(builder, "http://recipe");
 
-        server.expect(requestTo("http://recipe/recipes?size=500"))
+        server.expect(requestTo(URL + 0))
                 .andRespond(withSuccess("""
-                        {"content":[{"id":"r1"}],"last":true}
-                        """, MediaType.APPLICATION_JSON));
-        server.expect(requestTo("http://recipe/recipes/r1"))
-                .andRespond(withSuccess("""
-                        {"id":"r1","name":"r1","slug":"r1","imageUrl":null,"ingredients":[]}
+                        {"content":[{"id":"r1","name":"r1","slug":"r1","imageUrl":null,"ingredients":[]}],"last":true}
                         """, MediaType.APPLICATION_JSON));
 
-        List<RecipeDetailDto> result = client.getAllRecipesWithIngredients();
-
-        assertEquals(1, result.size());
+        assertEquals(1, client.getAllRecipesWithIngredients().size());
         server.verify(); // không có expect nào cho page=1 -> nếu client lỡ gọi thêm sẽ tự fail
     }
 }

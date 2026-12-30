@@ -77,6 +77,29 @@ class RecipeFlowIntegrationTest {
         return id;
     }
 
+    /** Endpoint cho Matching chấm điểm: công khai, có nguyên liệu, không kèm các bước nấu. */
+    @Test
+    void listWithIngredientsReturnsScoringDataWithoutSteps() throws Exception {
+        String id = create("Trứng chấm điểm", "scoring-test");
+        int lastPage = (int) ((repo.count() - 1) / 100);
+
+        String body = mvc.perform(get("/recipes/with-ingredients?size=100&page=" + lastPage))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.last").value(true))
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+
+        for (var recipe : mapper.readTree(body).get("content")) {
+            if (recipe.get("id").asText().equals(id)) {
+                org.junit.jupiter.api.Assertions.assertEquals(
+                        "trung ga", recipe.get("ingredients").get(0).get("normalizedName").asText());
+                org.junit.jupiter.api.Assertions.assertEquals("scoring-test", recipe.get("tags").get(0).asText());
+                org.junit.jupiter.api.Assertions.assertFalse(recipe.has("steps"));
+                return;
+            }
+        }
+        org.junit.jupiter.api.Assertions.fail("không thấy công thức vừa tạo ở trang cuối");
+    }
+
     @Test
     void listWithoutTokenReturns200() throws Exception {
         mvc.perform(get("/recipes")).andExpect(status().isOk());

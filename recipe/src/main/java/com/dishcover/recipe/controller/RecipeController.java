@@ -3,6 +3,7 @@ package com.dishcover.recipe.controller;
 import com.dishcover.common.security.RequestTokenExtractor;
 import com.dishcover.recipe.dto.RecipeDtos.CreateRecipeRequest;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeDetailResponse;
+import com.dishcover.recipe.dto.RecipeDtos.RecipeScoringResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeSummaryResponse;
 import com.dishcover.recipe.dto.RecipeDtos.UpdateRecipeRequest;
 import com.dishcover.recipe.service.RecipeService;
@@ -55,6 +56,18 @@ public class RecipeController {
                                              @RequestParam(required = false) String q,
                                              Pageable pageable) {
         return service.list(tag, difficulty, q, pageable);
+    }
+
+    /**
+     * Liệt kê công thức kèm nguyên liệu, có phân trang — Matching Service dùng để chấm điểm mà
+     * không phải gọi {@code GET /recipes/{id}} cho từng công thức. Không kèm các bước nấu.
+     *
+     * @param pageable thông tin phân trang; size bị kẹp theo max-page-size như {@code GET /recipes}
+     * @return trang công thức kèm nguyên liệu
+     */
+    @GetMapping("/with-ingredients")
+    public Page<RecipeScoringResponse> listWithIngredients(Pageable pageable) {
+        return service.listWithIngredients(pageable);
     }
 
     /**
