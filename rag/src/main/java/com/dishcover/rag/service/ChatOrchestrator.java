@@ -87,7 +87,7 @@ public class ChatOrchestrator {
         return new ChatResponse(answer, sourceRecipeIds, fallback, dietaryWarnings);
     }
 
-    /** ALLERGY + DIET đều đưa vào text — DIET chỉ ràng buộc mềm ở prompt (mục 1.3), ALLERGY đã lọc cứng ở HybridRetriever rồi. */
+    /** ALLERGY + DIET đều đưa vào text để LLM diễn đạt; việc lọc cứng cả hai đã làm ở HybridRetriever. */
     private String formatDietaryText(List<DietaryPreferenceDto> prefs) {
         if (prefs.isEmpty()) {
             return "(không có thông tin)";
