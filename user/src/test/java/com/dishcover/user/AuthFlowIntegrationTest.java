@@ -194,6 +194,41 @@ class AuthFlowIntegrationTest {
                 .andExpect(jsonPath("$.value").value("2 người"));
     }
 
+    private org.springframework.test.web.servlet.ResultActions addPreference(String token, String type, String value)
+            throws Exception {
+        return mvc.perform(post("/users/me/dietary-preferences")
+                .header("Authorization", "Bearer " + token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"type\":\"%s\",\"value\":\"%s\"}".formatted(type, value)));
+    }
+
+    /** Lưu dị ứng hệ thống không lọc được sẽ khiến người dùng tưởng mình đã an toàn. */
+    @Test
+    void unknownAllergyRejected() throws Exception {
+        String token = register("unknown-allergy@b.com", "secret1");
+        addPreference(token, "ALLERGY", "tôm càng xanh")
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("UNKNOWN_DIET_VALUE"));
+
+        mvc.perform(get("/users/me/dietary-preferences").header("Authorization", "Bearer " + token))
+                .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void unknownDietRejected() throws Exception {
+        addPreference(register("unknown-diet@b.com", "secret1"), "DIET", "keto")
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("UNKNOWN_DIET_VALUE"));
+    }
+
+    @Test
+    void knownDietValuesAccepted() throws Exception {
+        String token = register("known-diet@b.com", "secret1");
+        for (String value : java.util.List.of("Chay", "Ăn chay", "Thuần chay")) {
+            addPreference(token, "DIET", value).andExpect(status().isCreated());
+        }
+    }
+
     @Test
     void badTypeRejectedByValidation() throws Exception {
         String token = register("bad@b.com", "secret1");

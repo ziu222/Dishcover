@@ -13,6 +13,7 @@ import com.dishcover.user.exception.ApiExceptions.EmailNotVerifiedException;
 import com.dishcover.user.exception.ApiExceptions.InvalidOtpException;
 import com.dishcover.user.exception.ApiExceptions.OtpExpiredException;
 import com.dishcover.user.exception.ApiExceptions.TooSoonException;
+import com.dishcover.user.exception.ApiExceptions.UnknownDietValueException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -64,6 +65,11 @@ public class GlobalExceptionHandler extends CommonExceptionHandler {
     @ExceptionHandler(OtpExpiredException.class)
     ResponseEntity<ApiError> handleOtpExpired(OtpExpiredException ex) {
         return build(HttpStatus.UNPROCESSABLE_ENTITY, "OTP_EXPIRED", ex.getMessage());
+    }
+
+    @ExceptionHandler(UnknownDietValueException.class)
+    ResponseEntity<ApiError> handleUnknownDietValue(UnknownDietValueException ex) {
+        return build(HttpStatus.UNPROCESSABLE_ENTITY, "UNKNOWN_DIET_VALUE", ex.getMessage());
     }
 
     @ExceptionHandler(TooSoonException.class)

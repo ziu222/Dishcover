@@ -61,6 +61,16 @@ public final class ApiExceptions {
         }
     }
 
+    /** 422 — dị ứng/chế độ ăn hệ thống không lọc được, không lưu để người dùng khỏi tưởng đã an toàn. */
+    public static class UnknownDietValueException extends RuntimeException {
+        /**
+         * @param value giá trị người dùng gửi lên
+         */
+        public UnknownDietValueException(String value) {
+            super("Chưa hỗ trợ \"" + value + "\". Hãy chọn một mục trong danh sách.");
+        }
+    }
+
     /** 429 — gọi resend-otp quá sớm, còn trong cửa sổ cooldown. */
     public static class TooSoonException extends RuntimeException {
         public TooSoonException(long secondsRemaining) {
