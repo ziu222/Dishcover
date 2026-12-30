@@ -241,6 +241,7 @@ function useData(demo: boolean) {
     logout: auth.logout,
     url: (path = '') => (demo ? '/xem-thu' : '') + path || '/',
     failure,
+    dismiss: () => fail(''),
   }
 }
 const Context = createContext<ReturnType<typeof useData> | null>(null)
