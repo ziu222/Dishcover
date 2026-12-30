@@ -1,0 +1,395 @@
+[
+  {
+    "recipeId": "au_full_english_breakfast",
+    "name": "Full English Breakfast",
+    "slug": "full-english-breakfast",
+    "score": 1.975814275814276,
+    "matchedIngredients": [
+      "Trứng gà",
+      "Cà chua"
+    ],
+    "missingIngredients": [
+      "Thịt xông khói",
+      "Xúc xích",
+      "Nấm mỡ",
+      "Bánh mì",
+      "Đậu trắng"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Full_English_breakfast_%28cropped%29.jpg"
+  },
+  {
+    "recipeId": "vn_com_chien_trung",
+    "name": "Cơm chiên trứng",
+    "slug": "com-chien-trung",
+    "score": 1.8674982674982674,
+    "matchedIngredients": [
+      "Trứng gà",
+      "Cà rốt",
+      "Hành lá"
+    ],
+    "missingIngredients": [
+      "Cơm nguội",
+      "Dầu ăn"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Fried_rice_with_chicken_%2817234644521%29.jpg"
+  },
+  {
+    "recipeId": "au_yorkshire_pudding",
+    "name": "Yorkshire Pudding",
+    "slug": "yorkshire-pudding",
+    "score": 1.5602448602448602,
+    "matchedIngredients": [
+      "Trứng gà",
+      "Sữa tươi"
+    ],
+    "missingIngredients": [
+      "Bột mì",
+      "Dầu ăn"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Yorkshire_Puddings_on_plate.jpg"
+  },
+  {
+    "recipeId": "spoon_715769",
+    "name": "Broccolini Quinoa Pilaf",
+    "slug": "broccolini-quinoa-pilaf",
+    "score": 1.4421493127743128,
+    "matchedIngredients": [
+      "onion"
+    ],
+    "missingIngredients": [
+      "broccolini",
+      "garlic clove",
+      "olive oil",
+      "quinoa",
+      "vegetable broth",
+      "walnuts"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/715769-556x370.jpg"
+  },
+  {
+    "recipeId": "mealdb_52961",
+    "name": "Bánh pudding Ricotta Ý",
+    "slug": "budino-di-ricotta",
+    "score": 1.3736415148179852,
+    "matchedIngredients": [
+      "Trứng gà"
+    ],
+    "missingIngredients": [
+      "Phô mai ricotta",
+      "Bột mì",
+      "Đường",
+      "Quế",
+      "Chanh vàng",
+      "Rượu rum đen",
+      "Đường bột (đường phấn)"
+    ],
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1549542877.jpg"
+  },
+  {
+    "recipeId": "au_caprese",
+    "name": "Salad Caprese",
+    "slug": "salad-caprese",
+    "score": 1.364618760772607,
+    "matchedIngredients": [
+      "Cà chua"
+    ],
+    "missingIngredients": [
+      "Phô mai",
+      "Húng quế",
+      "Dầu ô liu"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Caprese-1_%28tigher_crop%29.jpg"
+  },
+  {
+    "recipeId": "mealdb_53367",
+    "name": "Cơm chiên gà",
+    "slug": "chicken-fried-rice",
+    "score": 1.3597845097845098,
+    "matchedIngredients": [
+      "Trứng gà",
+      "Hành tây",
+      "Tỏi"
+    ],
+    "missingIngredients": [
+      "Thịt gà",
+      "Muối",
+      "Dầu hạt cải",
+      "Bột gừng",
+      "Cà rốt",
+      "Đậu Hà Lan",
+      "Gạo thơm (jasmine)",
+      "Hành lá",
+      "Ngũ vị hương",
+      "Nước tương",
+      "Dầu mè"
+    ],
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wuyd2h1765655837.jpg"
+  },
+  {
+    "recipeId": "vn_dau_hu_sot_ca_chua",
+    "name": "Đậu hũ sốt cà chua",
+    "slug": "dau-hu-sot-ca-chua",
+    "score": 1.3361504861504863,
+    "matchedIngredients": [
+      "Cà chua",
+      "Hành lá",
+      "Tỏi"
+    ],
+    "missingIngredients": [
+      "Đậu hũ"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Tomato-sauced_tofu.jpg"
+  },
+  {
+    "recipeId": "spoon_716004",
+    "name": "Quinoa and Chickpea Salad with Sun-Dried Tomatoes and Dried Cherries",
+    "slug": "quinoa-and-chickpea-salad-with-sun-dried-tomatoes-and-dried-cherries",
+    "score": 1.308858858858859,
+    "matchedIngredients": [],
+    "missingIngredients": [
+      "cashews",
+      "dried cherries",
+      "dried chickpeas",
+      "dried thyme",
+      "ground cumin",
+      "honey",
+      "juice of orange",
+      "olive oil",
+      "quinoa",
+      "red wine vinegar",
+      "sea-salt",
+      "sun-dried tomatoes",
+      "turmeric"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/716004-556x370.jpg"
+  },
+  {
+    "recipeId": "mealdb_52844",
+    "name": "Lasagne",
+    "slug": "lasagne",
+    "score": 1.2999537999538,
+    "matchedIngredients": [
+      "Hành tây",
+      "Tỏi",
+      "Thịt bò"
+    ],
+    "missingIngredients": [
+      "Dầu ô liu",
+      "Thịt xông khói",
+      "Cần tây",
+      "Cà rốt",
+      "Sốt cà chua đặc",
+      "Cà chua băm",
+      "Mật ong",
+      "Vỏ bánh lasagne",
+      "Kem chua Pháp (crème fraîche)",
+      "Phô mai mozzarella viên",
+      "Phô mai",
+      "Lá húng quế"
+    ],
+    "imageUrl": "https://www.themealdb.com/images/media/meals/wtsvxx1511296896.jpg"
+  },
+  {
+    "recipeId": "mealdb_52947",
+    "name": "Đậu hũ Ma Bà (Ma Po Tofu)",
+    "slug": "ma-po-tofu",
+    "score": 1.288826252287791,
+    "matchedIngredients": [
+      "Thịt bò",
+      "Tỏi"
+    ],
+    "missingIngredients": [
+      "Đậu hũ",
+      "Dầu mè",
+      "Tương đậu cay Tứ Xuyên",
+      "Đậu đen lên men",
+      "Tiêu",
+      "Muối",
+      "Hạt tiêu Tứ Xuyên",
+      "Nước tương",
+      "Nước",
+      "Dầu ô liu",
+      "Hành lá",
+      "Hành lá",
+      "Gừng",
+      "Nước",
+      "Bột bắp"
+    ],
+    "imageUrl": "https://www.themealdb.com/images/media/meals/1525874812.jpg"
+  },
+  {
+    "recipeId": "au_crepes",
+    "name": "Crêpes",
+    "slug": "crepes",
+    "score": 1.2725891572045418,
+    "matchedIngredients": [
+      "Trứng gà",
+      "Sữa tươi"
+    ],
+    "missingIngredients": [
+      "Bột mì",
+      "Bơ",
+      "Đường"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/09/Crepes_dsc07085.jpg"
+  },
+  {
+    "recipeId": "spoon_641387",
+    "name": "Delicious Creamy Lentils and Chestnuts Soup",
+    "slug": "delicious-creamy-lentils-and-chestnuts-soup",
+    "score": 1.2320290482790481,
+    "matchedIngredients": [
+      "garlic",
+      "onion",
+      "potato"
+    ],
+    "missingIngredients": [
+      "bay leaf",
+      "roasted chestnuts",
+      "lentils",
+      "olive oil",
+      "roma tomatoes",
+      "salt and pepper"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/641387-556x370.jpg"
+  },
+  {
+    "recipeId": "spoon_716627",
+    "name": "Easy Homemade Rice and Beans",
+    "slug": "easy-homemade-rice-and-beans",
+    "score": 1.2013572363572362,
+    "matchedIngredients": [
+      "onion",
+      "rice"
+    ],
+    "missingIngredients": [
+      "black beans",
+      "canned tomatoes",
+      "chili powder",
+      "cumin",
+      "ground pepper",
+      "optional: of hot sauce",
+      "olive oil",
+      "water"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/716627-556x370.jpg"
+  },
+  {
+    "recipeId": "spoon_636589",
+    "name": "Butternut Squash Frittata",
+    "slug": "butternut-squash-frittata",
+    "score": 1.1938288288288288,
+    "matchedIngredients": [],
+    "missingIngredients": [
+      "butternut squash",
+      "goat cheese",
+      "liquid egg substitute",
+      "non-fat milk",
+      "bell pepper"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/636589-556x370.jpg"
+  },
+  {
+    "recipeId": "spoon_1697645",
+    "name": "Cauliflower Rice",
+    "slug": "cauliflower-rice",
+    "score": 1.184024024024024,
+    "matchedIngredients": [],
+    "missingIngredients": [
+      "cauliflower",
+      "olive oil",
+      "leek",
+      "salt and pepper",
+      "flat leaf parsley"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/1697645-556x370.jpg"
+  },
+  {
+    "recipeId": "spoon_1132339",
+    "name": "Garlic Lemon Chili Broccoli",
+    "slug": "garlic-lemon-chili-broccoli",
+    "score": 1.1824426236190941,
+    "matchedIngredients": [
+      "garlic"
+    ],
+    "missingIngredients": [
+      "broccoli",
+      "lemon juice",
+      "rice vinegar",
+      "dijon mustard",
+      "olive oil",
+      "red pepper flakes",
+      "salt and pepper"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/1132339-556x370.jpg"
+  },
+  {
+    "recipeId": "au_ratatouille",
+    "name": "Ratatouille",
+    "slug": "ratatouille",
+    "score": 1.118895818895819,
+    "matchedIngredients": [
+      "Cà chua",
+      "Hành tây",
+      "Tỏi"
+    ],
+    "missingIngredients": [
+      "Bí ngòi",
+      "Cà tím",
+      "Ớt chuông",
+      "Dầu ô liu",
+      "Cỏ xạ hương"
+    ],
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Ratatouille_home_cooked.jpg"
+  },
+  {
+    "recipeId": "spoon_982371",
+    "name": "Instant Pot Quinoa Grain Bowl",
+    "slug": "instant-pot-quinoa-grain-bowl",
+    "score": 1.1115015015015015,
+    "matchedIngredients": [],
+    "missingIngredients": [
+      "avocado",
+      "broccoli",
+      "rainbow cherry tomatoes",
+      "clementine",
+      "kale",
+      "quinoa",
+      "salt and pepper",
+      "baby brussell sprouts",
+      "stock"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/982371-556x370.jpg"
+  },
+  {
+    "recipeId": "spoon_782601",
+    "name": "Red Kidney Bean Jambalaya",
+    "slug": "red-kidney-bean-jambalaya",
+    "score": 1.0939106689106688,
+    "matchedIngredients": [
+      "garlic",
+      "onion"
+    ],
+    "missingIngredients": [
+      "brown rice",
+      "carrots",
+      "celery",
+      "celery seed",
+      "kidney beans",
+      "marjoram",
+      "thyme",
+      "eggplant",
+      "green beans",
+      "ground pepper",
+      "ground sage",
+      "liquid smoke",
+      "olive oil",
+      "bell pepper",
+      "sea salt",
+      "sriracha",
+      "tomatoes",
+      "vegetable stock"
+    ],
+    "imageUrl": "https://img.spoonacular.com/recipes/782601-556x370.jpg"
+  }
+]
