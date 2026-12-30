@@ -1,5 +1,7 @@
 package com.dishcover.user.service;
 
+import com.dishcover.common.diet.DietProfile;
+import com.dishcover.common.ingredient.IngredientCatalog;
 import com.dishcover.user.dto.CalorieGoalDtos.CalorieGoalRequest;
 import com.dishcover.user.dto.CalorieGoalDtos.CalorieGoalResponse;
 import com.dishcover.user.dto.DietaryDtos.DietaryPreferenceRequest;
@@ -10,6 +12,7 @@ import com.dishcover.user.entity.CalorieGoal;
 import com.dishcover.user.entity.DietaryPreference;
 import com.dishcover.user.entity.User;
 import com.dishcover.common.exception.ResourceNotFoundException;
+import com.dishcover.user.exception.ApiExceptions.UnknownDietValueException;
 import com.dishcover.user.repository.CalorieGoalRepository;
 import com.dishcover.user.repository.DietaryPreferenceRepository;
 import com.dishcover.user.repository.UserRepository;
@@ -28,12 +31,14 @@ public class UserService {
     private final UserRepository users;
     private final DietaryPreferenceRepository preferences;
     private final CalorieGoalRepository calorieGoals;
+    private final IngredientCatalog catalog;
 
     public UserService(UserRepository users, DietaryPreferenceRepository preferences,
-                        CalorieGoalRepository calorieGoals) {
+                        CalorieGoalRepository calorieGoals, IngredientCatalog catalog) {
         this.users = users;
         this.preferences = preferences;
         this.calorieGoals = calorieGoals;
+        this.catalog = catalog;
     }
 
     /**
@@ -91,11 +96,15 @@ public class UserService {
      * @param req    thông tin mục cần thêm (type, value)
      * @return mục hồ sơ ăn uống đã có hoặc vừa tạo
      * @throws com.dishcover.common.exception.ResourceNotFoundException nếu user không tồn tại
+     * @throws UnknownDietValueException nếu là dị ứng/chế độ ăn hệ thống không lọc được
      */
     @Transactional
     public DietaryPreferenceResponse addPreference(Long userId, DietaryPreferenceRequest req) {
         requireUser(userId);
         String value = req.value().trim();
+        if (!DietProfile.isRecognized(req.type(), value, catalog)) {
+            throw new UnknownDietValueException(value);
+        }
         DietaryPreference existing = preferences.findByUserIdAndTypeAndValue(userId, req.type(), value)
                 .orElse(null);
         if (existing != null) {
