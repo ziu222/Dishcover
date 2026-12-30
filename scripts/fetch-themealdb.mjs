@@ -78,12 +78,12 @@ function inferDietaryFlags(ings) {
     const e = byNorm.get(ing.normalized_name);
     if (e) {
       // Ưu tiên catalog vì chính xác hơn regex
-      if (e.allergenGroup === "trung") flags.add("contains_egg");
-      if (e.allergenGroup === "ca" || e.allergenGroup === "hai_san") flags.add("contains_seafood");
-      if (e.allergenGroup === "sua") flags.add("contains_dairy");
-      if (e.allergenGroup === "gluten") flags.add("contains_gluten");
-      if (e.allergenGroup === "dau_phong" || e.allergenGroup === "hat") flags.add("contains_nuts");
-      if (e.allergenGroup === "me") flags.add("contains_sesame");
+      if (e.allergenGroups.includes("trung")) flags.add("contains_egg");
+      if (e.allergenGroups.includes("ca") || e.allergenGroups.includes("hai_san")) flags.add("contains_seafood");
+      if (e.allergenGroups.includes("sua")) flags.add("contains_dairy");
+      if (e.allergenGroups.includes("gluten")) flags.add("contains_gluten");
+      if (e.allergenGroups.includes("dau_phong") || e.allergenGroups.includes("hat")) flags.add("contains_nuts");
+      if (e.allergenGroups.includes("me")) flags.add("contains_sesame");
       if (e.category === "thit") flags.add("contains_meat");
     }
     // Chạy regex CẢ KHI đã khớp catalog: catalog xếp "Nước dùng gà" vào do_kho nên không ra
