@@ -162,7 +162,7 @@ public class HybridRetriever {
         return allIngredients.stream()
                 .map(catalog::lookup)
                 .flatMap(Optional::stream)
-                .filter(e -> e.allergenGroup() != null && allergens.contains(e.allergenGroup()))
+                .filter(e -> e.allergenGroups().stream().anyMatch(allergens::contains))
                 .map(IngredientEntry::canonicalName)
                 .distinct()
                 .toList();

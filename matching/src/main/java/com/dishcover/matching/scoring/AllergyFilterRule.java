@@ -40,8 +40,8 @@ public class AllergyFilterRule implements ScoringRule {
 
     private boolean violates(RecipeIngredientDto ingredient, MatchingContext ctx) {
         return catalog.lookup(ingredient.normalizedName())
-                .map(IngredientEntry::allergenGroup)
-                .filter(group -> group != null && ctx.userAllergenGroups().contains(group))
+                .map(IngredientEntry::allergenGroups)
+                .filter(groups -> groups.stream().anyMatch(ctx.userAllergenGroups()::contains))
                 .isPresent();
     }
 }
