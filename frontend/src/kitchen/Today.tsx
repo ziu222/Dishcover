@@ -16,7 +16,18 @@ import {
   Trash,
 } from '@phosphor-icons/react'
 import { useKitchen, useSuggestions } from './store'
-import { day, needs, group, groups, household, soon, expired, mergeList, stockKey } from './model'
+import {
+  day,
+  needs,
+  group,
+  groups,
+  household,
+  soon,
+  expired,
+  mergeList,
+  names,
+  stockKey,
+} from './model'
 import { Sheet, Photo, Meta, BasketArt, PotArt, Notice, Back } from './ui'
 import type { RecipeDetail } from '../types'
 
@@ -54,7 +65,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
   const [sheet, setSheet] = useState<number | 'guests' | 'more' | 'cancel' | null>(null)
   const [editing, edit] = useState(false)
   const chosen = meal && !editing
-  const missing = (r: RecipeDetail) => needs([r], stock, guests).filter((l) => !l.review).length
+  const lack = (r: RecipeDetail) => needs([r], stock, guests)
   const slots = guests === 1 ? [0, candidates.some((r) => group(r) === 1) ? 1 : 2] : [0, 1, 2]
   const suggested = slots
     .map(
@@ -63,7 +74,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
           .filter((r) => group(r) === g)
           .sort((a, b) => {
             const score = (r: RecipeDetail) =>
-              missing(r) -
+              names(lack(r), 'must').length -
               r.ingredients.filter((i) => {
                 const f = stock[stockKey(i.name)]
                 return f && soon(f) && f.level !== 'out' && !expired(f)
@@ -86,7 +97,10 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
   const lines = chosen
     ? book.list.filter((l) => l.days.includes(date) && !l.checked)
     : needs(dishes, stock, guests)
-  const count = lines.filter((l) => !l.review).length
+  const must = names(lines, 'must'),
+    extra = names(lines, 'extra'),
+    low = names(lines, 'low'),
+    count = must.length
   const available = Object.values(stock).filter((f) => f.level !== 'out' && !expired(f))
   const urgent = available
     .filter(soon)
@@ -185,7 +199,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
           {chosen ? (
             <p className="hint chosen">
               <CheckCircle weight="fill" />
-              Đã chốt bữa · {count ? 'Còn ' + count + ' thứ cần mua' : 'Sẵn sàng nấu'}
+              Đã chốt bữa · {count ? 'Còn ' + count + ' thứ phải mua' : 'Nấu được rồi'}
             </p>
           ) : pantry.error ? (
             <div className="warning">
@@ -212,7 +226,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
                   <div>
                     <span className="kind">{groups[group(r)]}</span>
                     <h2>{r.name}</h2>
-                    <Meta dish={r} missing={pantry.error ? undefined : missing(r)} />
+                    <Meta dish={r} lines={pantry.error ? undefined : lack(r)} />
                   </div>
                 </Link>
                 {!chosen && (
@@ -254,7 +268,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
                 : !dishes.length
                   ? 'Chưa có bữa phù hợp'
                   : count
-                    ? 'Cần mua thêm'
+                    ? 'Phải mua'
                     : 'Đã đủ đồ chính'}
             </h2>
             {!pantry.error && (
@@ -271,16 +285,24 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
                 {count > 5 && <small>Và {count - 5} thứ khác</small>}
                 {!!dishes.length && (
                   <p>
-                    {lines.length - count
-                      ? lines.length - count + ' thứ cần xem lại ở nhà'
-                      : count
-                        ? 'Danh sách sẽ có trong Đi chợ.'
-                        : 'Bạn có thể bắt đầu nấu.'}
+                    {[
+                      extra.length && 'Thiếu ' + extra.length + ' thứ phụ, vẫn nấu được.',
+                      low.length && low.length + ' thứ sắp hết, nên kiểm tra lại.',
+                    ]
+                      .filter(Boolean)
+                      .join(' ') || (count ? '' : 'Bạn có thể bắt đầu nấu.')}
                   </p>
                 )}
               </>
             )}
           </div>
+          {!pantry.error && count + extra.length > 0 && (
+            <p className="to-buy mobile-only">
+              <strong>{count ? 'Phải mua: ' : 'Thiếu đồ phụ: '}</strong>
+              {(count ? must : extra).join(', ')}
+              {!count && '. Vẫn nấu được.'}
+            </p>
+          )}
           <div className="actions">
             {!chosen ? (
               <button
@@ -288,7 +310,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
                 disabled={!ids.length || pantry.error || invalid}
                 onClick={commit}
               >
-                Chốt bữa này <ArrowRight />
+                Nấu bữa này <ArrowRight />
               </button>
             ) : count ? (
               <>
@@ -382,7 +404,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
               <Photo dish={r} />
               <div>
                 {r.name}
-                <Meta dish={r} missing={missing(r)} />
+                <Meta dish={r} lines={lack(r)} />
               </div>
             </button>
           ))}
