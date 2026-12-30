@@ -3,8 +3,6 @@ package com.dishcover.inventory.controller;
 import com.dishcover.common.security.AuthenticatedUser;
 import com.dishcover.inventory.dto.InventoryDtos.AddItemRequest;
 import com.dishcover.inventory.dto.InventoryDtos.BatchAddRequest;
-import com.dishcover.inventory.dto.InventoryDtos.CookDeductRequest;
-import com.dishcover.inventory.dto.InventoryDtos.CookDeductResponse;
 import com.dishcover.inventory.dto.InventoryDtos.InventoryItemResponse;
 import com.dishcover.inventory.dto.InventoryDtos.UpdateItemRequest;
 import com.dishcover.inventory.service.InventoryService;
@@ -71,13 +69,11 @@ public class InventoryController {
     }
 
     /**
-     * Thêm một nguyên liệu nhập tay vào tủ lạnh ảo. Nếu đã tồn tại lô hàng cùng
-     * (userId, normalized_name, expiry_date), số lượng sẽ được cộng dồn vào dòng đó thay vì
-     * tạo dòng mới; khác lô (khác hạn dùng) thì tạo dòng riêng.
+     * Thêm một nguyên liệu nhập tay vào tủ lạnh ảo. Đã có thì dòng đó thành Còn nhiều với hạn mới.
      *
      * @param me người dùng đã xác thực, lấy từ JWT
      * @param req thông tin nguyên liệu cần thêm
-     * @return nguyên liệu sau khi thêm/gộp lô, HTTP 201
+     * @return nguyên liệu sau khi thêm, HTTP 201
      */
     @PostMapping
     public ResponseEntity<InventoryItemResponse> add(@AuthenticationPrincipal AuthenticatedUser me,
@@ -87,12 +83,12 @@ public class InventoryController {
 
     /**
      * Thêm nhiều nguyên liệu cùng lúc, dùng sau bước người dùng xác nhận kết quả nhận diện ảnh
-     * (nguồn được đánh dấu {@code IMAGE_RECOGNITION}). Áp dụng cùng quy tắc upsert theo lô như
+     * (nguồn được đánh dấu {@code IMAGE_RECOGNITION}). Áp dụng cùng quy tắc như
      * {@link #add}.
      *
      * @param me người dùng đã xác thực, lấy từ JWT
      * @param req danh sách nguyên liệu cần thêm
-     * @return danh sách nguyên liệu sau khi thêm/gộp lô, HTTP 201
+     * @return danh sách nguyên liệu sau khi thêm, HTTP 201
      */
     @PostMapping("/batch")
     public ResponseEntity<List<InventoryItemResponse>> addBatch(@AuthenticationPrincipal AuthenticatedUser me,
@@ -101,7 +97,7 @@ public class InventoryController {
     }
 
     /**
-     * Cập nhật một phần một dòng nguyên liệu (số lượng, đơn vị, hạn dùng, trạng thái), chỉ khi
+     * Cập nhật một phần một dòng nguyên liệu (mức, hạn dùng), chỉ khi
      * thuộc sở hữu người dùng hiện tại. Field null trong request giữ nguyên giá trị cũ.
      *
      * @param me người dùng đã xác thực, lấy từ JWT
@@ -126,20 +122,5 @@ public class InventoryController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal AuthenticatedUser me, @PathVariable Long id) {
         service.delete(me.userId(), id);
-    }
-
-    /**
-     * Trừ kho sau khi nấu ăn — client gửi danh sách nguyên liệu đã qua màn xác nhận (sửa số lượng
-     * thực tế), server trừ FEFO trên các lô còn dùng được. Không đủ trong tủ lạnh vẫn không chặn,
-     * trừ hết những gì có (xem {@code InventoryService.cookDeduct}).
-     *
-     * @param me  người dùng đã xác thực, lấy từ JWT
-     * @param req danh sách nguyên liệu cần trừ
-     * @return kết quả trừ kho cho từng nguyên liệu
-     */
-    @PostMapping("/cook-deduct")
-    public CookDeductResponse cookDeduct(@AuthenticationPrincipal AuthenticatedUser me,
-                                          @Valid @RequestBody CookDeductRequest req) {
-        return new CookDeductResponse(service.cookDeduct(me.userId(), req.items()));
     }
 }

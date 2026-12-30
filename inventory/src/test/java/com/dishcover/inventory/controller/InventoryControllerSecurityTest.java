@@ -73,15 +73,6 @@ class InventoryControllerSecurityTest {
                 .andExpect(status().isUnauthorized());
     }
 
-    /** Trừ kho sau khi nấu cũng là endpoint ghi -- cần token như add/addBatch. */
-    @Test
-    void cookDeductWithoutTokenReturns401() throws Exception {
-        mvc.perform(post("/inventory/items/cook-deduct")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"items\":[{\"normalizedName\":\"trung ga\",\"amount\":2,\"unit\":\"quả\"}]}"))
-                .andExpect(status().isUnauthorized());
-    }
-
     /** Danh sách gợi ý tên nguyên liệu (autocomplete) cũng chỉ yêu cầu JWT hợp lệ, không public. */
     @Test
     void catalogIngredientsWithoutTokenReturns401() throws Exception {
@@ -103,16 +94,6 @@ class InventoryControllerSecurityTest {
         mvc.perform(post("/inventory/items").header("Authorization", token())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"ingredientName\":\"" + name + "\",\"quantity\":1,\"unit\":\"g\"}"))
-                .andExpect(status().isUnprocessableEntity());
-    }
-
-    /** Đơn vị vượt cột VARCHAR(20) — trước đây không có ràng buộc nào, lọt xuống DB rồi lỗi. */
-    @Test
-    void oversizedUnitReturns422() throws Exception {
-        String unit = "u".repeat(50);
-        mvc.perform(post("/inventory/items").header("Authorization", token())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"ingredientName\":\"Muối\",\"quantity\":1,\"unit\":\"" + unit + "\"}"))
                 .andExpect(status().isUnprocessableEntity());
     }
 

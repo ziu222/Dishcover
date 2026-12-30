@@ -1,7 +1,12 @@
 package com.dishcover.inventory.repository;
 
+import com.dishcover.inventory.entity.Level;
 import com.dishcover.inventory.entity.UserIngredient;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -24,6 +29,11 @@ public interface UserIngredientRepository extends JpaRepository<UserIngredient, 
     /** Dọn sạch nguyên liệu của 1 user khi tài khoản bị xoá (gọi từ /internal). */
     void deleteByUserId(Long userId);
 
+    /** Bản sao trước khi gộp lô (V2__ingredient_levels.sql) cũng là dữ liệu của người dùng. */
+    @Modifying
+    @Query(nativeQuery = true, value = "DELETE FROM {h-schema}user_ingredients_legacy WHERE user_id = :userId")
+    void deleteLegacyByUserId(Long userId);
+
     /** Ownership check: chỉ trả về nếu dòng thuộc đúng user — dùng cho GET/PATCH/DELETE 1 item. */
     Optional<UserIngredient> findByIdAndUserId(Long id, Long userId);
 
@@ -37,34 +47,29 @@ public interface UserIngredientRepository extends JpaRepository<UserIngredient, 
     long deleteByIdAndUserId(Long id, Long userId);
 
     /**
-     * Cùng lô hàng = cùng user + cùng nguyên liệu + cùng hạn dùng (kể cả null — dùng
-     * "IS NOT DISTINCT FROM" qua @Query nếu cần, nhưng đơn giản hoá: chỉ coalesce ở tầng service
-     * khi expiryDate null thì luôn tạo dòng mới, không tìm lô cũ). Trả về {@code List} chứ không
-     * phải {@code Optional} vì KHÔNG có UNIQUE constraint ở tầng DB — có thể có nhiều dòng cùng
-     * khoá (VD khác đơn vị tính, hoặc trước đây từng race tạo trùng); InventoryService tự chọn
-     * dòng phù hợp để gộp. Xem InventoryService.upsert().
+     * Tạo dòng nếu người dùng chưa có nguyên liệu này. Hai yêu cầu cùng lúc thì database chỉ nhận
+     * một, yêu cầu kia không lỗi mà dùng chung dòng đó.
      */
-    List<UserIngredient> findByUserIdAndNormalizedNameAndExpiryDate(
-            Long userId, String normalizedName, LocalDate expiryDate);
+    @Modifying(flushAutomatically = true)
+    @Query(nativeQuery = true, value = """
+            INSERT INTO {h-schema}user_ingredients
+              (user_id, ingredient_name, normalized_name, expiry_date, source, level, version)
+            VALUES (:userId, :name, :normalizedName, :expiryDate, :source, 'PLENTY', 0)
+            ON CONFLICT DO NOTHING""")
+    void insertIfAbsent(Long userId, String name, String normalizedName, LocalDate expiryDate, String source);
 
-    /**
-     * Mọi lô của 1 nguyên liệu thuộc 1 user, KHÔNG lọc theo status ở tầng query — status hiển thị
-     * là derived (xem javadoc lớp {@code InventoryService}), lọc/sắp xếp FEFO thực hiện ở tầng
-     * service sau khi derive, không tin cột status thô.
-     *
-     * @param userId id người dùng
-     * @param normalizedName tên nguyên liệu đã chuẩn hóa
-     * @return mọi lô (kể cả USED/EXPIRED thô) của nguyên liệu này, chưa sắp xếp
-     */
-    List<UserIngredient> findByUserIdAndNormalizedName(Long userId, String normalizedName);
+    /** Khóa dòng tới hết transaction, để các yêu cầu đồng thời lần lượt cập nhật. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT i FROM UserIngredient i WHERE i.userId = :userId AND i.normalizedName = :normalizedName")
+    Optional<UserIngredient> findForUpdate(Long userId, String normalizedName);
 
     /**
      * Ứng viên cho quét cảnh báo hết hạn hàng ngày ({@code IngredientExpiryScanner}): mọi dòng
-     * chưa bị đánh dấu USED và có hạn dùng trong ngưỡng — NULL ở {@code expiryDate} tự động bị
+     * chưa hết và có hạn dùng trong ngưỡng — NULL ở {@code expiryDate} tự động bị
      * loại vì SQL {@code NULL <= threshold} luôn false, không cần điều kiện IS NOT NULL riêng.
      *
-     * @param status    trạng thái LƯU TRỮ (thô) cần loại trừ — luôn truyền {@code "USED"}
+     * @param level     mức cần loại trừ, luôn truyền {@link Level#OUT}
      * @param threshold ngày xa nhất còn tính là "sắp hết hạn" (hôm nay + NEAR_EXPIRY_DAYS)
      */
-    List<UserIngredient> findByStatusNotAndExpiryDateLessThanEqual(String status, LocalDate threshold);
+    List<UserIngredient> findByLevelNotAndExpiryDateLessThanEqual(Level level, LocalDate threshold);
 }
