@@ -23,7 +23,7 @@ npm run dev        # http://localhost:5173
 Frontend gọi API qua path tương đối `/api/...`; Vite dev proxy (`vite.config.ts`) chuyển sang
 **API Gateway `http://localhost:8080`** và cắt tiền tố `/api`. Vì vậy cần backend chạy để dùng thật:
 
-- `docker-setup/` (Postgres + Mongo)
+- `docker-setup/` (Postgres + Kafka)
 - User Service (8081), Recipe Service (8083), Gateway (8080)
 
 Màn đăng nhập/đăng ký gọi `/user-service/auth/*`; màn Home gọi `/recipe-service/recipes` (public).

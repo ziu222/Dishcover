@@ -19,7 +19,7 @@ public final class IndexDtos {
      * Matching Service chỉ lưu (JDBC thuần vào bảng {@code recipe_embeddings} đã có sẵn từ trước,
      * không tự gọi AI nào — xem javadoc {@code IndexController}).
      *
-     * @param recipeId id công thức bên Recipe Service (MongoDB) — soft-reference khác hệ DB
+     * @param recipeId id công thức bên Recipe Service — soft-reference khác schema
      * @param content  văn bản đại diện đã dùng để tính embedding (lưu lại để debug/tái tính sau)
      * @param embedding vector 768 chiều đã tính sẵn (RAG Service)
      * @param metadata  tùy chọn, thông tin phụ (VD tên món) — không dùng cho truy vấn, chỉ debug

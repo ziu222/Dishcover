@@ -13,7 +13,7 @@ public final class MatchingDtos {
     /**
      * DTO trả về cho client — 1 công thức được gợi ý kèm điểm số và phần nguyên liệu đã/còn thiếu.
      *
-     * @param recipeId id công thức bên Recipe Service (MongoDB)
+     * @param recipeId id công thức bên Recipe Service
      * @param name tên hiển thị của công thức
      * @param slug slug dùng cho URL thân thiện
      * @param score điểm số cuối cùng sau khi chạy hết chuỗi {@link com.dishcover.matching.scoring.ScoringRule}
