@@ -10,18 +10,7 @@ jobs:
   backend-test:
     runs-on: ubuntu-latest
     services:
-      # Chỉ Recipe Service cần Mongo thật cho test (không có H2-equivalent cho Mongo) — xem
-      # recipe/src/test/resources/application-test.yml. Các module khác dùng H2, không cần service.
-      mongo:
-        image: mongo:7
-        ports: ["27017:27017"]
-        env:
-          MONGO_INITDB_ROOT_USERNAME: larder_app
-          MONGO_INITDB_ROOT_PASSWORD: changeme
-        options: >-
-          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")' -u larder_app -p changeme --authenticationDatabase admin"
-          --health-interval 10s --health-timeout 5s --health-retries 10
-      # Test của Recipe chạy cả migration thật (text[], JSONB), H2 không thay được.
+      # Chỉ test của Recipe cần Postgres: chạy cả migration thật (text[], JSONB), H2 không thay được.
       postgres:
         image: postgres:16
         ports: ["5432:5432"]
@@ -44,8 +33,6 @@ jobs:
 
       - name: mvn test (toàn bộ 10 module)
         env:
-          MONGO_ROOT_USER: larder_app
-          MONGO_ROOT_PASSWORD: changeme
           POSTGRES_PASSWORD: changeme
         run: ./mvnw -B test
 
