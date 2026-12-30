@@ -34,6 +34,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
  */
 class MatchingServiceTest {
 
+    private static final String RECIPES_URL = "http://recipe/recipes/with-ingredients?size=100&page=0";
     private static final String BEARER = "Bearer test-token";
 
     private MockRestServiceServer inventoryServer;
@@ -86,23 +87,16 @@ class MatchingServiceTest {
                 .andExpect(header("Authorization", BEARER))
                 .andRespond(withSuccess("", MediaType.APPLICATION_JSON));
 
-        recipeServer.expect(requestTo("http://recipe/recipes?size=500"))
+        recipeServer.expect(requestTo(RECIPES_URL))
                 .andRespond(withSuccess("""
-                        {"content":[{"id":"r1"},{"id":"r2"}],"last":true}
-                        """, MediaType.APPLICATION_JSON));
-
-        recipeServer.expect(requestTo("http://recipe/recipes/r1"))
-                .andRespond(withSuccess("""
+                        {"content":[
                         {"id":"r1","name":"Trứng chiên cà chua","slug":"trung-chien-ca-chua","imageUrl":null,
                          "ingredients":[{"name":"trung ga","normalizedName":"trung ga","essential":true,"weight":1.0},
                                         {"name":"ca chua","normalizedName":"ca chua","essential":true,"weight":1.0},
-                                        {"name":"hanh la","normalizedName":"hanh la","essential":false,"weight":0.3}]}
-                        """, MediaType.APPLICATION_JSON));
-
-        recipeServer.expect(requestTo("http://recipe/recipes/r2"))
-                .andRespond(withSuccess("""
+                                        {"name":"hanh la","normalizedName":"hanh la","essential":false,"weight":0.3}]},
                         {"id":"r2","name":"Tôm rang me","slug":"tom-rang-me","imageUrl":null,
                          "ingredients":[{"name":"tom","normalizedName":"tom","essential":true,"weight":1.0}]}
+                        ],"last":true}
                         """, MediaType.APPLICATION_JSON));
 
         List<RecipeMatchResponse> result = service.suggest(BEARER, 5);
@@ -129,8 +123,10 @@ class MatchingServiceTest {
                 .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
         userServer.expect(requestTo("http://user/users/me/calorie-goal"))
                 .andRespond(withSuccess("", MediaType.APPLICATION_JSON));
-        recipeServer.expect(requestTo("http://recipe/recipes?size=500"))
-                .andRespond(withSuccess("{\"content\":[],\"last\":true}", MediaType.APPLICATION_JSON));
+        recipeServer.expect(requestTo(RECIPES_URL))
+                .andRespond(withSuccess("""
+                        {"content":[],"last":true}
+                        """, MediaType.APPLICATION_JSON));
 
         List<RecipeMatchResponse> result = service.suggest(BEARER, 999);
         assertEquals(0, result.size()); // không có recipe nào -> rỗng, không lỗi dù topN vượt MAX_TOP_N
@@ -141,24 +137,17 @@ class MatchingServiceTest {
         MatchingService service = buildService();
 
         // Không gọi Inventory/User ở đây -- searchByIngredients không cần bearerToken/user nào cả.
-        recipeServer.expect(requestTo("http://recipe/recipes?size=500"))
-                .andRespond(withSuccess("""
-                        {"content":[{"id":"r1"},{"id":"r2"}],"last":true}
-                        """, MediaType.APPLICATION_JSON));
-
-        recipeServer.expect(requestTo("http://recipe/recipes/r1"))
-                .andRespond(withSuccess("""
-                        {"id":"r1","name":"Trứng chiên cà chua","slug":"trung-chien-ca-chua","imageUrl":null,
-                         "ingredients":[{"normalizedName":"trung ga","essential":true,"weight":1.0},
-                                        {"normalizedName":"ca chua","essential":true,"weight":1.0}]}
-                        """, MediaType.APPLICATION_JSON));
-
         // r2 chứa "tom" -- allergenGroup "hai_san" -- nhưng searchByIngredients không nhận allergen
         // nào cả (Set.of()) nên KHÔNG bị loại, khác hẳn suggest() ở test phía trên.
-        recipeServer.expect(requestTo("http://recipe/recipes/r2"))
+        recipeServer.expect(requestTo(RECIPES_URL))
                 .andRespond(withSuccess("""
+                        {"content":[
+                        {"id":"r1","name":"Trứng chiên cà chua","slug":"trung-chien-ca-chua","imageUrl":null,
+                         "ingredients":[{"normalizedName":"trung ga","essential":true,"weight":1.0},
+                                        {"normalizedName":"ca chua","essential":true,"weight":1.0}]},
                         {"id":"r2","name":"Tôm rang me","slug":"tom-rang-me","imageUrl":null,
                          "ingredients":[{"normalizedName":"tom","essential":true,"weight":1.0}]}
+                        ],"last":true}
                         """, MediaType.APPLICATION_JSON));
 
         List<RecipeMatchResponse> result = service.searchByIngredients(List.of("Trứng gà", "Tôm"), 5);
@@ -188,24 +177,18 @@ class MatchingServiceTest {
         userServer.expect(requestTo("http://user/users/me/calorie-goal"))
                 .andRespond(withSuccess("", MediaType.APPLICATION_JSON));
 
-        recipeServer.expect(requestTo("http://recipe/recipes?size=500"))
-                .andRespond(withSuccess("""
-                        {"content":[{"id":"r1"},{"id":"r2"}],"last":true}
-                        """, MediaType.APPLICATION_JSON));
-
         // r1 và r2 khớp CÙNG 1 nguyên liệu (trung ga) -> điểm 5 rule đầu bằng nhau hệt nhau,
         // chỉ khác ở tags -> TagPreferenceRule là yếu tố duy nhất quyết định thứ hạng ở đây.
-        recipeServer.expect(requestTo("http://recipe/recipes/r1"))
+        recipeServer.expect(requestTo(RECIPES_URL))
                 .andRespond(withSuccess("""
+                        {"content":[
                         {"id":"r1","name":"Không chay","slug":"khong-chay","imageUrl":null,
                          "ingredients":[{"name":"trung ga","normalizedName":"trung ga","essential":true,"weight":1.0}],
-                         "tags":["lunch"]}
-                        """, MediaType.APPLICATION_JSON));
-        recipeServer.expect(requestTo("http://recipe/recipes/r2"))
-                .andRespond(withSuccess("""
+                         "tags":["lunch"]},
                         {"id":"r2","name":"Món chay","slug":"mon-chay","imageUrl":null,
                          "ingredients":[{"name":"trung ga","normalizedName":"trung ga","essential":true,"weight":1.0}],
                          "tags":["vegetarian","lunch"]}
+                        ],"last":true}
                         """, MediaType.APPLICATION_JSON));
 
         List<RecipeMatchResponse> result = service.suggest(BEARER, 5);

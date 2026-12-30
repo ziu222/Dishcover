@@ -116,6 +116,13 @@ public final class RecipeDtos {
     ) {
     }
 
+    /** Phần dữ liệu Matching Service cần để chấm điểm — không kèm các bước nấu để payload nhẹ. */
+    public record RecipeScoringResponse(
+            String id, String name, String slug, String imageUrl,
+            List<RecipeIngredientResponse> ingredients, NutritionResponse nutrition, List<String> tags
+    ) {
+    }
+
     /**
      * Response đầy đủ của một công thức, dùng cho {@code GET /recipes/{id}} và sau khi
      * create/update.
