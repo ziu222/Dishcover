@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react'
+import { createContext, useContext, useState, useEffect, useRef, type ReactNode } from 'react'
 import { useAuth } from '../auth/AuthContext'
 import { api, fetchAllPages } from '../lib/api'
 import type {
@@ -18,9 +18,9 @@ import {
   stockKey,
   samples,
   slugs,
-  day,
   type Notebook,
   type Food,
+  type Level,
   type Stock,
 } from './model'
 
@@ -36,6 +36,18 @@ function accented(name: string) {
   const plain = name.trim().toLowerCase() === keyOf(name)
   return canonical && plain && keyOf(canonical) === keyOf(name) ? canonical : name
 }
+const toStock = (items: InventoryItem[]): Stock =>
+  Object.fromEntries(
+    items.map((item) => [
+      stockKey(item.ingredientName),
+      food(
+        ingredientNames.get(keyOf(item.ingredientName)) || accented(item.ingredientName),
+        item.expiryDate || '',
+        item.level.toLowerCase() as Level,
+      ),
+    ]),
+  )
+const unsaved = 'Chưa lưu được tủ lạnh. Hãy thử lại.'
 export function load<T>(key: string, fallback: T): T {
   try {
     return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback
@@ -65,21 +77,24 @@ function useRemote<T>(skip: boolean, initialValue: T, request: () => Promise<T>)
     ...state,
     reload: () => reload((n) => n + 1),
     replace: (value: T) => set({ value, error: false, loading: false }),
+    update: (change: (value: T) => T) => set((s) => ({ ...s, value: change(s.value) })),
   }
 }
 function useData(demo: boolean) {
   const auth = useAuth()
   const storageKey = 'larder.kitchen.1.' + (demo ? 'preview' : auth.user!.id)
   const [book, setBook] = useState(() => load(storageKey, initial(demo)))
-  const [failure, fail] = useState(false)
+  const [failure, fail] = useState('')
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(book))
     } catch {
-      fail(true)
+      fail('Không thể lưu thay đổi trên trình duyệt này.')
     }
   }, [storageKey, book])
-  const pantry = useRemote<InventoryItem[]>(demo, [], () => api(inventory))
+  const pantry = useRemote<Stock>(demo, {}, async () =>
+    toStock(await api<InventoryItem[]>(inventory)),
+  )
   const preferences = useRemote<DietaryPreference[]>(demo, [], () =>
     api(profile + '/dietary-preferences'),
   )
@@ -99,41 +114,62 @@ function useData(demo: boolean) {
     )
     return result.filter((r): r is RecipeDetail => !!r && slugs.includes(r.slug))
   })
-  const stock: Stock = {}
-  for (const item of pantry.value) {
-    if (item.status === 'USED') continue
-    const k = stockKey(item.ingredientName)
-    const old = stock[k]
-    if (
-      !old ||
-      (old.expiry < day() && item.status !== 'EXPIRED') ||
-      (item.expiryDate && item.expiryDate >= day() && item.expiryDate < old.expiry)
-    )
-      stock[k] = food(
-        ingredientNames.get(keyOf(item.ingredientName)) || accented(item.ingredientName),
-        item.expiryDate || '',
-      )
-  }
-  Object.assign(stock, book.stock)
+  const stock = demo ? book.stock : pantry.value
   const prefs = demo ? book.prefs : preferences.value
   function patch(fields: Partial<Notebook>) {
     setBook((b) => ({ ...b, ...fields }))
   }
+  // Lần lượt từng lời gọi, để bấm nhanh "Sắp hết" rồi "Hết" thì máy chủ cũng nhận đúng thứ tự.
+  const queue = useRef<Promise<unknown>>(Promise.resolve())
+  function send(method: 'POST' | 'PATCH', path: string, items: object[]) {
+    const sent = queue.current.then(() =>
+      api<InventoryItem[]>(inventory + path, { method, body: { items } }),
+    )
+    queue.current = sent.catch(() => {})
+    return sent
+  }
   function adjust(foods: Food[]) {
-    setBook((b) => ({
-      ...b,
-      stock: { ...b.stock, ...Object.fromEntries(foods.map((f) => [stockKey(f.name), f])) },
-    }))
+    const merge = (s: Stock) => ({
+      ...s,
+      ...Object.fromEntries(foods.map((f) => [stockKey(f.name), f])),
+    })
+    if (demo) {
+      setBook((b) => ({ ...b, stock: merge(b.stock) }))
+      return
+    }
+    const unread = pantry.loading || pantry.error
+    pantry.update(merge)
+    send(
+      'PATCH',
+      '/levels',
+      foods.map((f) => ({
+        ingredientName: f.name,
+        level: f.level.toUpperCase(),
+        expiryDate: f.expiry || null,
+      })),
+    ).then(
+      () => {
+        fail((old) => (old === unsaved ? '' : old))
+        // Lần đọc trước lỗi, hoặc còn đang chạy và có thể trả về mức trước khi đổi.
+        if (unread) pantry.reload()
+      },
+      () => {
+        fail(unsaved)
+        pantry.reload()
+      },
+    )
   }
   async function add(foods: Food[]) {
-    if (!demo)
-      await api(inventory + '/batch', {
-        method: 'POST',
-        body: {
-          items: foods.map((f) => ({ ingredientName: f.name, expiryDate: f.expiry || null })),
-        },
-      })
-    adjust(foods)
+    if (demo) {
+      adjust(foods)
+      return
+    }
+    const rows = await send(
+      'POST',
+      '/batch',
+      foods.map((f) => ({ ingredientName: f.name, expiryDate: f.expiry || null })),
+    )
+    pantry.update((s) => ({ ...s, ...toStock(rows) }))
   }
   async function savePrefs(next: DietaryPreference[]) {
     if (demo) {

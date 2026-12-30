@@ -144,7 +144,7 @@ function Frame() {
           </div>
         </header>
       )}
-      {failure && <p role="alert">Không thể lưu thay đổi trên trình duyệt này.</p>}
+      {failure && <p role="alert">{failure}</p>}
       <main className={cook ? 'cooking' : chat ? 'chat' : 'workspace'}>
         <Outlet />
       </main>
