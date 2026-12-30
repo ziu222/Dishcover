@@ -54,6 +54,7 @@ export function Onboarding() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [saving, setSaving] = useState(false)
+  const [failed, setFailed] = useState(false)
   const current = QUESTIONS[step]
   const isLast = step === QUESTIONS.length - 1
   const selected = answers[current.key]
@@ -64,17 +65,18 @@ export function Onboarding() {
 
   async function next() {
     setSaving(true)
+    setFailed(false)
     try {
       if (selected && !current.skipValues.includes(selected)) {
         await add(current.type, selected)
       }
-    } catch {
-      // Không chặn wizard nếu lưu lỗi (CLAUDE.md mục 11: không bao giờ màn hình lỗi trắng) —
-      // user vẫn thêm lại được thủ công ở Tài khoản.
-    } finally {
-      setSaving(false)
       if (isLast) finish()
       else setStep((s) => s + 1)
+    } catch {
+      // Ở lại câu này: đi tiếp sẽ khiến người dùng tưởng dị ứng đã được lưu. Vẫn còn nút bỏ qua.
+      setFailed(true)
+    } finally {
+      setSaving(false)
     }
   }
 
@@ -138,12 +140,21 @@ export function Onboarding() {
           </motion.div>
         </AnimatePresence>
 
+        {failed && (
+          <p role="alert" className="mt-6 text-sm text-expired">
+            Chưa lưu được, thử lại nhé.
+          </p>
+        )}
+
         <div className="mt-9 flex gap-3">
           {step > 0 && (
             <Button
               variant="secondary"
               disabled={saving}
-              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              onClick={() => {
+                setFailed(false)
+                setStep((s) => Math.max(0, s - 1))
+              }}
             >
               ‹
             </Button>
