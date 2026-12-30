@@ -11,7 +11,6 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.persistence.Version;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -38,14 +37,6 @@ public class UserIngredient {
 
     @Column(name = "normalized_name", nullable = false)
     private String normalizedName;
-
-    /** Dữ liệu cũ, chỉ còn đọc cho tới khi Matching thôi dùng. */
-    @Column(insertable = false, updatable = false)
-    private BigDecimal quantity;
-
-    /** Dữ liệu cũ, chỉ còn đọc cho tới khi Matching thôi dùng. */
-    @Column(insertable = false, updatable = false)
-    private String unit;
 
     @Column(name = "expiry_date")
     private LocalDate expiryDate;
@@ -100,14 +91,6 @@ public class UserIngredient {
 
     public String getNormalizedName() {
         return normalizedName;
-    }
-
-    public BigDecimal getQuantity() {
-        return quantity;
-    }
-
-    public String getUnit() {
-        return unit;
     }
 
     public LocalDate getExpiryDate() {

@@ -10,7 +10,7 @@
 
 Dishcover giải bài toán ngược với ứng dụng công thức thông thường: từ nguyên liệu người dùng đang có, tìm ra những món có thể nấu được. Ba trụ cột chính là:
 
-- **Tủ lạnh ảo**: quản lý nguyên liệu, số lượng và hạn dùng; nhập tay hoặc nhận diện từ ảnh (Vision AI).
+- **Tủ lạnh ảo**: quản lý nguyên liệu theo ba mức (Còn nhiều / Sắp hết / Hết) và hạn dùng; nhập tay hoặc nhận diện từ ảnh (Vision AI).
 - **Gợi ý công thức**: xếp hạng công thức theo độ bao phủ nguyên liệu, trọng số nguyên liệu thiết yếu, mức độ sắp hết hạn, mục tiêu calo và sở thích ăn uống.
 - **Chatbot RAG**: trả lời bằng tiếng Việt, chỉ dùng công thức thực sự có trong cơ sở dữ liệu (hybrid retrieval: lọc cứng nguyên liệu + vector search).
 
@@ -228,7 +228,7 @@ Hạ tầng có thể bật/tắt để tiết kiệm chi phí giữa các lần
 
 - [x] Maven multi-module, Docker Compose (Postgres + pgvector, MongoDB), Vietnamese normalizer + Ingredient Catalog.
 - [x] User Service — JWT, xác thực email OTP, dietary preferences, calorie goal.
-- [x] Inventory Service — CRUD tủ lạnh ảo, FEFO deduction, expiry scanner.
+- [x] Inventory Service — tủ lạnh ảo với ba mức Còn nhiều / Sắp hết / Hết, quét hạn dùng.
 - [x] Recipe Service — CRUD công thức, 153 công thức seed thật.
 - [x] Matching Service — 6 `ScoringRule`, circuit breaker cho 3 HTTP client.
 - [x] RAG chatbot — giai đoạn A (keyword+Matching) và B (vector search pgvector).

@@ -66,6 +66,8 @@ class InventoryFlowIntegrationTest {
                 .andExpect(jsonPath("$.normalizedName").value("ca chua"))
                 .andExpect(jsonPath("$.status").value("FRESH"))
                 .andExpect(jsonPath("$.expiryDate").isNotEmpty())
+                .andExpect(jsonPath("$.quantity").doesNotHaveJsonPath())
+                .andExpect(jsonPath("$.unit").doesNotHaveJsonPath())
                 .andReturn().getResponse().getContentAsString();
         // Cà chua có shelfLifeDays=7 trong catalog -> expiryDate phải = hôm nay + 7, không phải null/hôm nay
         var node = mapper.readTree(body);

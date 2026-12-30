@@ -8,7 +8,6 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -82,14 +81,12 @@ public final class InventoryDtos {
      * @param normalizedName tên đã chuẩn hóa dùng làm khóa so khớp nội bộ
      * @param source nguồn nhập liệu ({@code MANUAL} hoặc {@code IMAGE_RECOGNITION})
      * @param status trạng thái hiển thị đã được derive (FRESH/EXPIRING_SOON/EXPIRED, mức OUT thành USED)
-     * @param quantity số lượng cũ, null với dòng mới; sẽ bỏ khi Matching thôi dùng
+     * @param level mức còn lại
      */
     public record InventoryItemResponse(
             Long id,
             String ingredientName,
             String normalizedName,
-            BigDecimal quantity,
-            String unit,
             LocalDate expiryDate,
             String source,
             String status,
