@@ -86,7 +86,7 @@ public class MatchingService {
         List<RecipeDetailDto> recipes = recipeClient.getAllRecipesWithIngredients();
 
         // B2. Dựng ngữ cảnh 1 lần, dùng chung cho mọi công thức (tập U, hạn dùng, calo, tag).
-        MatchingContext ctx = buildContext(inventory, Set.of(), calorieTargetPerMeal, preferredTags);
+        MatchingContext ctx = buildContext(inventory, calorieTargetPerMeal, preferredTags);
 
         // B3. Bỏ món không an toàn với dị ứng/chế độ chay -> chấm điểm qua chuỗi rule -> sắp giảm
         //     dần -> cắt top N -> map ra DTO kèm nguyên liệu đã có/còn thiếu.
@@ -116,7 +116,7 @@ public class MatchingService {
         Set<String> normalized = rawIngredientNames.stream()
                 .map(catalog::resolve)
                 .collect(Collectors.toSet());
-        MatchingContext ctx = new MatchingContext(normalized, Map.of(), Set.of(), null, Set.of());
+        MatchingContext ctx = new MatchingContext(normalized, Map.of(), null, Set.of());
         List<RecipeDetailDto> recipes = recipeClient.getAllRecipesWithIngredients();
 
         return recipes.stream()
@@ -184,8 +184,7 @@ public class MatchingService {
         return Math.round(v * 10.0) / 10.0;
     }
 
-    private MatchingContext buildContext(List<InventoryItemDto> inventory, Set<String> allergens,
-                                          Integer calorieTargetPerMeal, Set<String> preferredTags) {
+    private MatchingContext buildContext(List<InventoryItemDto> inventory, Integer calorieTargetPerMeal, Set<String> preferredTags) {
         Set<String> names = inventory.stream()
                 .map(InventoryItemDto::normalizedName)
                 .collect(Collectors.toSet());
@@ -193,7 +192,7 @@ public class MatchingService {
                 .filter(i -> i.expiryDate() != null)
                 .collect(Collectors.toMap(InventoryItemDto::normalizedName, InventoryItemDto::expiryDate,
                         (first, second) -> first));
-        return new MatchingContext(names, expiry, allergens, calorieTargetPerMeal, preferredTags);
+        return new MatchingContext(names, expiry, calorieTargetPerMeal, preferredTags);
     }
 
     private DietProfile toDietProfile(List<DietaryPreferenceDto> prefs) {

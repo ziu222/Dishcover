@@ -32,8 +32,7 @@ class MatchingEngineTest {
 
         MatchingContext ctx = new MatchingContext(
                 Set.of("trung ga", "sua tuoi", "rau muong"),
-                Map.of("trung ga", LocalDate.now().plusDays(2)),
-                Set.of(), null, Set.of());
+                Map.of("trung ga", LocalDate.now().plusDays(2)), null, Set.of());
 
         double score = engine.score(recipe, ctx);
 
