@@ -55,7 +55,7 @@ function DietaryWarningCallout({ warnings }: { warnings: string[] }) {
     <div className="mb-2.5 flex items-start gap-2 rounded-xl border border-amber/25 bg-amber-bg px-3 py-2.5">
       <Warning weight="fill" className="mt-0.5 size-4 shrink-0 text-amber" />
       <p className="text-[13px] font-medium leading-snug text-amber">
-        Món này chứa {warnings.join(', ')} — có thể vi phạm đặc điểm ăn uống bạn đã khai báo.
+        Cần lưu ý: {warnings.join(', ')}. Món này có thể không hợp hồ sơ ăn uống của bạn.
       </p>
     </div>
   )
