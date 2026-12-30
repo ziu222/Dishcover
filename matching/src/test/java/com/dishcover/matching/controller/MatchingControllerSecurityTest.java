@@ -3,6 +3,7 @@ package com.dishcover.matching.controller;
 import com.dishcover.common.security.JwtService;
 import com.dishcover.matching.dto.IndexDtos.VectorMatch;
 import com.dishcover.matching.dto.MatchingDtos.RecipeAvailabilityResponse;
+import com.dishcover.matching.exception.ApiExceptions.DietProfileUnrecognizedException;
 import com.dishcover.matching.service.MatchingService;
 import com.dishcover.matching.service.RecipeIndexService;
 import org.junit.jupiter.api.Test;
@@ -20,6 +21,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -57,6 +59,15 @@ class MatchingControllerSecurityTest {
         when(service.suggest(any(), any())).thenReturn(List.of());
         mvc.perform(get("/matching/suggestions").header("Authorization", token()))
                 .andExpect(status().isOk());
+    }
+
+    /** Frontend dựa vào mã lỗi này để dẫn người dùng tới trang sửa hồ sơ. */
+    @Test
+    void unrecognizedDietProfileReturns422WithCode() throws Exception {
+        when(service.suggest(any(), any())).thenThrow(new DietProfileUnrecognizedException(List.of("a", "b")));
+        mvc.perform(get("/matching/suggestions").header("Authorization", token()))
+                .andExpect(status().isUnprocessableEntity())
+                .andExpect(jsonPath("$.code").value("DIET_PROFILE_UNRECOGNIZED"));
     }
 
     /**

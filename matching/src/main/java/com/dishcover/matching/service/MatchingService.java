@@ -15,6 +15,7 @@ import com.dishcover.matching.client.UserClient;
 import com.dishcover.matching.dto.MatchingDtos.IngredientAvailabilityResponse;
 import com.dishcover.matching.dto.MatchingDtos.RecipeAvailabilityResponse;
 import com.dishcover.matching.dto.MatchingDtos.RecipeMatchResponse;
+import com.dishcover.matching.exception.ApiExceptions.DietProfileUnrecognizedException;
 import com.dishcover.matching.scoring.MatchingContext;
 import com.dishcover.matching.scoring.MatchingEngine;
 import org.springframework.stereotype.Service;
@@ -67,6 +68,7 @@ public class MatchingService {
      * @param topN số lượng kết quả tối đa mong muốn; null dùng mặc định, luôn bị clamp trong
      *             khoảng [1, {@value #MAX_TOP_N}]
      * @return danh sách công thức phù hợp, sắp xếp giảm dần theo điểm số
+     * @throws DietProfileUnrecognizedException nếu hồ sơ có dị ứng/chế độ ăn hệ thống không hiểu
      */
     public List<RecipeMatchResponse> suggest(String bearerToken, Integer topN) {
         int limit = clamp(topN);
@@ -76,6 +78,9 @@ public class MatchingService {
         List<InventoryItemDto> inventory = inventoryClient.getFreshItems(bearerToken);
         List<DietaryPreferenceDto> dietaryPreferences = userClient.getDietaryPreferences(bearerToken);
         DietProfile diet = toDietProfile(dietaryPreferences);
+        if (!diet.unrecognized().isEmpty()) {
+            throw new DietProfileUnrecognizedException(diet.unrecognized());
+        }
         Set<String> preferredTags = extractPreferredTags(dietaryPreferences);
         Integer calorieTargetPerMeal = userClient.getCalorieTargetPerMeal(bearerToken);
         List<RecipeDetailDto> recipes = recipeClient.getAllRecipesWithIngredients();
