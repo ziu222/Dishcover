@@ -178,14 +178,16 @@ class InventoryFlowIntegrationTest {
                 .andExpect(jsonPath("$[0].expiryDate").value(LocalDate.now().plusDays(7).toString()));
     }
 
+    /** Muối, đường, dầu ăn được coi là có sẵn khi tủ chưa có dòng nào, nên phải nhớ là đã hết. */
     @Test
-    void levelsIgnoreMissingItemMarkedOut() throws Exception {
+    void levelsRememberMissingItemMarkedOut() throws Exception {
         long uid = System.nanoTime();
 
-        changeLevels(uid, change("Cà chua", "OUT", null)).andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(0));
+        changeLevels(uid, change("Muối", "OUT", null)).andExpect(status().isOk());
 
-        list(uid).andExpect(jsonPath("$.length()").value(0));
+        list(uid).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].level").value("OUT"))
+                .andExpect(jsonPath("$[0].status").value("USED"));
     }
 
     @Test

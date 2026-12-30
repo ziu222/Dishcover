@@ -123,13 +123,13 @@ public class InventoryService {
     /**
      * Đổi mức nhiều nguyên liệu, được hết hoặc không đổi gì. Gọi lại cùng nội dung cho cùng kết quả.
      *
-     * @return các dòng đã đổi; thứ chưa có trong tủ mà báo hết thì bỏ qua
+     * @return các dòng đã đổi; thứ chưa có trong tủ thì tạo mới, kể cả khi báo hết
      */
     @Transactional
     public List<InventoryItemResponse> changeLevels(Long userId, List<LevelChange> changes) {
         return changes.stream()
                 .sorted(Comparator.comparing(change -> catalog.resolve(change.ingredientName())))
-                .flatMap(change -> changeLevel(userId, change).stream())
+                .map(change -> changeLevel(userId, change))
                 .map(this::toResponse)
                 .toList();
     }
@@ -164,20 +164,16 @@ public class InventoryService {
         return item;
     }
 
-    private Optional<UserIngredient> changeLevel(Long userId, LevelChange change) {
+    private UserIngredient changeLevel(Long userId, LevelChange change) {
         String name = change.ingredientName();
-        Optional<UserIngredient> found = change.level() == Level.OUT
-                ? repo.findForUpdate(userId, catalog.resolve(name))
-                : Optional.of(lockOrCreate(userId, name, "MANUAL"));
-        found.ifPresent(item -> {
-            if (change.expiryDate() != null) {
-                item.setExpiryDate(change.expiryDate());
-            } else if (item.getLevel() == Level.OUT && change.level() != Level.OUT) {
-                item.setExpiryDate(defaultExpiryDate(name));
-            }
-            item.setLevel(change.level());
-        });
-        return found;
+        UserIngredient item = lockOrCreate(userId, name, "MANUAL");
+        if (change.expiryDate() != null) {
+            item.setExpiryDate(change.expiryDate());
+        } else if (item.getLevel() == Level.OUT && change.level() != Level.OUT) {
+            item.setExpiryDate(defaultExpiryDate(name));
+        }
+        item.setLevel(change.level());
+        return item;
     }
 
     /** Dòng mới tạo có mức Còn nhiều và hạn dùng mặc định. */
