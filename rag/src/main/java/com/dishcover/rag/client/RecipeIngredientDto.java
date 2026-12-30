@@ -1,5 +1,8 @@
 package com.dishcover.rag.client;
 
-/** Chỉ cần tên hiển thị — {@link com.dishcover.common.ingredient.IngredientCatalog#lookup} tự normalize/resolve alias. */
-public record RecipeIngredientDto(String name) {
+/**
+ * @param name           tên hiển thị, chỉ dùng để đưa vào câu trả lời
+ * @param normalizedName khóa tra catalog khi lọc an toàn — tên hiển thị thường không tra được
+ */
+public record RecipeIngredientDto(String name, String normalizedName) {
 }

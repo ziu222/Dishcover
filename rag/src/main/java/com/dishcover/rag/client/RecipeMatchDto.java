@@ -10,6 +10,8 @@ public record RecipeMatchDto(
         double score,
         List<String> matchedIngredients,
         List<String> missingIngredients,
-        String imageUrl
+        String imageUrl,
+        List<String> ingredientNames,
+        List<String> dietaryFlags
 ) {
 }
