@@ -9,7 +9,6 @@ import com.dishcover.matching.dto.MatchingDtos.IngredientAvailabilityResponse;
 import com.dishcover.matching.dto.MatchingDtos.RecipeAvailabilityResponse;
 import com.dishcover.matching.dto.MatchingDtos.RecipeMatchResponse;
 import com.dishcover.matching.exception.ApiExceptions.DietProfileUnrecognizedException;
-import com.dishcover.matching.scoring.AllergyFilterRule;
 import com.dishcover.matching.scoring.EssentialWeightRule;
 import com.dishcover.matching.scoring.ExpiryBonusRule;
 import com.dishcover.matching.scoring.JaccardBaseRule;
@@ -63,7 +62,7 @@ class MatchingServiceTest {
                 IngredientEntry.basic("Tôm", "tom", List.of(), "hai_san", 3, "hai_san")));
         MatchingEngine engine = new MatchingEngine(List.of(
                 new JaccardBaseRule(), new EssentialWeightRule(), new ExpiryBonusRule(),
-                new TagPreferenceRule(), new AllergyFilterRule(catalog)));
+                new TagPreferenceRule()));
 
         return new MatchingService(inventoryClient, recipeClient, userClient, engine, catalog);
     }
@@ -139,8 +138,8 @@ class MatchingServiceTest {
         MatchingService service = buildService();
 
         // Không gọi Inventory/User ở đây -- searchByIngredients không cần bearerToken/user nào cả.
-        // r2 chứa "tom" -- allergenGroup "hai_san" -- nhưng searchByIngredients không nhận allergen
-        // nào cả (Set.of()) nên KHÔNG bị loại, khác hẳn suggest() ở test phía trên.
+        // r2 chứa "tom" -- allergenGroup "hai_san" -- nhưng searchByIngredients không biết
+        // hồ sơ ăn uống của ai nên KHÔNG bị loại, khác hẳn suggest() ở test phía trên.
         recipeServer.expect(requestTo(RECIPES_URL))
                 .andRespond(withSuccess("""
                         {"content":[
@@ -154,7 +153,7 @@ class MatchingServiceTest {
 
         List<RecipeMatchResponse> result = service.searchByIngredients(List.of("Trứng gà", "Tôm"), 5);
 
-        assertEquals(2, result.size()); // cả 2 đều còn -- AllergyFilterRule no-op vì allergen set rỗng
+        assertEquals(2, result.size()); // cả 2 đều còn -- không biết người dùng là ai nên không lọc dị ứng
         // r2 (R={tom}, khớp trọn 1/1 nguyên liệu) xếp trên r1 (R={trung ga,ca chua}, chỉ khớp 1/2)
         assertEquals("r2", result.get(0).recipeId());
         assertEquals("r1", result.get(1).recipeId());

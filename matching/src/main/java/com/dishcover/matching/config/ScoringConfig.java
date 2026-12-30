@@ -1,7 +1,5 @@
 package com.dishcover.matching.config;
 
-import com.dishcover.common.ingredient.IngredientCatalog;
-import com.dishcover.matching.scoring.AllergyFilterRule;
 import com.dishcover.matching.scoring.CalorieProximityRule;
 import com.dishcover.matching.scoring.EssentialWeightRule;
 import com.dishcover.matching.scoring.ExpiryBonusRule;
@@ -16,9 +14,9 @@ import java.util.List;
 
 /**
  * Đăng ký tường minh thứ tự rule (KHÔNG dựa vào auto-collect bean theo type, vì thứ tự
- * JaccardBase -> EssentialWeight -> ExpiryBonus -> CalorieProximity -> TagPreference -> AllergyFilter
- * ảnh hưởng trực tiếp kết quả — xem specs/matching-service.md mục 3.2. AllergyFilter (lọc cứng,
- * có quyền phủ quyết -∞) luôn đứng cuối cùng.
+ * JaccardBase -> EssentialWeight -> ExpiryBonus -> CalorieProximity -> TagPreference ảnh hưởng trực
+ * tiếp kết quả — xem specs/matching-service.md mục 3.2. Lọc dị ứng/ăn chay KHÔNG nằm ở đây:
+ * MatchingService bỏ món không an toàn trước khi chấm điểm.
  */
 @Configuration
 public class ScoringConfig {
@@ -49,16 +47,11 @@ public class ScoringConfig {
     }
 
     @Bean
-    AllergyFilterRule allergyFilterRule(IngredientCatalog catalog) {
-        return new AllergyFilterRule(catalog);
-    }
-
-    @Bean
     List<ScoringRule> scoringRules(JaccardBaseRule jaccardBaseRule, EssentialWeightRule essentialWeightRule,
                                     ExpiryBonusRule expiryBonusRule, CalorieProximityRule calorieProximityRule,
-                                    TagPreferenceRule tagPreferenceRule, AllergyFilterRule allergyFilterRule) {
+                                    TagPreferenceRule tagPreferenceRule) {
         return List.of(jaccardBaseRule, essentialWeightRule, expiryBonusRule, calorieProximityRule,
-                tagPreferenceRule, allergyFilterRule);
+                tagPreferenceRule);
     }
 
     @Bean

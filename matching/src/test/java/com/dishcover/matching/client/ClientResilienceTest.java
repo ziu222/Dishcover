@@ -47,18 +47,13 @@ class ClientResilienceTest {
         assertThrows(UpstreamUnavailableException.class, recipeClient::getAllRecipesWithIngredients);
     }
 
-    @Test
-    void userFailureFailsClosedInsteadOfAssumingNoAllergies() {
-        assertThrows(UpstreamUnavailableException.class, () -> userClient.getAllergenGroups("Bearer x"));
-    }
-
-    /** Cùng lý do getAllergenGroups: allergens vẫn derive từ danh sách này -> fail-closed. */
+    /** Không đọc được dị ứng thì không được coi là "không dị ứng gì" -> fail-closed. */
     @Test
     void dietaryPreferencesFailureFailsClosed() {
         assertThrows(UpstreamUnavailableException.class, () -> userClient.getDietaryPreferences("Bearer x"));
     }
 
-    /** Khác getAllergenGroups: đây fail-open (không phải rủi ro an toàn), trả null thay vì ném lỗi. */
+    /** Khác getDietaryPreferences: đây fail-open (không phải rủi ro an toàn), trả null thay vì ném lỗi. */
     @Test
     void calorieGoalFailureFailsOpenToNull() {
         assertNull(userClient.getCalorieTargetPerMeal("Bearer x"));

@@ -18,7 +18,7 @@ class TagPreferenceRuleTest {
     }
 
     private MatchingContext ctx(Set<String> preferredTags) {
-        return new MatchingContext(Set.of(), Map.of(), Set.of(), null, preferredTags);
+        return new MatchingContext(Set.of(), Map.of(), null, preferredTags);
     }
 
     @Test
