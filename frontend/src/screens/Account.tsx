@@ -23,7 +23,8 @@ import { Field } from '../components/Field'
 import { Spinner } from '../components/Spinner'
 import { ApiError } from '../lib/api'
 import { cn } from '../lib/cn'
-import type { CalorieGoal, DietaryType } from '../types'
+import { DIET_NOTE } from '../lib/labels'
+import type { CalorieGoal, DietaryPreference, DietaryType } from '../types'
 
 const ALLERGY_PRESETS = ['Hải sản', 'Cá', 'Trứng', 'Sữa', 'Đậu phộng', 'Đậu nành', 'Mè', 'Gluten', 'Hạt']
 const DIET_PRESETS = ['Chay', 'Thuần chay']
@@ -42,6 +43,56 @@ const GOAL_PRESET_LABELS: Record<string, string> = {
   CUSTOM: 'Tự nhập',
 }
 
+/** Giá trị duy nhất server nhận cho ALLERGY_EXCEPTION. */
+const FISH_SAUCE_OK = 'nước mắm, dầu hào'
+
+function isFishAllergy(item: DietaryPreference): boolean {
+  return item.type === 'ALLERGY' && ['hải sản', 'cá'].includes(item.value.trim().toLowerCase())
+}
+
+/** Dị ứng cá/hải sản mặc định loại cả nước mắm, dầu hào — chỉ người dùng mới được nới. */
+function FishSauceToggle({
+  exception,
+  onAdd,
+  onRemove,
+}: {
+  exception: DietaryPreference | undefined
+  onAdd: (type: DietaryType, value: string) => Promise<void>
+  onRemove: (id: number) => Promise<void>
+}) {
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  async function toggle() {
+    setSaving(true)
+    setError(null)
+    try {
+      if (exception) await onRemove(exception.id)
+      else await onAdd('ALLERGY_EXCEPTION', FISH_SAUCE_OK)
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Lưu thất bại, thử lại.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="mb-5">
+      <label className="flex cursor-pointer items-center gap-2.5 py-2 text-sm text-ink">
+        <input
+          type="checkbox"
+          checked={exception !== undefined}
+          disabled={saving}
+          onChange={() => void toggle()}
+          className="size-5 shrink-0 accent-accent"
+        />
+        Tôi dùng được nước mắm, dầu hào
+      </label>
+      {error && <p className="mt-1 text-xs text-expired">{error}</p>}
+    </div>
+  )
+}
+
 function AddPreferenceForm({
   onAdd,
 }: {
@@ -53,14 +104,19 @@ function AddPreferenceForm({
   const [error, setError] = useState<string | null>(null)
   const presets = type === 'ALLERGY' ? ALLERGY_PRESETS : DIET_PRESETS
 
+  function switchType(next: DietaryType) {
+    setType(next)
+    setValue('')
+    setError(null)
+  }
+
   async function submit(e: FormEvent) {
     e.preventDefault()
-    const trimmed = value.trim()
-    if (!trimmed || saving) return
+    if (!value || saving) return
     setSaving(true)
     setError(null)
     try {
-      await onAdd(type, trimmed)
+      await onAdd(type, value)
       setValue('')
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Thêm thất bại, thử lại.')
@@ -72,10 +128,10 @@ function AddPreferenceForm({
   return (
     <form onSubmit={submit} className="rounded-card border border-line-soft bg-white p-5">
       <div className="mb-3 flex gap-2">
-        <Chip active={type === 'ALLERGY'} onClick={() => setType('ALLERGY')}>
+        <Chip active={type === 'ALLERGY'} onClick={() => switchType('ALLERGY')}>
           Dị ứng
         </Chip>
-        <Chip active={type === 'DIET'} onClick={() => setType('DIET')}>
+        <Chip active={type === 'DIET'} onClick={() => switchType('DIET')}>
           Chế độ ăn
         </Chip>
       </div>
@@ -86,6 +142,7 @@ function AddPreferenceForm({
             key={p}
             type="button"
             onClick={() => setValue(p)}
+            aria-pressed={value === p}
             className={cn(
               'rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors',
               value === p
@@ -98,19 +155,10 @@ function AddPreferenceForm({
         ))}
       </div>
 
-      <div className="flex gap-2">
-        <input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder={type === 'ALLERGY' ? 'VD: hải sản' : 'VD: chay'}
-          maxLength={50}
-          className="w-full rounded-xl border border-line bg-card px-4 py-2.5 text-[15px] text-ink placeholder:text-mist outline-none focus:border-accent focus:ring-2 focus:ring-accent/15"
-        />
-        <Button type="submit" loading={saving} disabled={!value.trim()}>
-          <Plus weight="bold" className="size-4" />
-          Thêm
-        </Button>
-      </div>
+      <Button type="submit" loading={saving} disabled={!value}>
+        <Plus weight="bold" className="size-4" />
+        Thêm
+      </Button>
       {error && <p className="mt-2 text-xs text-expired">{error}</p>}
     </form>
   )
@@ -260,11 +308,18 @@ export function Account() {
   const { goal, save: saveGoal } = useCalorieGoal()
   const [removingId, setRemovingId] = useState<number | null>(null)
   const [editingProfile, setEditingProfile] = useState(false)
+  const exception = items.find((i) => i.type === 'ALLERGY_EXCEPTION')
+  const visibleItems = items.filter((i) => i.type !== 'ALLERGY_EXCEPTION')
+  const hasFishAllergy = items.some(isFishAllergy)
   const initial = (user?.fullName || user?.email || '?').trim().charAt(0).toUpperCase()
 
   async function handleRemove(id: number) {
     setRemovingId(id)
     try {
+      // Bỏ dị ứng cá/hải sản cuối cùng thì bỏ luôn ngoại lệ, để lần khai sau lại mặc định loại nước mắm
+      if (exception && hasFishAllergy && !items.some((i) => i.id !== id && isFishAllergy(i))) {
+        await remove(exception.id)
+      }
       await remove(id)
     } finally {
       setRemovingId(null)
@@ -401,7 +456,7 @@ export function Account() {
             </div>
           ) : (
             <>
-              {items.length === 0 ? (
+              {visibleItems.length === 0 ? (
                 <p className="mb-5 text-sm text-faint">Chưa có thông tin dị ứng hoặc chế độ ăn nào.</p>
               ) : (
                 <motion.div
@@ -411,7 +466,7 @@ export function Account() {
                   variants={{ show: { transition: { staggerChildren: 0.04 } } }}
                 >
                   <AnimatePresence mode="popLayout">
-                    {items.map((item) => (
+                    {visibleItems.map((item) => (
                       <motion.span
                         key={item.id}
                         layout
@@ -443,6 +498,10 @@ export function Account() {
                 </motion.div>
               )}
 
+              {hasFishAllergy && (
+                <FishSauceToggle exception={exception} onAdd={add} onRemove={remove} />
+              )}
+
               <AddPreferenceForm onAdd={add} />
             </>
           )}
@@ -450,7 +509,7 @@ export function Account() {
 
         <div className="flex items-start gap-2.5 rounded-card border border-dashed border-line px-4 py-3.5 text-[13px] leading-relaxed text-faint">
           <ShieldWarning className="mt-0.5 size-4 shrink-0" />
-          Thông tin dị ứng chỉ dùng để lọc gợi ý — luôn kiểm tra kỹ nguyên liệu trước khi nấu.
+          {DIET_NOTE}
         </div>
 
         {/* Mục tiêu calo */}
