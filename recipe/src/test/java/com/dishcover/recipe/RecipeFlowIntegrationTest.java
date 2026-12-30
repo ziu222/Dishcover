@@ -235,6 +235,58 @@ class RecipeFlowIntegrationTest {
         createdIds.add(mapper.readTree(body).get("id").asText());
     }
 
+    private String createWithDishType(String name, String dishType) throws Exception {
+        return mvc.perform(post("/recipes")
+                        .header("Authorization", auth())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(createPayload(name, name).replaceFirst("\\{",
+                                "{\"servings\":3,\"dishType\":\"" + dishType + "\",")))
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+    }
+
+    @Test
+    void dishTypeAndServingsAppearInEveryAnswer() throws Exception {
+        String name = "canh-" + System.nanoTime();
+        String id = mapper.readTree(createWithDishType(name, "SOUP")).get("id").asText();
+        createdIds.add(id);
+
+        mvc.perform(get("/recipes/" + id)).andExpect(jsonPath("$.dishType").value("SOUP"));
+        mvc.perform(get("/recipes").param("tag", name))
+                .andExpect(jsonPath("$.content[0].dishType").value("SOUP"))
+                .andExpect(jsonPath("$.content[0].servings").value(3));
+        mvc.perform(get("/recipes/with-ingredients?size=100&page=" + (repo.count() - 1) / 100))
+                .andExpect(jsonPath("$.content[?(@.id == '" + id + "')].dishType").value("SOUP"))
+                .andExpect(jsonPath("$.content[?(@.id == '" + id + "')].servings").value(3));
+    }
+
+    @Test
+    void dishTypeIsOptionalAndCanBeSetLater() throws Exception {
+        String tag = "test-" + System.nanoTime();
+        String id = create("Món chưa phân loại " + tag, tag);
+        mvc.perform(get("/recipes/" + id)).andExpect(jsonPath("$.dishType").value(nullValue()));
+        for (String body : List.of("{\"dishType\":\"MAIN\"}", "{\"cookTimeMinutes\":9}")) {
+            mvc.perform(patch("/recipes/" + id)
+                            .header("Authorization", auth())
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(body))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.dishType").value("MAIN")); // lần hai không gửi -> giữ nguyên
+        }
+    }
+
+    @Test
+    void unknownDishTypeIsRejected() throws Exception {
+        String bad = createWithDishType("Món loại lạ", "DESSERT");
+        String broken = mvc.perform(post("/recipes")
+                        .header("Authorization", auth())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{"))
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        org.junit.jupiter.api.Assertions.assertFalse(mapper.readTree(bad).has("id"));
+        org.junit.jupiter.api.Assertions.assertEquals(
+                mapper.readTree(broken).get("code"), mapper.readTree(bad).get("code"));
+    }
+
     /** Không biết nồi này mấy người ăn thì không được báo calo cả nồi thành calo một người. */
     @Test
     void createWithoutServingsLeavesNutritionEmpty() throws Exception {

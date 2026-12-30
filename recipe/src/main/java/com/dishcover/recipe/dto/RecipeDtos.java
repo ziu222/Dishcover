@@ -1,5 +1,6 @@
 package com.dishcover.recipe.dto;
 
+import com.dishcover.recipe.entity.DishType;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -49,6 +50,7 @@ public final class RecipeDtos {
      *
      * @param slug      tùy chọn — server tự sinh từ name nếu không gửi
      * @param servings  số khẩu phần, tùy chọn — để trống thì không tính calo mỗi khẩu phần
+     * @param dishType  tùy chọn — để trống thì món không được ghép vào bữa
      */
     public record CreateRecipeRequest(
             @NotBlank String name,
@@ -61,7 +63,8 @@ public final class RecipeDtos {
             @NotEmpty @Valid List<RecipeStepRequest> steps,
             @Min(1) Integer servings,
             String imageUrl,
-            String videoUrl
+            String videoUrl,
+            DishType dishType
     ) {
     }
 
@@ -76,7 +79,8 @@ public final class RecipeDtos {
             @Valid List<RecipeStepRequest> steps,
             @Min(1) Integer servings,
             String imageUrl,
-            String videoUrl
+            String videoUrl,
+            DishType dishType
     ) {
     }
 
@@ -112,7 +116,7 @@ public final class RecipeDtos {
     /** Dùng cho list — không kèm ingredients/steps để payload nhẹ. */
     public record RecipeSummaryResponse(
             String id, String name, String slug, int cookTimeMinutes,
-            String difficulty, List<String> tags, String imageUrl
+            String difficulty, List<String> tags, String imageUrl, DishType dishType, Integer servings
     ) {
     }
 
@@ -123,7 +127,7 @@ public final class RecipeDtos {
     public record RecipeScoringResponse(
             String id, String name, String slug, String imageUrl,
             List<RecipeIngredientResponse> ingredients, NutritionResponse nutrition, List<String> tags,
-            List<String> dietaryFlags
+            List<String> dietaryFlags, DishType dishType, Integer servings
     ) {
     }
 
@@ -136,7 +140,7 @@ public final class RecipeDtos {
             List<String> tags, List<String> dietaryFlags,
             List<RecipeIngredientResponse> ingredients, List<RecipeStepResponse> steps,
             Integer servings, NutritionResponse nutrition,
-            String imageUrl, String videoUrl
+            String imageUrl, String videoUrl, DishType dishType
     ) {
     }
 }

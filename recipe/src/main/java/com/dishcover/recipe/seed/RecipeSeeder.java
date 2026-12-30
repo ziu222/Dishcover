@@ -2,6 +2,7 @@ package com.dishcover.recipe.seed;
 
 import com.dishcover.common.nutrition.RecipeNutrition;
 import com.dishcover.common.text.VietnameseTextNormalizer;
+import com.dishcover.recipe.entity.DishType;
 import com.dishcover.recipe.entity.Recipe;
 import com.dishcover.recipe.entity.RecipeIngredient;
 import com.dishcover.recipe.entity.RecipeStep;
@@ -87,12 +88,13 @@ public class RecipeSeeder implements CommandLineRunner {
             @JsonProperty("_id") String id, String name, String slug, int cookTimeMinutes, String difficulty,
             List<String> tags, List<String> dietaryFlags, List<RecipeIngredient> ingredients,
             List<RecipeStep> steps, Integer servings, RecipeNutrition nutrition,
-            String imageUrl, String videoUrl, Instant createdAt
+            String imageUrl, String videoUrl, Instant createdAt, DishType dishType
     ) {
         Recipe toRecipe() {
             Recipe recipe = new Recipe(id, name, slug, cookTimeMinutes, difficulty, tags, dietaryFlags,
                     ingredients, steps, servings, nutrition, imageUrl, videoUrl, createdAt);
             recipe.setNormalizedName(VietnameseTextNormalizer.normalize(name));
+            recipe.setDishType(dishType);
             return recipe;
         }
     }
