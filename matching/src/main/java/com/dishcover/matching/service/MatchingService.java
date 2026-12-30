@@ -1,9 +1,10 @@
 package com.dishcover.matching.service;
 
+import com.dishcover.common.diet.DietProfile;
+import com.dishcover.common.diet.DietSafety;
 import com.dishcover.common.ingredient.IngredientCatalog;
 import com.dishcover.common.ingredient.IngredientEntry;
 import com.dishcover.common.nutrition.UnitConverter;
-import com.dishcover.common.text.VietnameseTextNormalizer;
 import com.dishcover.matching.client.DietaryPreferenceDto;
 import com.dishcover.matching.client.InventoryClient;
 import com.dishcover.matching.client.InventoryItemDto;
@@ -37,6 +38,7 @@ public class MatchingService {
     private final UserClient userClient;
     private final MatchingEngine engine;
     private final IngredientCatalog catalog;
+    private final DietSafety dietSafety;
 
     /**
      * @param inventoryClient client gọi Inventory Service lấy nguyên liệu người dùng đang có
@@ -52,12 +54,13 @@ public class MatchingService {
         this.userClient = userClient;
         this.engine = engine;
         this.catalog = catalog;
+        this.dietSafety = new DietSafety(catalog);
     }
 
     /**
      * Gợi ý công thức theo tủ lạnh + hồ sơ dị ứng thật của người dùng đang đăng nhập: gọi Inventory/
-     * User/Recipe Service, chấm điểm qua {@link MatchingEngine}, loại công thức bị lọc cứng
-     * ({@link Double#NEGATIVE_INFINITY}), sort giảm dần theo điểm rồi lấy top N.
+     * User/Recipe Service, loại món không an toàn qua {@link DietSafety}, chấm điểm qua
+     * {@link MatchingEngine}, sort giảm dần theo điểm rồi lấy top N.
      *
      * @param bearerToken header Authorization ("Bearer &lt;token&gt;") của người dùng đang gọi,
      *                    dùng để gọi tiếp Inventory/User Service
@@ -72,17 +75,18 @@ public class MatchingService {
         //     Inventory lỗi -> tủ lạnh rỗng (fail-open); User/Recipe lỗi -> 503 (fail-closed).
         List<InventoryItemDto> inventory = inventoryClient.getFreshItems(bearerToken);
         List<DietaryPreferenceDto> dietaryPreferences = userClient.getDietaryPreferences(bearerToken);
-        Set<String> allergens = extractAllergenGroups(dietaryPreferences);
+        DietProfile diet = toDietProfile(dietaryPreferences);
         Set<String> preferredTags = extractPreferredTags(dietaryPreferences);
         Integer calorieTargetPerMeal = userClient.getCalorieTargetPerMeal(bearerToken);
         List<RecipeDetailDto> recipes = recipeClient.getAllRecipesWithIngredients();
 
-        // B2. Dựng ngữ cảnh 1 lần, dùng chung cho mọi công thức (tập U, hạn dùng, dị ứng, calo, tag).
-        MatchingContext ctx = buildContext(inventory, allergens, calorieTargetPerMeal, preferredTags);
+        // B2. Dựng ngữ cảnh 1 lần, dùng chung cho mọi công thức (tập U, hạn dùng, calo, tag).
+        MatchingContext ctx = buildContext(inventory, Set.of(), calorieTargetPerMeal, preferredTags);
 
-        // B3. Chấm điểm từng công thức qua chuỗi 6 rule -> bỏ món bị loại cứng (-∞, dị ứng)
-        //     -> sắp giảm dần -> cắt top N -> map ra DTO kèm nguyên liệu đã có/còn thiếu.
+        // B3. Bỏ món không an toàn với dị ứng/chế độ chay -> chấm điểm qua chuỗi rule -> sắp giảm
+        //     dần -> cắt top N -> map ra DTO kèm nguyên liệu đã có/còn thiếu.
         return recipes.stream()
+                .filter(r -> dietSafety.conflicts(diet, ingredientNames(r), r.dietaryFlags()).isEmpty())
                 .map(r -> Map.entry(r, engine.score(r, ctx)))
                 .filter(e -> e.getValue() > Double.NEGATIVE_INFINITY)
                 .sorted(Map.Entry.<RecipeDetailDto, Double>comparingByValue().reversed())
@@ -189,14 +193,10 @@ public class MatchingService {
         return new MatchingContext(names, expiry, allergens, calorieTargetPerMeal, preferredTags);
     }
 
-    /** Tách nhóm dị ứng (type=ALLERGY) từ hồ sơ ăn uống, quy đổi value tự do sang slug khớp
-     *  allergenGroup trong catalog (VD "hải sản" -> "hai_san") — logic giống hệt
-     *  {@code UserClient.getAllergenGroups()} trước khi gộp 2 lời gọi HTTP làm 1 (mục 8.4). */
-    private static Set<String> extractAllergenGroups(List<DietaryPreferenceDto> prefs) {
-        return prefs.stream()
-                .filter(p -> "ALLERGY".equals(p.type()))
-                .map(p -> VietnameseTextNormalizer.normalize(p.value()).replace(' ', '_'))
-                .collect(Collectors.toSet());
+    private DietProfile toDietProfile(List<DietaryPreferenceDto> prefs) {
+        return DietProfile.of(prefs.stream()
+                .map(p -> new DietProfile.Preference(p.type(), p.value()))
+                .toList(), catalog);
     }
 
     /** Tách tag định hướng ăn uống (type=TAG_PREFERENCE) từ hồ sơ ăn uống, cho TagPreferenceRule. */

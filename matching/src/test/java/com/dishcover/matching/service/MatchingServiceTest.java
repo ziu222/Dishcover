@@ -179,6 +179,49 @@ class MatchingServiceTest {
         assertEquals(List.of("vegetarian"), result.dietaryFlags());
     }
 
+    /** Dựng tủ lạnh rỗng, hồ sơ và công thức cho trước rồi trả về id các món được gợi ý. */
+    private List<String> suggestedIds(String preferencesJson, String recipesJson) {
+        MatchingService service = buildService();
+        inventoryServer.expect(requestTo("http://inventory/inventory/items"))
+                .andRespond(withSuccess("[]", MediaType.APPLICATION_JSON));
+        userServer.expect(requestTo("http://user/users/me/dietary-preferences"))
+                .andRespond(withSuccess(preferencesJson, MediaType.APPLICATION_JSON));
+        userServer.expect(requestTo("http://user/users/me/calorie-goal"))
+                .andRespond(withSuccess("", MediaType.APPLICATION_JSON));
+        recipeServer.expect(requestTo(RECIPES_URL))
+                .andRespond(withSuccess("{\"content\":" + recipesJson + ",\"last\":true}", MediaType.APPLICATION_JSON));
+        return service.suggest(BEARER, 5).stream().map(RecipeMatchResponse::recipeId).toList();
+    }
+
+    private static final String ONE_KNOWN_ONE_UNKNOWN_RECIPE = """
+            [{"id":"r1","ingredients":[{"name":"Cà chua","normalizedName":"ca chua","essential":true,"weight":1.0}]},
+             {"id":"r2","ingredients":[{"name":"Goat cheese","normalizedName":"goat cheese","essential":true,"weight":1.0}]}]
+            """;
+
+    @Test
+    void suggestExcludesRecipeWithUnknownIngredientForAllergicUser() {
+        assertEquals(List.of("r1"), suggestedIds("""
+                [{"id":1,"type":"ALLERGY","value":"Sữa"}]
+                """, ONE_KNOWN_ONE_UNKNOWN_RECIPE));
+    }
+
+    @Test
+    void suggestKeepsUnknownIngredientWhenNoAllergy() {
+        assertEquals(List.of("r1", "r2"), suggestedIds("[]", ONE_KNOWN_ONE_UNKNOWN_RECIPE));
+    }
+
+    @Test
+    void suggestAppliesVegetarianDiet() {
+        assertEquals(List.of("r1"), suggestedIds("""
+                [{"id":1,"type":"DIET","value":"Ăn chay"}]
+                """, """
+                [{"id":"r1","ingredients":[{"name":"Cà chua","normalizedName":"ca chua","essential":true,"weight":1.0}],
+                  "dietaryFlags":["vegetarian"]},
+                 {"id":"r2","ingredients":[{"name":"Cà chua","normalizedName":"ca chua","essential":true,"weight":1.0}],
+                  "dietaryFlags":null}]
+                """));
+    }
+
     @Test
     void suggestRanksRecipeMatchingTagPreferenceHigher() {
         MatchingService service = buildService();
