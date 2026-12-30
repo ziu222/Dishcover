@@ -244,7 +244,11 @@ public class RecipeService {
         return "ing_" + VietnameseTextNormalizer.normalize(name).replace(' ', '_');
     }
 
+    /** @return calo/macro mỗi khẩu phần, null khi chưa biết khẩu phần */
     private RecipeNutrition computeNutrition(List<RecipeIngredient> ingredients, Integer servings) {
+        if (servings == null) {
+            return null;
+        }
         List<NutritionIngredientLine> lines = ingredients.stream()
                 .map(i -> new NutritionIngredientLine(i.getNormalizedName(), i.getAmount(), i.getUnit()))
                 .toList();

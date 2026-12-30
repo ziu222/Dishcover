@@ -48,7 +48,7 @@ public final class RecipeDtos {
      * Payload tạo mới công thức (dùng cho {@code POST /recipes}).
      *
      * @param slug      tùy chọn — server tự sinh từ name nếu không gửi
-     * @param servings  số khẩu phần, tùy chọn — mặc định 1 nếu không gửi (dùng để chia calo/khẩu phần)
+     * @param servings  số khẩu phần, tùy chọn — để trống thì không tính calo mỗi khẩu phần
      */
     public record CreateRecipeRequest(
             @NotBlank String name,
