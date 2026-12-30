@@ -39,7 +39,10 @@ class SeedDietSafetyTest {
             "Mè", "\\b(sesame|tahini|dau me|me rang)\\b",
             "Gluten", "\\b(flour|bread\\w*|pasta|spaghetti|noodles?|wheat|bot mi|banh mi|mi (y|goi|trung)|soy sauce|nuoc tuong|barley|couscous|panko)\\b");
     private static final String MEAT_OR_FISH = "\\b(thit|bo bam|ga (ta|tay)|chicken|beef|pork|bacon|ham|lamb|sausages?|turkey|duck|gelatin|lard|prosciutto|chorizo|fish|salmon|tuna|shrimp|prawns?|tom|nuoc mam|dau hao)\\b";
-    private static final String EGG_DAIRY_HONEY = "\\b(trung ga|eggs?|sua (tuoi|chua|dac)|cheese|parmesan|cream|yogh?urt|mat ong|honey)\\b";
+    private static final String EGG_DAIRY_HONEY = "\\b(trung ga|eggs?|sua (tuoi|chua|dac)|cheese|parmesan|cream|(?<!almond )butter|yogh?urt|mat ong|honey)\\b";
+
+    /** "múc" (động từ) bỏ dấu trùng "mực"; "teriyaki chicken" là món ăn kèm được nhắc làm ví dụ. */
+    private static final Pattern HARMLESS_IN_STEPS = Pattern.compile("(?iu)múc|teriyaki chicken");
 
     private static final IngredientCatalog CATALOG = IngredientCatalog.loadDefault();
     private static final DietSafety SAFETY = new DietSafety(CATALOG);
@@ -91,7 +94,10 @@ class SeedDietSafetyTest {
         assertFalse(safe.isEmpty(), "không còn món nào cho " + prefs);
         List<String> violations = new ArrayList<>();
         for (JsonNode r : safe) {
-            for (String name : texts(r.path("ingredients"), "name")) {
+            List<String> texts = texts(r.path("ingredients"), "name");
+            // Các bước nấu cũng có thể nhắc thứ không kê ở nguyên liệu (VD "áo qua bột mì")
+            texts(r.path("steps"), "content").forEach(s -> texts.add(HARMLESS_IN_STEPS.matcher(s).replaceAll("")));
+            for (String name : texts) {
                 if (forbidden.matcher(VietnameseTextNormalizer.normalize(name)).find()) {
                     violations.add(r.path("name").asText() + ": " + name);
                 }
