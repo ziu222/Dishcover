@@ -26,7 +26,7 @@ import java.util.stream.IntStream;
  * <p><b>Cập nhật 2026-08-30 (lần 2)</b>: sửa lại rule 3 lần nữa — live-verify cho thấy để LLM TỰ
  * suy đoán xung đột ăn kiêng không đáng tin cậy (q04 "cá hồi" được gợi ý tự do, q09 "Phở bò" bị
  * chặn vì nước mắm — cùng là "cá" nhưng LLM xử lý khác nhau giữa 2 lần gọi). Chuyển việc PHÁT HIỆN
- * xung đột sang code ({@link com.dishcover.rag.pipeline.HybridRetriever#computeDietaryConflicts})
+ * xung đột sang code ({@link com.dishcover.rag.pipeline.HybridRetriever})
  * — {@code RetrievedRecipe.dietaryConflicts()} đã tính sẵn, hiển thị thành marker "⚠ LƯU Ý" trong
  * {@link #formatContext}; LLM chỉ còn nhiệm vụ DIỄN ĐẠT cảnh báo thân thiện, không tự suy đoán.
  * Đồng thời phân biệt 2 tình huống: hỏi THẲNG TÊN món (vẫn đưa công thức, chỉ cảnh báo đầu câu trả
