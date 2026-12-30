@@ -137,34 +137,6 @@ export interface CalorieGoal {
   fatTarget: number
 }
 
-export type AvailabilityStatus = 'SUFFICIENT' | 'PARTIAL' | 'MISSING' | 'UNKNOWN'
-
-/** IngredientAvailabilityResponse — so 1 nguyên liệu công thức với tủ lạnh người dùng. */
-export interface IngredientAvailability {
-  name: string
-  normalizedName: string
-  neededAmount: number | null
-  neededUnit: string | null
-  availableGrams: number
-  status: AvailabilityStatus
-  /** Số lượng còn thiếu, cùng đơn vị với neededUnit — null nếu SUFFICIENT/UNKNOWN. */
-  shortfallAmount: number | null
-}
-
-/** RecipeAvailabilityResponse — GET /matching/recipes/{id}/availability. */
-export interface RecipeAvailability {
-  recipeId: string
-  name: string
-  ingredients: IngredientAvailability[]
-}
-
-/** CookDeductResultLine — kết quả trừ kho cho 1 nguyên liệu sau POST cook-deduct. */
-export interface CookDeductResult {
-  normalizedName: string
-  requestedGrams: number
-  deductedGrams: number
-}
-
 export type NotificationType = 'INGREDIENT_EXPIRING_SOON' | 'INGREDIENT_EXPIRED'
 
 /** NotificationResponse — 1 thông báo hết hạn nguyên liệu. */
