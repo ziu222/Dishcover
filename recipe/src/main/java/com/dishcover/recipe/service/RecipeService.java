@@ -111,7 +111,8 @@ public class RecipeService {
      */
     public Page<RecipeScoringResponse> listWithIngredients(Pageable pageable) {
         return repo.findAll(pageable).map(r -> new RecipeScoringResponse(r.getId(), r.getName(), r.getSlug(),
-                r.getImageUrl(), toIngredients(r), toNutrition(r), r.getTags(), r.getDietaryFlags()));
+                r.getImageUrl(), toIngredients(r), toNutrition(r), r.getTags(), r.getDietaryFlags(),
+                r.getDishType(), r.getServings()));
     }
 
     /**
@@ -143,6 +144,7 @@ public class RecipeService {
                 servings, computeNutrition(ingredients, servings),
                 req.imageUrl(), req.videoUrl(), Instant.now());
         recipe.setNormalizedName(VietnameseTextNormalizer.normalize(req.name()));
+        recipe.setDishType(req.dishType());
         Recipe saved = write(List.of(recipe)).getFirst();
         indexer.indexAsync(bearerToken, saved);
         return toDetail(saved);
@@ -168,6 +170,9 @@ public class RecipeService {
         }
         if (req.difficulty() != null) {
             recipe.setDifficulty(req.difficulty());
+        }
+        if (req.dishType() != null) {
+            recipe.setDishType(req.dishType());
         }
         if (req.tags() != null) {
             recipe.setTags(req.tags());
@@ -275,7 +280,7 @@ public class RecipeService {
 
     private RecipeSummaryResponse toSummary(Recipe r) {
         return new RecipeSummaryResponse(r.getId(), r.getName(), r.getSlug(), r.getCookTimeMinutes(),
-                r.getDifficulty(), r.getTags(), r.getImageUrl());
+                r.getDifficulty(), r.getTags(), r.getImageUrl(), r.getDishType(), r.getServings());
     }
 
     private List<RecipeIngredientResponse> toIngredients(Recipe r) {
@@ -299,6 +304,6 @@ public class RecipeService {
         return new RecipeDetailResponse(r.getId(), r.getName(), r.getSlug(), r.getCookTimeMinutes(),
                 r.getDifficulty(), r.getTags(), r.getDietaryFlags(), toIngredients(r), steps,
                 r.getServings(), toNutrition(r),
-                r.getImageUrl(), r.getVideoUrl());
+                r.getImageUrl(), r.getVideoUrl(), r.getDishType());
     }
 }

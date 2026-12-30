@@ -27,6 +27,10 @@ public class Recipe {
     private int cookTimeMinutes;
 
     private String difficulty; // EASY | MEDIUM | HARD
+    /** Null khi chưa phân loại: vẫn tìm được nhưng không được ghép vào bữa. */
+    @Field("dish_type")
+    private DishType dishType;
+
     private List<String> tags;
 
     @Field("dietary_flags")
@@ -140,6 +144,16 @@ public class Recipe {
     /** @param difficulty độ khó mới (EASY | MEDIUM | HARD) */
     public void setDifficulty(String difficulty) {
         this.difficulty = difficulty;
+    }
+
+    /** @return loại món, null khi chưa phân loại */
+    public DishType getDishType() {
+        return dishType;
+    }
+
+    /** @param dishType loại món mới */
+    public void setDishType(DishType dishType) {
+        this.dishType = dishType;
     }
 
     /** @return danh sách tag phân loại */
