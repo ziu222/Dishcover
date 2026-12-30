@@ -41,6 +41,7 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
             "hat", Set.of("hat"));
     private static final Set<String> VEGETARIAN_VALUES = Set.of("chay", "an chay");
     private static final String VEGAN_VALUE = "thuan chay";
+    private static final String FISH_SAUCE_VALUE = "nuoc mam dau hao";
 
     /** Một mục người dùng đã khai, đúng cặp type/value mà User Service lưu. */
     public record Preference(String type, String value) {
@@ -56,6 +57,7 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
         List<String> unrecognized = new ArrayList<>();
         boolean vegetarian = false;
         boolean vegan = false;
+        boolean fishSauceAllowed = false;
 
         for (Preference p : preferences) {
             if (!isRecognized(p.type(), p.value(), catalog)) {
@@ -68,10 +70,12 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
             } else if ("DIET".equals(p.type())) {
                 vegetarian = true;
                 vegan |= VEGAN_VALUE.equals(value);
+            } else if ("ALLERGY_EXCEPTION".equals(p.type())) {
+                fishSauceAllowed = true;
             }
         }
         return new DietProfile(Set.copyOf(groups), Set.copyOf(ingredients), vegetarian, vegan,
-                false, List.copyOf(unrecognized));
+                fishSauceAllowed, List.copyOf(unrecognized));
     }
 
     /** @return false nếu là dị ứng/chế độ ăn hệ thống không lọc được; true với mọi loại khác */
@@ -80,6 +84,7 @@ public record DietProfile(Set<String> allergenGroups, Set<String> allergyIngredi
         return switch (type) {
             case "ALLERGY" -> ALLERGY_GROUPS.containsKey(v) || catalog.lookup(v).isPresent();
             case "DIET" -> VEGETARIAN_VALUES.contains(v) || VEGAN_VALUE.equals(v);
+            case "ALLERGY_EXCEPTION" -> FISH_SAUCE_VALUE.equals(v);
             default -> true;
         };
     }

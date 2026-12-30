@@ -63,6 +63,14 @@ class DietProfileTest {
     }
 
     @Test
+    void fishSauceExceptionIsOffUnlessDeclared() {
+        assertFalse(profile("ALLERGY", "Cá").fishSauceAllowed());
+        assertTrue(profile("ALLERGY_EXCEPTION", "nước mắm, dầu hào").fishSauceAllowed());
+        assertFalse(DietProfile.isRecognized("ALLERGY_EXCEPTION", "tôm", catalog));
+        assertFalse(profile("ALLERGY_EXCEPTION", "tôm").fishSauceAllowed());
+    }
+
+    @Test
     void otherPreferenceTypesAreIgnored() {
         assertTrue(DietProfile.isRecognized("HOUSEHOLD_SIZE", "2 người", catalog));
         assertEquals(new DietProfile(Set.of(), Set.of(), false, false, false, List.of()),
