@@ -6,7 +6,7 @@ package com.dishcover.matching.client;
  * @param name tên hiển thị (có dấu) — dùng để trả về client trong matchedIngredients/missingIngredients,
  *             KHÔNG dùng để so khớp (xem {@link #normalizedName})
  * @param normalizedName tên nguyên liệu đã chuẩn hóa, dùng làm khóa so khớp với tủ lạnh người dùng
- * @param amount số lượng cần, dùng cho availability endpoint (so số lượng đủ/thiếu) — KHÔNG dùng
+ * @param amount số lượng cần, availability endpoint trả lại để hiển thị — KHÔNG dùng
  *               cho thuật toán chấm điểm Jaccard/weight/expiry (chỉ cần có/không có)
  * @param unit đơn vị của {@link #amount}
  * @param essential true nếu là nguyên liệu chính (weight 1.0), false nếu là nguyên liệu phụ (weight 0.3)

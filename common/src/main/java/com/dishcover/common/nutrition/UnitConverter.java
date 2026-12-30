@@ -7,9 +7,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Quy đổi (amount, unit) trên 1 dòng nguyên liệu sang gram, dùng chung cho
- * {@link RecipeNutritionCalculator} (tính calo) và Matching/Inventory Service (so sánh số lượng
- * đủ/thiếu, trừ kho — CLAUDE.md phần "hạ tầng dùng chung").
+ * Quy đổi (amount, unit) trên 1 dòng nguyên liệu sang gram, dùng cho
+ * {@link RecipeNutritionCalculator} (tính calo).
  *
  * <p>2 tầng tra cứu: (1) đơn vị đo lường chung (g/kg/ml/muỗng/chén...) áp dụng cho MỌI nguyên liệu,
  * quy đổi thể tích→gram giả định tỉ trọng ~1g/ml (ponytail: xấp xỉ cho chất lỏng thông thường, nước
@@ -54,10 +53,9 @@ public final class UnitConverter {
 
     /**
      * Tra hệ số gram-trên-1-đơn-vị cho {@code unit} — đơn vị đo lường chung tra trước, đơn vị đếm
-     * riêng của {@code entry} tra sau. Dùng riêng (ngoài {@link #toGrams}) khi cần quy đổi NGƯỢC
-     * (VD số gram thiếu → số đơn vị gốc của công thức, xem Matching Service availability endpoint).
+     * riêng của {@code entry} tra sau.
      */
-    public static Optional<Double> gramsPerUnit(String unit, IngredientEntry entry) {
+    private static Optional<Double> gramsPerUnit(String unit, IngredientEntry entry) {
         if (unit == null) {
             return Optional.empty();
         }
