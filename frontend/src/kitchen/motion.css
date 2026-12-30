@@ -1,0 +1,301 @@
+/* Chuyển động chỉ để báo việc vừa xảy ra. kitchen.css tắt hết khi máy bật giảm chuyển động. */
+.kitchen {
+  --out: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  /* Nồi: đang tải và nấu xong */
+  & .pot {
+    width: 104px;
+    overflow: visible;
+    stroke: var(--clay);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  & .pot .clay {
+    fill: var(--color-accent-wash);
+  }
+  & .pot .knob {
+    fill: var(--clay);
+    stroke: none;
+  }
+  & .pot .steam {
+    stroke: var(--color-mist);
+  }
+  & .pot .steam path {
+    animation: steam 1.8s ease-out infinite;
+  }
+  & .pot .steam path:nth-child(2) {
+    animation-delay: -1.2s;
+  }
+  & .pot .steam path:nth-child(3) {
+    animation-delay: -0.6s;
+  }
+  & .pot .lid {
+    transform-origin: 28px 56px;
+    animation: simmer 1.2s ease-in-out infinite;
+  }
+  & .pot.done {
+    width: 168px;
+  }
+  & .pot.done .lid {
+    transform: translate(-5px, -4px) rotate(-16deg);
+    animation: open 0.55s var(--out) backwards;
+  }
+  /* Tải nhanh thì không kịp hiện, tránh nhấp nháy. */
+  & .loading {
+    animation: appear 0.2s 0.25s backwards;
+  }
+  & .finished > :not(.pot) {
+    animation: rise 0.36s 0.18s var(--out) backwards;
+  }
+
+  /* Hôm nay */
+  & .dish {
+    animation: rise 0.32s var(--out) backwards;
+  }
+  & .dish:nth-child(2) {
+    animation-delay: 0.05s;
+  }
+  & .dish:nth-child(3) {
+    animation-delay: 0.1s;
+  }
+  & .hint.chosen svg {
+    animation: pop 0.4s var(--out);
+  }
+  & .swap:active svg {
+    transform: rotate(120deg);
+  }
+  & .swap svg {
+    transition: transform 0.28s var(--out);
+  }
+  & .title-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex: none;
+  }
+
+  /* Số thứ cần mua trên menu */
+  & .tab-icon {
+    position: relative;
+    display: grid;
+  }
+  & .tab-icon b {
+    position: absolute;
+    top: -6px;
+    left: calc(100% - 8px);
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--clay);
+    color: white;
+    font: 600 11px/18px var(--font-sans);
+    text-align: center;
+    animation: pop 0.36s var(--out);
+  }
+  & .bell > div > button {
+    display: grid;
+    place-items: center;
+  }
+  & .bell > div > button > span {
+    top: 4px;
+    right: 4px;
+  }
+
+  /* Đi chợ */
+  & .progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  & .progress i {
+    display: block;
+    height: 100%;
+    background: var(--olive);
+    transform-origin: left;
+    transition: transform 0.36s var(--out);
+  }
+  & input[type='checkbox'] {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid #8c8577;
+    border-radius: 6px;
+    background: var(--paper);
+    transition:
+      background-color 0.16s,
+      border-color 0.16s;
+  }
+  & input[type='checkbox']::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    margin-top: -3px;
+    border: solid white;
+    border-width: 0 2.5px 2.5px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform 0.22s var(--out);
+  }
+  & input[type='checkbox']:checked {
+    background: var(--olive);
+    border-color: var(--olive);
+  }
+  & input[type='checkbox']:checked::after {
+    transform: rotate(45deg) scale(1);
+  }
+  & .market-row strong {
+    background: linear-gradient(currentColor, currentColor) 0 55% / 0 1.5px no-repeat;
+    transition:
+      background-size 0.26s var(--out),
+      color 0.26s;
+  }
+  & .market-row input:checked + span strong {
+    background-size: 100% 1.5px;
+    color: var(--dim);
+  }
+  & .market-row .icon svg {
+    transition: transform 0.22s var(--out);
+  }
+  & .stores {
+    animation: rise 0.22s var(--out);
+  }
+  & .toast {
+    animation: toast 0.28s var(--out);
+  }
+
+  /* Công thức */
+  & .risk {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: var(--color-expired-bg);
+    color: #7d3024;
+    text-align: left;
+  }
+  & .risk p {
+    margin: 0;
+    color: inherit;
+  }
+  & .risk svg {
+    font-size: 20px;
+  }
+  & .risk button {
+    text-decoration: underline;
+  }
+  & .diet-note {
+    font-size: 12px;
+    margin: 0 0 8px;
+  }
+  & .outline.wide {
+    width: 100%;
+    min-height: 52px;
+    font-size: 16px;
+    color: var(--clay);
+  }
+
+  /* Chế độ nấu: bước mới đi vào từ phía người dùng đang chuyển tới */
+  & .cook-page {
+    overflow-x: clip;
+  }
+  & .cooking-step {
+    animation: ahead 0.28s var(--out);
+  }
+  & .cooking-step.back {
+    animation-name: behind;
+  }
+  & .timers .ringing {
+    background: var(--clay);
+    color: white;
+    animation: ring 0.5s ease-in-out 6;
+  }
+}
+@media (max-width: 430px) {
+  .kitchen .finder {
+    width: 44px;
+    padding: 0;
+  }
+  .kitchen .finder span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kitchen *::before,
+  .kitchen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .kitchen input[type='checkbox'] {
+    appearance: auto;
+  }
+  .kitchen .levels [aria-pressed='true'] {
+    outline: 2px solid;
+  }
+}
+@keyframes steam {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+@keyframes simmer {
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes open {
+  from {
+    transform: none;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+}
+@keyframes toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+}
+@keyframes ahead {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes behind {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+@keyframes ring {
+  25% {
+    transform: rotate(-2deg);
+  }
+  75% {
+    transform: rotate(2deg);
+  }
+}
