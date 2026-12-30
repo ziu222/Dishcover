@@ -5,6 +5,7 @@ import com.dishcover.common.ingredient.IngredientCatalog;
 import com.dishcover.common.ingredient.IngredientEntry;
 import com.dishcover.inventory.dto.InventoryDtos.AddItemRequest;
 import com.dishcover.inventory.dto.InventoryDtos.InventoryItemResponse;
+import com.dishcover.inventory.dto.InventoryDtos.LevelChange;
 import com.dishcover.inventory.dto.InventoryDtos.UpdateItemRequest;
 import com.dishcover.inventory.entity.Level;
 import com.dishcover.inventory.entity.UserIngredient;
@@ -120,6 +121,20 @@ public class InventoryService {
     }
 
     /**
+     * Đổi mức nhiều nguyên liệu, được hết hoặc không đổi gì. Gọi lại cùng nội dung cho cùng kết quả.
+     *
+     * @return các dòng đã đổi; thứ chưa có trong tủ thì tạo mới, kể cả khi báo hết
+     */
+    @Transactional
+    public List<InventoryItemResponse> changeLevels(Long userId, List<LevelChange> changes) {
+        return changes.stream()
+                .sorted(Comparator.comparing(change -> catalog.resolve(change.ingredientName())))
+                .map(change -> changeLevel(userId, change))
+                .map(this::toResponse)
+                .toList();
+    }
+
+    /**
      * Xóa một dòng nguyên liệu, chỉ khi thuộc sở hữu đúng người dùng. Nếu id không tồn tại hoặc
      * không thuộc người dùng → 404 (nhất quán với GET/PATCH; không trả 204 gây hiểu nhầm "đã xóa").
      * Ownership vẫn an toàn: {@code deleteByIdAndUserId} không đụng dữ liệu người khác.
@@ -146,6 +161,18 @@ public class InventoryService {
         UserIngredient item = lockOrCreate(userId, req.ingredientName(), source);
         item.setLevel(Level.PLENTY);
         item.setExpiryDate(req.expiryDate() != null ? req.expiryDate() : defaultExpiryDate(req.ingredientName()));
+        return item;
+    }
+
+    private UserIngredient changeLevel(Long userId, LevelChange change) {
+        String name = change.ingredientName();
+        UserIngredient item = lockOrCreate(userId, name, "MANUAL");
+        if (change.expiryDate() != null) {
+            item.setExpiryDate(change.expiryDate());
+        } else if (item.getLevel() == Level.OUT && change.level() != Level.OUT) {
+            item.setExpiryDate(defaultExpiryDate(name));
+        }
+        item.setLevel(change.level());
         return item;
     }
 

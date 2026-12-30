@@ -4,6 +4,7 @@ import com.dishcover.inventory.entity.Level;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
@@ -51,6 +52,25 @@ public final class InventoryDtos {
      */
     public record BatchAddRequest(
             @NotEmpty @Valid List<AddItemRequest> items
+    ) {
+    }
+
+    /**
+     * Đổi mức một nguyên liệu, tìm theo tên vì người dùng có thể báo cả thứ chưa có trong tủ.
+     *
+     * @param expiryDate hạn dùng mới, null thì giữ hạn cũ (đồ vừa mua lại thì lấy hạn mặc định)
+     */
+    public record LevelChange(
+            @NotBlank @Size(max = 100)
+            @Pattern(regexp = NAME_PATTERN, message = "Tên nguyên liệu không hợp lệ") String ingredientName,
+            @NotNull Level level,
+            LocalDate expiryDate
+    ) {
+    }
+
+    /** Đổi mức nhiều nguyên liệu trong một lần, ví dụ sau khi nấu xong. */
+    public record LevelChangesRequest(
+            @NotEmpty @Size(max = 100) @Valid List<LevelChange> items
     ) {
     }
 
