@@ -54,6 +54,32 @@ class IngredientCatalogTest {
         catalog.entries().forEach(e -> assertTrue(known.containsAll(e.allergenGroups()), e.canonicalName()));
     }
 
+    private void assertGroups(Map<String, Set<String>> expected) {
+        expected.forEach((name, groups) ->
+                assertEquals(groups, Set.copyOf(catalog.lookup(name).orElseThrow().allergenGroups()), name));
+    }
+
+    @Test
+    void saucesListEveryAllergenGroup() {
+        assertGroups(Map.of(
+                "dau hao", Set.of("hai_san", "gluten"),
+                "nuoc tuong", Set.of("dau_nanh", "gluten"),
+                "tuong den", Set.of("dau_nanh", "gluten", "me"),
+                "sa te", Set.of("dau_phong")));
+    }
+
+    @Test
+    void processedFoodsListEveryAllergenGroup() {
+        assertGroups(Map.of(
+                "mi trung", Set.of("gluten", "trung"),
+                "banh quy", Set.of("gluten", "sua", "trung"),
+                "pate", Set.of("sua", "gluten", "trung"),
+                "xuc xich", Set.of("gluten", "dau_nanh", "sua"),
+                "cha ca", Set.of("hai_san", "gluten"),
+                "ca vien", Set.of("hai_san", "gluten"),
+                "tom vien", Set.of("hai_san", "gluten")));
+    }
+
     @Test
     void lookupUnknownReturnsEmpty() {
         assertTrue(catalog.lookup("nguyên liệu không tồn tại xyz").isEmpty());
