@@ -90,7 +90,7 @@ function Single({ id }: { id: string }) {
   return <Steps dishes={[value]} />
 }
 function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
-  const { storageKey, book, stock, url, patch } = useKitchen()
+  const { storageKey, book, stock, url, patch, adjust } = useKitchen()
   const nav = useNavigate()
   const key = storageKey + '.cook.' + (date || 'single') + '.' + dishes.map((r) => r.id).join('.')
   const [progress, save] = useState<Progress>(() =>
@@ -143,11 +143,11 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
       : book.meals
     patch({
       meals,
-      stock: skip ? book.stock : { ...book.stock, ...changes },
       list: date
         ? book.list.filter((l) => l.manual || l.checked || l.days.some((d) => d !== date))
         : book.list,
     })
+    if (!skip && Object.keys(changes).length) adjust(Object.values(changes))
     localStorage.removeItem(key)
     nav(url(), { replace: true })
   }
@@ -299,9 +299,11 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
                 <Levels
                   name={name}
                   level={changes[k]?.level ?? stock[k]?.level}
-                  change={(level) =>
-                    change({ ...changes, [k]: { ...(stock[k] ?? food(name)), level } })
-                  }
+                  change={(level) => {
+                    // Đồ đã hết mà còn dùng thì là đồ vừa mua lại, nên tính hạn mới.
+                    const old = stock[k]?.level === 'out' ? undefined : stock[k]
+                    change({ ...changes, [k]: { ...(old ?? food(name)), level } })
+                  }}
                 />
               </div>
             )
