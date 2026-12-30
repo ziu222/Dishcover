@@ -56,9 +56,9 @@ class HybridRetrieverTest {
     void filtersOutCandidateViolatingUserAllergy() {
         when(matchingClient.searchByIngredients(anyString(), any(), anyInt())).thenReturn(List.of(
                 new RecipeMatchDto("r1", "Trứng chiên", "trung-chien", 0.8,
-                        List.of("trung ga"), List.of(), null),
+                        List.of("trung ga"), List.of(), null, List.of("trung ga"), null),
                 new RecipeMatchDto("r2", "Tôm rang me", "tom-rang-me", 0.9,
-                        List.of("tom"), List.of(), null)));
+                        List.of("tom"), List.of(), null, List.of("tom"), null)));
         when(userClient.getDietaryPreferences(anyString())).thenReturn(List.of(
                 new DietaryPreferenceDto(1L, "ALLERGY", "hải sản")));
 
@@ -73,7 +73,7 @@ class HybridRetrieverTest {
     void noAllergyKeepsAllCandidates() {
         when(matchingClient.searchByIngredients(anyString(), any(), anyInt())).thenReturn(List.of(
                 new RecipeMatchDto("r1", "Trứng chiên cà chua", "trung-chien-ca-chua", 0.8,
-                        List.of("trung ga", "ca chua"), List.of(), null)));
+                        List.of("trung ga", "ca chua"), List.of(), null, List.of("trung ga", "ca chua"), null)));
         when(userClient.getDietaryPreferences(anyString())).thenReturn(List.of());
 
         List<RetrievedRecipe> result = retriever.retrieve("Bearer x", "trứng và cà chua", List.of("trung ga", "ca chua"));
@@ -152,11 +152,11 @@ class HybridRetrieverTest {
     @Test
     void nameChannelSurvivesTopNCutoffEvenWhenIngredientChannelAloneFillsQuota() {
         List<RecipeMatchDto> fiveUnrelatedIngredientMatches = List.of(
-                new RecipeMatchDto("i1", "Món 1", "mon-1", 0.5, List.of(), List.of(), null),
-                new RecipeMatchDto("i2", "Món 2", "mon-2", 0.5, List.of(), List.of(), null),
-                new RecipeMatchDto("i3", "Món 3", "mon-3", 0.5, List.of(), List.of(), null),
-                new RecipeMatchDto("i4", "Món 4", "mon-4", 0.5, List.of(), List.of(), null),
-                new RecipeMatchDto("i5", "Món 5", "mon-5", 0.5, List.of(), List.of(), null));
+                new RecipeMatchDto("i1", "Món 1", "mon-1", 0.5, List.of(), List.of(), null, List.of(), null),
+                new RecipeMatchDto("i2", "Món 2", "mon-2", 0.5, List.of(), List.of(), null, List.of(), null),
+                new RecipeMatchDto("i3", "Món 3", "mon-3", 0.5, List.of(), List.of(), null, List.of(), null),
+                new RecipeMatchDto("i4", "Món 4", "mon-4", 0.5, List.of(), List.of(), null, List.of(), null),
+                new RecipeMatchDto("i5", "Món 5", "mon-5", 0.5, List.of(), List.of(), null, List.of(), null));
         when(matchingClient.searchByIngredients(anyString(), any(), anyInt())).thenReturn(fiveUnrelatedIngredientMatches);
         when(recipeClient.searchByName(anyString())).thenReturn(List.of(
                 new RecipeDetailDto("pho_bo", "Phở bò", "pho-bo", List.of(), null)));
@@ -193,7 +193,7 @@ class HybridRetrieverTest {
                 new RecipeDetailDto("r1", "Trứng chiên cà chua", "trung-chien-ca-chua", List.of(), null));
         when(matchingClient.searchByIngredients(anyString(), any(), anyInt())).thenReturn(List.of(
                 new RecipeMatchDto("r1", "Trứng chiên cà chua", "trung-chien-ca-chua", 0.8,
-                        List.of("trung ga", "ca chua"), List.of(), null)));
+                        List.of("trung ga", "ca chua"), List.of(), null, List.of("trung ga", "ca chua"), null)));
         when(userClient.getDietaryPreferences(anyString())).thenReturn(List.of());
 
         List<RetrievedRecipe> result = retriever.retrieve("Bearer x", "trứng và cà chua", List.of("trung ga", "ca chua"));
@@ -206,7 +206,7 @@ class HybridRetrieverTest {
     void mergedChannelsDedupeSameRecipeId() {
         when(matchingClient.searchByIngredients(anyString(), any(), anyInt())).thenReturn(List.of(
                 new RecipeMatchDto("r1", "Trứng chiên cà chua", "trung-chien-ca-chua", 0.8,
-                        List.of("trung ga", "ca chua"), List.of(), null)));
+                        List.of("trung ga", "ca chua"), List.of(), null, List.of("trung ga", "ca chua"), null)));
         when(recipeClient.searchByName(anyString())).thenReturn(List.of(
                 new RecipeDetailDto("r1", "Trứng chiên cà chua", "trung-chien-ca-chua",
                         List.of(new RecipeIngredientDto("Trứng gà", "trung ga")), null)));
