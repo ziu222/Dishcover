@@ -1,6 +1,7 @@
 package com.dishcover.inventory.service;
 
 import com.dishcover.common.event.IngredientExpiryEvent;
+import com.dishcover.inventory.entity.Level;
 import com.dishcover.inventory.entity.UserIngredient;
 import com.dishcover.inventory.repository.UserIngredientRepository;
 import org.junit.jupiter.api.Test;
@@ -10,7 +11,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.kafka.core.KafkaTemplate;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -32,10 +32,10 @@ class IngredientExpiryScannerTest {
     @Test
     void publishesOneEventPerCandidateWithDerivedStatus() {
         UserIngredient expired = new UserIngredient(1L, "Cà chua", "ca chua",
-                BigDecimal.ONE, "quả", LocalDate.now().minusDays(1), "MANUAL", "FRESH");
+                LocalDate.now().minusDays(1), "MANUAL", Level.PLENTY);
         UserIngredient expiringSoon = new UserIngredient(1L, "Hành lá", "hanh la",
-                BigDecimal.ONE, "nhánh", LocalDate.now().plusDays(2), "MANUAL", "FRESH");
-        when(repository.findByStatusNotAndExpiryDateLessThanEqual("USED", LocalDate.now().plusDays(3)))
+                LocalDate.now().plusDays(2), "MANUAL", Level.PLENTY);
+        when(repository.findByLevelNotAndExpiryDateLessThanEqual(Level.OUT, LocalDate.now().plusDays(3)))
                 .thenReturn(List.of(expired, expiringSoon));
 
         IngredientExpiryScanner scanner = new IngredientExpiryScanner(repository, kafkaTemplate);
@@ -50,7 +50,7 @@ class IngredientExpiryScannerTest {
 
     @Test
     void noCandidatesMeansNoPublish() {
-        when(repository.findByStatusNotAndExpiryDateLessThanEqual(anyString(), any(LocalDate.class)))
+        when(repository.findByLevelNotAndExpiryDateLessThanEqual(any(), any(LocalDate.class)))
                 .thenReturn(List.of());
 
         new IngredientExpiryScanner(repository, kafkaTemplate).scan();

@@ -1,6 +1,7 @@
 package com.dishcover.inventory;
 
 import com.dishcover.common.security.JwtService;
+import com.dishcover.inventory.entity.Level;
 import com.dishcover.inventory.entity.UserIngredient;
 import com.dishcover.inventory.repository.UserIngredientRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,19 +12,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.ResultActions;
 
-import java.math.BigDecimal;
+import java.time.LocalDate;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
  * Inventory Service không tự phát hành JWT (User Service làm việc đó) — test tự ký token bằng
  * cùng JwtService/secret khớp application-test.yml để mô phỏng token thật từ User Service.
- *
- * <p>Token ký với plan {@code PRO} vì tủ lạnh ảo là tính năng trả phí (CLAUDE.md mục 8) — mọi
- * endpoint đều {@code @RequiresPlan("PRO")}. Phần kiểm tra chính sách gói cước (401/402/200)
- * nằm ở {@code InventoryControllerSecurityTest}; test này chỉ lo luồng nghiệp vụ.</p>
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -66,32 +65,89 @@ class InventoryFlowIntegrationTest {
                 .andReturn().getResponse().getContentAsString();
         // Cà chua có shelfLifeDays=7 trong catalog -> expiryDate phải = hôm nay + 7, không phải null/hôm nay
         var node = mapper.readTree(body);
-        java.time.LocalDate expiry = java.time.LocalDate.parse(node.get("expiryDate").asText());
-        org.junit.jupiter.api.Assertions.assertEquals(java.time.LocalDate.now().plusDays(7), expiry);
+        LocalDate expiry = LocalDate.parse(node.get("expiryDate").asText());
+        assertEquals(LocalDate.now().plusDays(7), expiry);
+    }
+
+    /** Mua thêm khi còn đồ cũ thì vẫn một dòng, thành Còn nhiều với hạn mới. */
+    @Test
+    void buyingAgainKeepsOneRowWithNewExpiry() throws Exception {
+        long uid = System.nanoTime();
+        long id = add(uid, "Trứng gà", LocalDate.now().plusDays(2));
+
+        assertEquals(id, add(uid, "Trứng gà", LocalDate.now().plusDays(10)));
+
+        list(uid).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].level").value("PLENTY"))
+                .andExpect(jsonPath("$[0].expiryDate").value(LocalDate.now().plusDays(10).toString()));
     }
 
     @Test
-    void sameBatchAccumulatesQuantityDifferentExpiryCreatesNewRow() throws Exception {
+    void aliasesShareOneRow() throws Exception {
         long uid = System.nanoTime();
-        java.time.LocalDate expiry = java.time.LocalDate.now().plusDays(10);
+        add(uid, "Cà chua", null);
+        add(uid, "Cà chua bi", null);
 
-        addRaw(uid, "Trứng gà", "3", expiry.toString());
-        addRaw(uid, "Trứng gà", "2", expiry.toString()); // cùng lô -> cộng dồn thành 5
-        addRaw(uid, "Trứng gà", "1", expiry.plusDays(5).toString()); // lô khác -> dòng mới
-
-        mvc.perform(get("/inventory/items").header("Authorization", auth(uid)))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(2)) // 2 lô, không phải 3 dòng cộng dồn sai
-                .andExpect(jsonPath("$[?(@.expiryDate=='" + expiry + "')].quantity").value(5.0));
+        list(uid).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].normalizedName").value("ca chua"))
+                .andExpect(jsonPath("$[0].ingredientName").value("Cà chua"));
     }
 
-    private void addRaw(long uid, String name, String qty, String expiry) throws Exception {
+    /** Matching bản cũ chỉ biết status, nên mức Hết phải hiện thành USED. */
+    @Test
+    void outItemReportsUsedStatus() throws Exception {
+        long uid = System.nanoTime();
+        setLevel(uid, add(uid, "Tỏi", null), "OUT")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.level").value("OUT"))
+                .andExpect(jsonPath("$.status").value("USED"));
+    }
+
+    @Test
+    void restockingAnOutItemStartsFresh() throws Exception {
+        long uid = System.nanoTime();
+        setLevel(uid, add(uid, "Cà chua", LocalDate.now().minusDays(3)), "OUT");
+
+        add(uid, "Cà chua", null);
+
+        list(uid).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].level").value("PLENTY"))
+                .andExpect(jsonPath("$[0].status").value("FRESH"))
+                .andExpect(jsonPath("$[0].expiryDate").value(LocalDate.now().plusDays(7).toString()));
+    }
+
+    /** "???" chuẩn hóa ra chuỗi rỗng; nếu nhận thì mọi tên như vậy gộp chung một dòng. */
+    @Test
+    void nameWithoutLettersReturns422() throws Exception {
+        long uid = System.nanoTime();
         mvc.perform(post("/inventory/items")
                         .header("Authorization", auth(uid))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"ingredientName\":\"" + name + "\",\"quantity\":" + qty
-                                + ",\"expiryDate\":\"" + expiry + "\"}"))
-                .andExpect(status().isCreated());
+                        .content("{\"ingredientName\":\"???\"}"))
+                .andExpect(status().isUnprocessableEntity());
+        list(uid).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    private ResultActions list(long uid) throws Exception {
+        return mvc.perform(get("/inventory/items").header("Authorization", auth(uid))).andExpect(status().isOk());
+    }
+
+    private ResultActions setLevel(long uid, long id, String level) throws Exception {
+        return mvc.perform(patch("/inventory/items/" + id)
+                .header("Authorization", auth(uid))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"level\":\"" + level + "\"}"));
+    }
+
+    private long add(long uid, String name, LocalDate expiry) throws Exception {
+        String date = expiry == null ? "null" : "\"" + expiry + "\"";
+        String body = mvc.perform(post("/inventory/items")
+                        .header("Authorization", auth(uid))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"ingredientName\":\"" + name + "\",\"expiryDate\":" + date + "}"))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        return mapper.readTree(body).get("id").asLong();
     }
 
     @Test
@@ -111,11 +167,11 @@ class InventoryFlowIntegrationTest {
         mvc.perform(get("/inventory/items/" + id).header("Authorization", auth(stranger)))
                 .andExpect(status().isNotFound());
 
-        // Owner update quantity + đánh dấu USED
+        // Owner đánh dấu đã hết
         mvc.perform(patch("/inventory/items/" + id)
                         .header("Authorization", auth(owner))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"status\":\"USED\"}"))
+                        .content("{\"level\":\"OUT\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("USED"));
 
@@ -141,7 +197,7 @@ class InventoryFlowIntegrationTest {
                         .header("Authorization", auth(uid))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"ingredientName\":\"Sữa tươi\",\"quantity\":1,"
-                                + "\"expiryDate\":\"" + java.time.LocalDate.now().minusDays(1) + "\"}"))
+                                + "\"expiryDate\":\"" + LocalDate.now().minusDays(1) + "\"}"))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("EXPIRED"))
                 .andReturn().getResponse().getContentAsString();
@@ -150,17 +206,6 @@ class InventoryFlowIntegrationTest {
         // Đọc lại vẫn EXPIRED dù DB lưu gì — derived tại thời điểm đọc
         mvc.perform(get("/inventory/items/" + id).header("Authorization", auth(uid)))
                 .andExpect(jsonPath("$.status").value("EXPIRED"));
-    }
-
-    @Test
-    void negativeQuantityFailsValidation() throws Exception {
-        long uid = System.nanoTime();
-        mvc.perform(post("/inventory/items")
-                        .header("Authorization", auth(uid))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"ingredientName\":\"Hành lá\",\"quantity\":-1}"))
-                .andExpect(status().isUnprocessableEntity())
-                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
     }
 
     @Test
@@ -178,21 +223,17 @@ class InventoryFlowIntegrationTest {
     }
 
     @Test
-    void statusFilterUsesDerivedStatusNotStaleDbColumn() throws Exception {
+    void statusFilterUsesDerivedStatus() throws Exception {
         long uid = System.nanoTime();
-        // Mô phỏng dữ liệu thật đã "cũ": tạo thẳng qua repository với status='FRESH' còn nguyên
-        // từ lúc tạo, nhưng expiry_date đã qua từ lâu -- đúng kiểu lệch dữ liệu tìm thấy trên DB
-        // dev thật (status không có cron nào cập nhật lại, xem InventoryService.list()).
+        // Dòng thêm từ lâu, không ai sửa lại kể từ khi quá hạn.
         UserIngredient stale = new UserIngredient(uid, "Sữa tươi", "sua tuoi",
-                BigDecimal.ONE, "hộp", java.time.LocalDate.now().minusDays(30), "MANUAL", "FRESH");
+                LocalDate.now().minusDays(30), "MANUAL", Level.PLENTY);
         repo.save(stale);
 
-        // Lọc ?status=EXPIRED phải THẤY dòng này (đã hết hạn thật), dù cột DB vẫn ghi FRESH.
         mvc.perform(get("/inventory/items?status=EXPIRED").header("Authorization", auth(uid)))
                 .andExpect(jsonPath("$.length()").value(1))
                 .andExpect(jsonPath("$[0].status").value("EXPIRED"));
 
-        // Lọc ?status=FRESH KHÔNG được trả dòng này, dù cột DB thô vẫn ghi FRESH.
         mvc.perform(get("/inventory/items?status=FRESH").header("Authorization", auth(uid)))
                 .andExpect(jsonPath("$.length()").value(0));
     }

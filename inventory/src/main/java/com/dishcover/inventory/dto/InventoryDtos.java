@@ -1,8 +1,7 @@
 package com.dishcover.inventory.dto;
 
+import com.dishcover.inventory.entity.Level;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
@@ -15,6 +14,9 @@ import java.util.List;
 /** Gom nhóm toàn bộ DTO request/response của Inventory Service (class chỉ chứa các record tĩnh, không khởi tạo được). */
 public final class InventoryDtos {
 
+    /** Tên phải còn chữ hoặc số sau khi chuẩn hóa; "???" sẽ ra chuỗi rỗng và gộp nhầm với tên khác. */
+    static final String NAME_PATTERN = "(?s).*[\\p{IsLatin}0-9].*";
+
     private InventoryDtos() {
     }
 
@@ -25,12 +27,10 @@ public final class InventoryDtos {
      * @param expiryDate hạn sử dụng; nếu để trống, service tự suy ra từ bảng hạn dùng mặc định
      */
     public record AddItemRequest(
-            // @Size khớp độ dài cột DB (VARCHAR 100/20) — chặn tại biên trả 422 thay vì để giá trị
+            // @Size khớp độ dài cột DB (VARCHAR 100) — chặn tại biên trả 422 thay vì để giá trị
             // quá cỡ lọt xuống DB gây DataIntegrityViolation (từng bị che thành 401).
-            @NotBlank @Size(max = 100) String ingredientName,
-            // DECIMAL(10,2): tối đa 8 chữ số phần nguyên + 2 phần thập phân.
-            @DecimalMin(value = "0", inclusive = false) @Digits(integer = 8, fraction = 2) BigDecimal quantity,
-            @Size(max = 20) String unit,
+            @NotBlank @Size(max = 100)
+            @Pattern(regexp = NAME_PATTERN, message = "Tên nguyên liệu không hợp lệ") String ingredientName,
             LocalDate expiryDate
     ) {
     }
@@ -39,14 +39,9 @@ public final class InventoryDtos {
      * Request cập nhật một phần (partial update) một dòng nguyên liệu đã tồn tại — mọi field
      * đều tùy chọn, field null nghĩa là giữ nguyên giá trị cũ, chỉ field khác null mới được ghi.
      *
-     * @param status trạng thái mới muốn ghi đè trực tiếp (chỉ nhận FRESH/EXPIRING_SOON/EXPIRED/USED)
+     * @param level mức mới; {@code OUT} nghĩa là đã hết
      */
-    public record UpdateItemRequest(
-            @DecimalMin(value = "0", inclusive = false) @Digits(integer = 8, fraction = 2) BigDecimal quantity,
-            @Size(max = 20) String unit,
-            LocalDate expiryDate,
-            @Pattern(regexp = "FRESH|EXPIRING_SOON|EXPIRED|USED", message = "status không hợp lệ") String status
-    ) {
+    public record UpdateItemRequest(Level level, LocalDate expiryDate) {
     }
 
     /**
@@ -66,7 +61,8 @@ public final class InventoryDtos {
      *
      * @param normalizedName tên đã chuẩn hóa dùng làm khóa so khớp nội bộ
      * @param source nguồn nhập liệu ({@code MANUAL} hoặc {@code IMAGE_RECOGNITION})
-     * @param status trạng thái hiển thị đã được derive (FRESH/EXPIRING_SOON/EXPIRED/USED)
+     * @param status trạng thái hiển thị đã được derive (FRESH/EXPIRING_SOON/EXPIRED, mức OUT thành USED)
+     * @param quantity số lượng cũ, null với dòng mới; sẽ bỏ khi Matching thôi dùng
      */
     public record InventoryItemResponse(
             Long id,
@@ -76,7 +72,8 @@ public final class InventoryDtos {
             String unit,
             LocalDate expiryDate,
             String source,
-            String status
+            String status,
+            Level level
     ) {
     }
 }

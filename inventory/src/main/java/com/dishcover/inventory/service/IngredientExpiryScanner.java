@@ -1,6 +1,7 @@
 package com.dishcover.inventory.service;
 
 import com.dishcover.common.event.IngredientExpiryEvent;
+import com.dishcover.inventory.entity.Level;
 import com.dishcover.inventory.entity.UserIngredient;
 import com.dishcover.inventory.repository.UserIngredientRepository;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -31,8 +32,8 @@ public class IngredientExpiryScanner {
     @Scheduled(cron = "${notification.scan-cron:0 0 7 * * *}")
     public void scan() {
         LocalDate threshold = LocalDate.now().plusDays(InventoryService.NEAR_EXPIRY_DAYS);
-        for (UserIngredient item : repository.findByStatusNotAndExpiryDateLessThanEqual("USED", threshold)) {
-            String status = InventoryService.deriveStatus(item.getStatus(), item.getExpiryDate());
+        for (UserIngredient item : repository.findByLevelNotAndExpiryDateLessThanEqual(Level.OUT, threshold)) {
+            String status = InventoryService.deriveStatus(item.getLevel(), item.getExpiryDate());
             var event = new IngredientExpiryEvent(item.getUserId(), item.getId(), item.getIngredientName(),
                     item.getNormalizedName(), item.getExpiryDate(), status);
             kafkaTemplate.send(IngredientExpiryEvent.TOPIC, item.getUserId().toString(), event);

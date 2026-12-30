@@ -97,16 +97,6 @@ class InventoryControllerSecurityTest {
                 .andExpect(status().isUnprocessableEntity());
     }
 
-    /** Đơn vị vượt cột VARCHAR(20) — trước đây không có ràng buộc nào, lọt xuống DB rồi lỗi. */
-    @Test
-    void oversizedUnitReturns422() throws Exception {
-        String unit = "u".repeat(50);
-        mvc.perform(post("/inventory/items").header("Authorization", token())
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"ingredientName\":\"Muối\",\"quantity\":1,\"unit\":\"" + unit + "\"}"))
-                .andExpect(status().isUnprocessableEntity());
-    }
-
     /**
      * Regression cho bug "mọi lỗi → 401": request ĐÃ xác thực nhưng body sai (ngày không parse
      * được) PHẢI trả 400, KHÔNG được trả 401 (trước đây bị che thành 401 do ERROR dispatch).
