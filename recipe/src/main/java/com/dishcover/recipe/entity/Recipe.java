@@ -55,7 +55,7 @@ public class Recipe {
     }
 
     /**
-     * Khởi tạo một công thức mới. {@code createdAt} tự động gán bằng thời điểm hiện tại.
+     * Khởi tạo một công thức mới.
      *
      * @param id               id có ý nghĩa (VD "vn_ca_kho_to"), không tự sinh ngẫu nhiên
      * @param name             tên công thức
@@ -70,11 +70,12 @@ public class Recipe {
      * @param nutrition        calo/macro mỗi khẩu phần, tính sẵn từ ingredients+servings
      * @param imageUrl         URL ảnh minh họa (Cloudinary)
      * @param videoUrl         URL video hướng dẫn, có thể null
+     * @param createdAt        thời điểm tạo
      */
     public Recipe(String id, String name, String slug, int cookTimeMinutes, String difficulty,
                   List<String> tags, List<String> dietaryFlags, List<RecipeIngredient> ingredients,
                   List<RecipeStep> steps, Integer servings, RecipeNutrition nutrition,
-                  String imageUrl, String videoUrl) {
+                  String imageUrl, String videoUrl, Instant createdAt) {
         this.id = id;
         this.name = name;
         this.slug = slug;
@@ -88,7 +89,7 @@ public class Recipe {
         this.nutrition = nutrition;
         this.imageUrl = imageUrl;
         this.videoUrl = videoUrl;
-        this.createdAt = Instant.now();
+        this.createdAt = createdAt;
     }
 
     /** @return id của công thức */

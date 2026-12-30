@@ -28,6 +28,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.security.SecureRandom;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -75,7 +76,7 @@ public class RecipeService {
     public RecipeDetailResponse attachImage(String id, byte[] bytes, String contentType) {
         Recipe recipe = requireById(id);
         recipe.setImageUrl(imageStorage.store(id, bytes, contentType));
-        return toDetail(repo.save(recipe));
+        return toDetail(write(List.of(recipe)).getFirst());
     }
 
     /**
@@ -140,9 +141,9 @@ public class RecipeService {
                 req.tags(), req.dietaryFlags(),
                 ingredients, toEntitySteps(req.steps()),
                 servings, computeNutrition(ingredients, servings),
-                req.imageUrl(), req.videoUrl());
+                req.imageUrl(), req.videoUrl(), Instant.now());
         recipe.setNormalizedName(VietnameseTextNormalizer.normalize(req.name()));
-        Recipe saved = repo.save(recipe);
+        Recipe saved = write(List.of(recipe)).getFirst();
         indexer.indexAsync(bearerToken, saved);
         return toDetail(saved);
     }
@@ -192,7 +193,7 @@ public class RecipeService {
         // Tính lại nutrition mỗi lần update (kể cả khi chỉ đổi field không liên quan) — đơn giản hơn
         // theo dõi "ingredients hoặc servings có đổi không", chi phí tính không đáng kể ở quy mô 1 công thức.
         recipe.setNutrition(computeNutrition(recipe.getIngredients(), recipe.getServings()));
-        Recipe saved = repo.save(recipe);
+        Recipe saved = write(List.of(recipe)).getFirst();
         indexer.indexAsync(bearerToken, saved); // luôn re-index -- văn bản đại diện có thể đổi dù chỉ sửa field khác
         return toDetail(saved);
     }
@@ -210,7 +211,24 @@ public class RecipeService {
         repo.deleteById(id);
     }
 
+    /**
+     * Nạp công thức có sẵn mã và nguyên liệu đã chuẩn hóa (dữ liệu mẫu). Calo có sẵn thì giữ, thiếu
+     * thì tính. Không gọi indexer vì lúc này không có token của ai.
+     *
+     * @param recipes công thức cần nạp
+     */
+    public void importAll(List<Recipe> recipes) {
+        recipes.stream().filter(r -> r.getNutrition() == null)
+                .forEach(r -> r.setNutrition(computeNutrition(r.getIngredients(), r.getServings())));
+        write(recipes);
+    }
+
     // ---- helpers ----
+
+    /** Nơi duy nhất ghi công thức xuống database. */
+    private List<Recipe> write(List<Recipe> recipes) {
+        return repo.saveAll(recipes);
+    }
 
     private Recipe requireById(String id) {
         return repo.findById(id)
@@ -250,7 +268,7 @@ public class RecipeService {
             return null;
         }
         List<NutritionIngredientLine> lines = ingredients.stream()
-                .map(i -> new NutritionIngredientLine(i.getNormalizedName(), i.getAmount(), i.getUnit()))
+                .map(i -> new NutritionIngredientLine(i.normalizedName(), i.amount(), i.unit()))
                 .toList();
         return nutritionCalculator.calculate(lines, servings);
     }
@@ -263,7 +281,7 @@ public class RecipeService {
     private List<RecipeIngredientResponse> toIngredients(Recipe r) {
         return r.getIngredients().stream()
                 .map(i -> new RecipeIngredientResponse(
-                        i.getName(), i.getNormalizedName(), i.getAmount(), i.getUnit(), i.isEssential(), i.getWeight()))
+                        i.name(), i.normalizedName(), i.amount(), i.unit(), i.essential(), i.weight()))
                 .toList();
     }
 
@@ -276,7 +294,7 @@ public class RecipeService {
 
     private RecipeDetailResponse toDetail(Recipe r) {
         List<RecipeStepResponse> steps = r.getSteps().stream()
-                .map(s -> new RecipeStepResponse(s.getOrder(), s.getTitle(), s.getContent(), s.getDurationMinutes()))
+                .map(s -> new RecipeStepResponse(s.order(), s.title(), s.content(), s.durationMinutes()))
                 .toList();
         return new RecipeDetailResponse(r.getId(), r.getName(), r.getSlug(), r.getCookTimeMinutes(),
                 r.getDifficulty(), r.getTags(), r.getDietaryFlags(), toIngredients(r), steps,
