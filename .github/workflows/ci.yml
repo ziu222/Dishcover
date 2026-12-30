@@ -21,6 +21,17 @@ jobs:
         options: >-
           --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")' -u larder_app -p changeme --authenticationDatabase admin"
           --health-interval 10s --health-timeout 5s --health-retries 10
+      # Test của Recipe chạy cả migration thật (text[], JSONB), H2 không thay được.
+      postgres:
+        image: postgres:16
+        ports: ["5432:5432"]
+        env:
+          POSTGRES_USER: larder_app
+          POSTGRES_PASSWORD: changeme
+          POSTGRES_DB: larder
+        options: >-
+          --health-cmd "pg_isready -U larder_app"
+          --health-interval 10s --health-timeout 5s --health-retries 10
 
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +46,7 @@ jobs:
         env:
           MONGO_ROOT_USER: larder_app
           MONGO_ROOT_PASSWORD: changeme
+          POSTGRES_PASSWORD: changeme
         run: ./mvnw -B test
 
       - name: Publish test summary
