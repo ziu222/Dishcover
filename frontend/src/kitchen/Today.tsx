@@ -237,6 +237,12 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
                 )}
               </article>
             ))}
+            {chosen && !tomorrow && (
+              <Link className="text-link" to={url('/tim-kiem')}>
+                <Plus />
+                Thêm món
+              </Link>
+            )}
           </div>
           {!chosen &&
             !custom &&

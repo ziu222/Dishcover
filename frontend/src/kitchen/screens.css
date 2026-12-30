@@ -107,6 +107,15 @@
     line-height: 1.7;
     margin-bottom: 18px;
   }
+  & .recipe-actions {
+    display: flex;
+    gap: 8px;
+  }
+  & .recipe-actions button {
+    flex: 1;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
   & .recipe-info {
     position: sticky;
     bottom: calc(var(--nav) + 8px);
@@ -497,8 +506,9 @@
       bottom: auto;
       margin-top: 0;
     }
-    & .recipe-info .primary {
+    & .recipe-info .recipe-actions {
       margin-top: 24px;
+      flex-direction: column;
     }
     & .detail .recipe-info h2 {
       margin-top: 0;
