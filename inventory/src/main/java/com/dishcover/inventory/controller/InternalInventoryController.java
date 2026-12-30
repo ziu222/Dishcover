@@ -46,5 +46,6 @@ public class InternalInventoryController {
                                   @RequestHeader(value = "X-Internal-Secret", required = false) String secret) {
         InternalSecretGuard.verify(internalSecret, secret);
         repo.deleteByUserId(id);
+        repo.deleteLegacyByUserId(id);
     }
 }

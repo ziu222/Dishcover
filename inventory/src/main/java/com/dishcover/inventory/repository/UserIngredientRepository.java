@@ -29,6 +29,11 @@ public interface UserIngredientRepository extends JpaRepository<UserIngredient, 
     /** Dọn sạch nguyên liệu của 1 user khi tài khoản bị xoá (gọi từ /internal). */
     void deleteByUserId(Long userId);
 
+    /** Bản sao trước khi gộp lô (V2__ingredient_levels.sql) cũng là dữ liệu của người dùng. */
+    @Modifying
+    @Query(nativeQuery = true, value = "DELETE FROM {h-schema}user_ingredients_legacy WHERE user_id = :userId")
+    void deleteLegacyByUserId(Long userId);
+
     /** Ownership check: chỉ trả về nếu dòng thuộc đúng user — dùng cho GET/PATCH/DELETE 1 item. */
     Optional<UserIngredient> findByIdAndUserId(Long id, Long userId);
 

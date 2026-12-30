@@ -10,11 +10,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -37,6 +39,8 @@ class InventoryFlowIntegrationTest {
     ObjectMapper mapper;
     @Autowired
     UserIngredientRepository repo;
+    @Autowired
+    JdbcTemplate jdbc;
 
     private String tokenFor(long userId) {
         return new JwtService(SECRET, 120).issue(userId, "user" + userId + "@test.com", "PRO");
@@ -126,6 +130,21 @@ class InventoryFlowIntegrationTest {
                         .content("{\"ingredientName\":\"???\"}"))
                 .andExpect(status().isUnprocessableEntity());
         list(uid).andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void deletingUserAlsoClearsLegacyCopy() throws Exception {
+        long uid = System.nanoTime();
+        add(uid, "Tỏi", null);
+        jdbc.update("INSERT INTO inventory_service.user_ingredients_legacy (user_id) VALUES (?), (?)", uid, uid + 1);
+
+        mvc.perform(delete("/internal/users/" + uid + "/items").header("X-Internal-Secret", "test-internal-secret"))
+                .andExpect(status().isNoContent());
+
+        list(uid).andExpect(jsonPath("$.length()").value(0));
+        assertEquals(List.of(uid + 1), jdbc.queryForList(
+                "SELECT user_id FROM inventory_service.user_ingredients_legacy WHERE user_id IN (?, ?)",
+                Long.class, uid, uid + 1));
     }
 
     private ResultActions list(long uid) throws Exception {
