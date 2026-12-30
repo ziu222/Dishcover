@@ -50,7 +50,8 @@ public class IngredientExpiryListener {
         String message = "Hạn dùng: " + event.expiryDate();
         String actionUrl = "/goi-y?ingredient=" + event.normalizedName();
 
-        Notification candidate = new Notification(event.userId(), type, title, message, actionUrl, event.inventoryItemId());
+        Notification candidate = new Notification(event.userId(), type, title, message, actionUrl,
+                event.inventoryItemId(), event.expiryDate());
         notificationService.createIfAbsent(candidate).ifPresent(saved -> {
             String email = userClient.getEmail(event.userId());
             if (email != null) {

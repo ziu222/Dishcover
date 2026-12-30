@@ -9,10 +9,11 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 import java.time.Instant;
+import java.time.LocalDate;
 
 /**
  * Map bảng notification_service.notifications. {@code uniqueConstraints} khai báo lại đúng
- * {@code ux_notifications_dedup} đã có trong V1__init.sql (Flyway) — cần thiết để test
+ * {@code ux_notifications_dedup} đã có trong V2__dedup_by_expiry.sql (Flyway) — cần thiết để test
  * {@code @DataJpaTest} (Flyway tắt, Hibernate ddl-auto=create-drop) dựng đúng schema có ràng buộc
  * dedup, không chỉ để tài liệu hoá; migration thật ở Postgres không đổi.
  */
@@ -44,6 +45,9 @@ public class Notification {
     @Column(name = "source_inventory_item_id", nullable = false)
     private Long sourceInventoryItemId;
 
+    @Column(name = "source_expiry_date", nullable = false)
+    private LocalDate sourceExpiryDate;
+
     @Column(name = "is_read", nullable = false)
     private boolean read = false;
 
@@ -54,13 +58,14 @@ public class Notification {
     }
 
     public Notification(Long userId, String type, String title, String message,
-                         String actionUrl, Long sourceInventoryItemId) {
+                         String actionUrl, Long sourceInventoryItemId, LocalDate sourceExpiryDate) {
         this.userId = userId;
         this.type = type;
         this.title = title;
         this.message = message;
         this.actionUrl = actionUrl;
         this.sourceInventoryItemId = sourceInventoryItemId;
+        this.sourceExpiryDate = sourceExpiryDate;
     }
 
     public Long getId() {
@@ -89,6 +94,10 @@ public class Notification {
 
     public Long getSourceInventoryItemId() {
         return sourceInventoryItemId;
+    }
+
+    public LocalDate getSourceExpiryDate() {
+        return sourceExpiryDate;
     }
 
     public boolean isRead() {

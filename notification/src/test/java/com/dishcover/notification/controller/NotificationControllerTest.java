@@ -10,6 +10,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -39,7 +41,7 @@ class NotificationControllerTest {
     @Test
     void listReturnsOwnNotificationsWithUnreadCount() throws Exception {
         long uid = System.nanoTime();
-        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L));
+        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L, LocalDate.of(2026, 12, 20)));
 
         mvc.perform(get("/notifications").header("Authorization", auth(uid)))
                 .andExpect(status().isOk())
@@ -51,7 +53,7 @@ class NotificationControllerTest {
     void markReadOnOtherUsersNotificationReturns404() throws Exception {
         long owner = System.nanoTime();
         long other = owner + 1;
-        Notification n = repository.save(new Notification(owner, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L));
+        Notification n = repository.save(new Notification(owner, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L, LocalDate.of(2026, 12, 20)));
 
         mvc.perform(patch("/notifications/{id}/read", n.getId()).header("Authorization", auth(other)))
                 .andExpect(status().isNotFound());
@@ -60,7 +62,7 @@ class NotificationControllerTest {
     @Test
     void markReadThenListShowsRead() throws Exception {
         long uid = System.nanoTime();
-        Notification n = repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L));
+        Notification n = repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L, LocalDate.of(2026, 12, 20)));
 
         mvc.perform(patch("/notifications/{id}/read", n.getId()).header("Authorization", auth(uid)))
                 .andExpect(status().isOk());
@@ -72,7 +74,7 @@ class NotificationControllerTest {
     @Test
     void oversizedPageSizeReturnsOkNotError() throws Exception {
         long uid = System.nanoTime();
-        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L));
+        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L, LocalDate.of(2026, 12, 20)));
 
         mvc.perform(get("/notifications").param("size", "100000").header("Authorization", auth(uid)))
                 .andExpect(status().isOk())
@@ -83,7 +85,7 @@ class NotificationControllerTest {
     @Test
     void negativePageDoesNotCrash() throws Exception {
         long uid = System.nanoTime();
-        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L));
+        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t", "m", "/goi-y", 1L, LocalDate.of(2026, 12, 20)));
 
         mvc.perform(get("/notifications").param("page", "-1").header("Authorization", auth(uid)))
                 .andExpect(status().isOk())
@@ -94,9 +96,9 @@ class NotificationControllerTest {
     void markAllReadClearsOwnUnreadCountOnly() throws Exception {
         long uid = System.nanoTime();
         long other = uid + 1;
-        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t1", "m1", "/goi-y", 1L));
-        repository.save(new Notification(uid, "INGREDIENT_EXPIRED", "t2", "m2", "/goi-y", 2L));
-        repository.save(new Notification(other, "INGREDIENT_EXPIRED", "t3", "m3", "/goi-y", 3L));
+        repository.save(new Notification(uid, "INGREDIENT_EXPIRING_SOON", "t1", "m1", "/goi-y", 1L, LocalDate.of(2026, 12, 20)));
+        repository.save(new Notification(uid, "INGREDIENT_EXPIRED", "t2", "m2", "/goi-y", 2L, LocalDate.of(2026, 12, 20)));
+        repository.save(new Notification(other, "INGREDIENT_EXPIRED", "t3", "m3", "/goi-y", 3L, LocalDate.of(2026, 12, 20)));
 
         mvc.perform(patch("/notifications/read-all").header("Authorization", auth(uid)))
                 .andExpect(status().isOk());
