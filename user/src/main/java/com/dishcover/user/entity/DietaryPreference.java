@@ -9,8 +9,8 @@ import jakarta.persistence.Table;
 
 /**
  * Map bảng user_service.dietary_preferences.
- * type = ALLERGY | DIET | TAG_PREFERENCE | HOUSEHOLD_SIZE; value = 'hải sản', 'chay', '2 người'...
- * (Matching Service đọc ALLERGY/DIET/TAG_PREFERENCE để lọc/chấm điểm; HOUSEHOLD_SIZE chỉ hiển thị
+ * type = ALLERGY | DIET | ALLERGY_EXCEPTION | TAG_PREFERENCE | HOUSEHOLD_SIZE; value = 'hải sản', 'chay', '2 người'...
+ * (Matching Service đọc mọi loại trừ HOUSEHOLD_SIZE để lọc/chấm điểm; HOUSEHOLD_SIZE chỉ hiển thị
  * lại ở Tài khoản, chưa dùng cho chấm điểm — xem docs/specs/onboarding-wizard.md).
  */
 @Entity
@@ -38,7 +38,7 @@ public class DietaryPreference {
      * Tạo một mục hồ sơ ăn uống mới cho user.
      *
      * @param userId id user sở hữu mục này
-     * @param type   ALLERGY, DIET, TAG_PREFERENCE hoặc HOUSEHOLD_SIZE
+     * @param type   ALLERGY, DIET, ALLERGY_EXCEPTION, TAG_PREFERENCE hoặc HOUSEHOLD_SIZE
      * @param value  giá trị cụ thể, VD 'hải sản', 'chay', '2 người'
      */
     public DietaryPreference(Long userId, String type, String value) {
@@ -57,7 +57,7 @@ public class DietaryPreference {
         return userId;
     }
 
-    /** @return loại mục (ALLERGY hoặc DIET) */
+    /** @return loại mục (xem mô tả lớp) */
     public String getType() {
         return type;
     }
