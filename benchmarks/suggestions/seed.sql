@@ -12,7 +12,7 @@ VALUES (900001, 2000, 120, 220, 60)
 ON CONFLICT (user_id) DO NOTHING;
 
 DELETE FROM inventory_service.user_ingredients WHERE user_id = 900001;
-INSERT INTO inventory_service.user_ingredients (user_id, ingredient_name, normalized_name, quantity, unit, expiry_date)
-SELECT 900001, name, name, 500, 'g', current_date + days
+INSERT INTO inventory_service.user_ingredients (user_id, ingredient_name, normalized_name, expiry_date)
+SELECT 900001, name, name, current_date + days
 FROM (VALUES ('trung ga', 2), ('ca chua', 3), ('hanh la', 2), ('toi', 20), ('hanh tay', 14),
              ('thit bo', 3), ('ca rot', 10), ('khoai tay', 14), ('sua tuoi', 5), ('gao', 90)) AS fridge(name, days);
