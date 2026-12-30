@@ -215,7 +215,6 @@ public class InventoryService {
         String displayStatus = deriveStatus(item.getLevel(), item.getExpiryDate());
         return new InventoryItemResponse(
                 item.getId(), item.getIngredientName(), item.getNormalizedName(),
-                item.getQuantity(), item.getUnit(), item.getExpiryDate(),
-                item.getSource(), displayStatus, item.getLevel());
+                item.getExpiryDate(), item.getSource(), displayStatus, item.getLevel());
     }
 }
