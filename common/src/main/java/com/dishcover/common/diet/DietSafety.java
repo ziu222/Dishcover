@@ -36,6 +36,9 @@ public final class DietSafety {
         }
     }
 
+    private static final Set<String> FISH_GROUPS = Set.of("ca", "hai_san");
+    private static final Set<String> FISH_SAUCES = Set.of("nuoc mam", "dau hao");
+
     private final IngredientCatalog catalog;
 
     public DietSafety(IngredientCatalog catalog) {
@@ -73,7 +76,7 @@ public final class DietSafety {
         }
         for (IngredientEntry e : known) {
             if (profile.allergyIngredients().contains(e.normalizedName())
-                    || intersects(e.allergenGroups(), profile.allergenGroups())) {
+                    || intersects(allergyGroups(e, profile), profile.allergenGroups())) {
                 reasons.add(e.canonicalName());
             }
         }
@@ -85,6 +88,14 @@ public final class DietSafety {
                 reasons.add("nhãn công thức báo có " + f.label);
             }
         }
+    }
+
+    /** Nhóm tính vào dị ứng: bỏ nhóm cá/hải sản của nước mắm, dầu hào nếu người dùng nói dùng được. */
+    private static List<String> allergyGroups(IngredientEntry e, DietProfile profile) {
+        if (profile.fishSauceAllowed() && FISH_SAUCES.contains(e.normalizedName())) {
+            return e.allergenGroups().stream().filter(g -> !FISH_GROUPS.contains(g)).toList();
+        }
+        return e.allergenGroups();
     }
 
     private static boolean intersects(Collection<String> a, Collection<String> b) {

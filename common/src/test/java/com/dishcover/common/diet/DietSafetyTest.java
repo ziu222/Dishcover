@@ -59,6 +59,22 @@ class DietSafetyTest {
     }
 
     @Test
+    void fishSauceExceptionCoversOnlyFishSauceAndOysterSauce() {
+        List<Preference> seafoodButSauceOk = List.of(
+                pref("ALLERGY", "Hải sản"), pref("ALLERGY_EXCEPTION", "nước mắm, dầu hào"));
+        assertEquals(List.of("Nước mắm"), conflicts(allergy("Hải sản"), List.of("nuoc mam"), List.of()));
+        assertEquals(List.of(), conflicts(seafoodButSauceOk, List.of("nuoc mam"), List.of("contains_seafood")));
+        assertEquals(List.of("Mắm tôm"), conflicts(seafoodButSauceOk, List.of("mam tom"), List.of()));
+    }
+
+    @Test
+    void fishSauceExceptionDoesNotLiftGlutenAllergy() {
+        assertEquals(List.of("Dầu hào"), conflicts(
+                List.of(pref("ALLERGY", "Gluten"), pref("ALLERGY_EXCEPTION", "nước mắm, dầu hào")),
+                List.of("dau hao"), List.of()));
+    }
+
+    @Test
     void recipeFlagCountsOnlyWhenNoIngredientExplainsIt() {
         assertEquals(List.of("nhãn công thức báo có sữa"),
                 conflicts(allergy("Sữa"), List.of("ca chua"), List.of("contains_dairy")));
