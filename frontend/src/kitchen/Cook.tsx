@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Timer, X, Check } from '@phosphor-icons/react'
 import { load, useDish, useKitchen, useSuggestions } from './store'
-import { day, food, keyOf, type Food } from './model'
+import { day, food, stockKey, type Food } from './model'
 import { Photo, Notice, Back, Sheet } from './ui'
 import { Levels } from './Pantry'
 import type { RecipeDetail } from '../types'
@@ -156,7 +156,9 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
     delete active[id]
     save({ ...progress, timers: active })
   }
-  const ingredients = [...new Set(dishes.flatMap((r) => r.ingredients.map((i) => i.name)))]
+  const ingredients = new Map(
+    dishes.flatMap((r) => r.ingredients.map((i) => [stockKey(i.name), i.name] as const)),
+  )
   if (!dish.steps.length)
     return (
       <Notice message="Công thức chưa có bước nấu">
@@ -290,8 +292,7 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
       {after && (
         <Sheet title="Sau khi nấu" close={() => set(false)}>
           <p>Thứ nào sắp hết hoặc hết rồi?</p>
-          {ingredients.map((name) => {
-            const k = keyOf(name)
+          {[...ingredients].map(([k, name]) => {
             return (
               <div className="food-row" key={k}>
                 <strong>{name}</strong>

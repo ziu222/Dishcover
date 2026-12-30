@@ -16,7 +16,7 @@ import {
   Trash,
 } from '@phosphor-icons/react'
 import { useKitchen, useSuggestions } from './store'
-import { day, needs, group, groups, household, soon, expired, mergeList } from './model'
+import { day, needs, group, groups, household, soon, expired, mergeList, stockKey } from './model'
 import { Sheet, Photo, Meta, BasketArt, PotArt, Notice, Back } from './ui'
 import type { RecipeDetail } from '../types'
 
@@ -64,11 +64,10 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
           .sort((a, b) => {
             const score = (r: RecipeDetail) =>
               missing(r) -
-              r.ingredients.filter((i) =>
-                Object.values(stock).some(
-                  (f) => soon(f) && f.name === i.name && f.level !== 'out' && !expired(f),
-                ),
-              ).length *
+              r.ingredients.filter((i) => {
+                const f = stock[stockKey(i.name)]
+                return f && soon(f) && f.level !== 'out' && !expired(f)
+              }).length *
                 2
             return (
               (tomorrow

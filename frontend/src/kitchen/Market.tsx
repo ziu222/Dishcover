@@ -12,7 +12,7 @@ import {
   ShareNetwork,
   Trash,
 } from '@phosphor-icons/react'
-import { keyOf, food, type Line, type ListItem } from './model'
+import { keyOf, stockKey, food, type Line, type ListItem } from './model'
 import { load, useKitchen } from './store'
 import { Notice, Sheet } from './ui'
 import './market.css'
@@ -166,7 +166,7 @@ export function Market() {
   const duplicate = list.some((l) => keyOf(name) === keyOf(l.name))
   function toggle(i: number) {
     const row = { ...list[i] },
-      k = keyOf(row.name),
+      k = stockKey(row.name),
       next = { ...book.stock }
     if (!row.checked) {
       row.before = next[k]

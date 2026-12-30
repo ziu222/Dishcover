@@ -15,6 +15,7 @@ import {
   initial,
   keyOf,
   lookup,
+  stockKey,
   samples,
   slugs,
   day,
@@ -101,7 +102,7 @@ function useData(demo: boolean) {
   const stock: Stock = {}
   for (const item of pantry.value) {
     if (item.status === 'USED') continue
-    const k = keyOf(item.ingredientName)
+    const k = stockKey(item.ingredientName)
     const old = stock[k]
     if (
       !old ||
@@ -109,7 +110,7 @@ function useData(demo: boolean) {
       (item.expiryDate && item.expiryDate >= day() && item.expiryDate < old.expiry)
     )
       stock[k] = food(
-        ingredientNames.get(k) || accented(item.ingredientName),
+        ingredientNames.get(keyOf(item.ingredientName)) || accented(item.ingredientName),
         item.expiryDate || '',
       )
   }
@@ -121,7 +122,7 @@ function useData(demo: boolean) {
   function adjust(foods: Food[]) {
     setBook((b) => ({
       ...b,
-      stock: { ...b.stock, ...Object.fromEntries(foods.map((f) => [keyOf(f.name), f])) },
+      stock: { ...b.stock, ...Object.fromEntries(foods.map((f) => [stockKey(f.name), f])) },
     }))
   }
   async function add(foods: Food[]) {

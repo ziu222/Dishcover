@@ -18,14 +18,15 @@ export type Notebook = {
   avatar?: string
 }
 
+// Giống VietnameseTextNormalizer ở backend, để khóa hai bên khớp nhau.
 export const keyOf = (s: string) =>
   s
     .toLowerCase()
-    .trim()
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .replaceAll('đ', 'd')
-    .replace(/\s+/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
 export function day(offset = 0) {
   const d = new Date()
   d.setDate(d.getDate() + offset)
@@ -44,6 +45,8 @@ const dictionary = new Map<string, Entry>([
   ...catalog.map((e) => [e.normalizedName, e] as const),
 ])
 export const lookup = (name: string) => dictionary.get(keyOf(name))
+// Mỗi nguyên liệu một dòng trong tủ: "Cà chua bi" và "Cà chua" dùng chung khóa.
+export const stockKey = (name: string) => lookup(name)?.normalizedName ?? keyOf(name)
 export const food = (
   name: string,
   expiry = day(lookup(name)?.shelfLifeDays ?? 7),
@@ -65,7 +68,7 @@ export function initial(demo: boolean): Notebook {
     stock: demo
       ? Object.fromEntries(
           names.map((name, i) => [
-            keyOf(name),
+            stockKey(name),
             food(name, day(i < 3 ? Math.min(i + 1, 2) : i + 3), i === 2 ? 'low' : 'plenty'),
           ]),
         )
@@ -208,7 +211,7 @@ export function conflicts(r: RecipeDetail, prefs: DietaryPreference[]) {
 }
 
 export function status(i: RecipeIngredient, stock: Stock) {
-  const f = stock[keyOf(i.name)]
+  const f = stock[stockKey(i.name)]
   if (!f && ['duong', 'muoi', 'dau an', 'tieu', 'hat nem'].includes(keyOf(i.name))) return 'plenty'
   return !f || expired(f) ? 'out' : f.level
 }
