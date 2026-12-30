@@ -6,7 +6,14 @@ export type Level = 'plenty' | 'low' | 'out'
 export type Food = { name: string; expiry: string; level: Level }
 export type Stock = Record<string, Food>
 export type Meal = { ids: string[]; people: number; cooked?: boolean }
-export type Line = { name: string; review: boolean; sources: string[]; checked?: boolean }
+// review: thiếu vẫn nấu được. low: nhà còn một ít.
+export type Line = {
+  name: string
+  review: boolean
+  low?: boolean
+  sources: string[]
+  checked?: boolean
+}
 export type ListItem = Line & { days: string[]; manual?: boolean; before?: Food; receipt?: string }
 export type Notebook = {
   stock: Stock
@@ -222,13 +229,29 @@ export function needs(dishes: RecipeDetail[], stock: Stock, people: number) {
       const level = status(i, stock)
       if (level === 'plenty') continue
       const k = keyOf(i.name)
-      const row = lines.get(k) ?? { name: i.name, review: true, sources: [] as string[] }
+      const row = lines.get(k) ?? {
+        name: i.name,
+        review: true,
+        low: level === 'low',
+        sources: [] as string[],
+      }
       if (level === 'out' && i.essential) row.review = false
       const amount = r.servings && i.amount ? +((i.amount * people) / r.servings).toFixed(1) : null
       row.sources.push(r.name + (amount ? ' · ' + amount + ' ' + (i.unit || '') : ''))
       lines.set(k, row)
     }
   return [...lines.values()].sort((a, b) => Number(a.review) - Number(b.review))
+}
+export type Kind = 'must' | 'extra' | 'low'
+export const kindOf = (l: Line): Kind => (!l.review ? 'must' : l.low ? 'low' : 'extra')
+export const names = (lines: Line[], kind: Kind) =>
+  lines.filter((l) => kindOf(l) === kind).map((l) => l.name)
+// Mọi màn dùng chung câu này để không chỗ báo đủ, chỗ báo thiếu.
+export function shortage(lines: Line[]) {
+  const must = names(lines, 'must').length,
+    extra = names(lines, 'extra').length
+  if (must) return 'Thiếu ' + must + ' thứ chính'
+  return extra ? 'Thiếu ' + extra + ' thứ phụ, vẫn nấu được' : 'Đủ đồ'
 }
 export function mergeList(old: ListItem[], lines: Line[], date: string) {
   const list = old
@@ -238,6 +261,7 @@ export function mergeList(old: ListItem[], lines: Line[], date: string) {
     const found = list.find((l) => keyOf(l.name) === keyOf(line.name))
     if (found) {
       found.review &&= line.review
+      found.low = line.low
       found.sources = [...new Set([...found.sources, ...line.sources])]
       found.days.push(date)
     } else list.push({ ...line, days: [date] })

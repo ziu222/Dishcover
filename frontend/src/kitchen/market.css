@@ -85,6 +85,19 @@
     font-size: 13px;
     margin: 0 0 12px;
   }
+  & .group-block > p {
+    font-size: 13px;
+    margin: -4px 0 12px;
+  }
+  & .ask {
+    display: flex;
+    gap: 8px;
+    padding: 0 0 12px;
+  }
+  & .ask button {
+    flex: 1;
+    min-height: 44px;
+  }
   & .market-list .group-block h2 small {
     margin-left: auto;
     font-size: 14px;

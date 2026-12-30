@@ -10,7 +10,7 @@ import {
 } from '@phosphor-icons/react'
 import { Link, useNavigate } from 'react-router-dom'
 import type { RecipeSummary } from '../types'
-import { imageUrl } from './model'
+import { imageUrl, names, shortage, type Line } from './model'
 import { useKitchen } from './store'
 
 export function Photo({ dish }: { dish: RecipeSummary }) {
@@ -47,17 +47,18 @@ export function PotArt({ done }: { done?: boolean }) {
 export function BasketArt() {
   return <img className="basket-art" src="/assets/kitchen/basket.webp" alt="" />
 }
-export function Meta({ dish, missing }: { dish: RecipeSummary; missing?: number }) {
+export function Meta({ dish, lines }: { dish: RecipeSummary; lines?: Line[] }) {
+  const must = !!lines && names(lines, 'must').length > 0
   return (
     <span className="meta">
       <span>
         <Clock />
         {dish.cookTimeMinutes} phút
       </span>
-      {missing != null && (
-        <span className={missing ? 'need' : 'good'}>
-          {missing ? <Basket /> : <CheckCircle weight="fill" />}
-          {missing ? 'Thiếu ' + missing + ' thứ' : 'Đủ đồ'}
+      {lines && (
+        <span className={must ? 'need' : 'good'}>
+          {must ? <Basket /> : <CheckCircle weight="fill" />}
+          {shortage(lines)}
         </span>
       )}
     </span>

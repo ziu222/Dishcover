@@ -8,7 +8,7 @@ import {
   WarningCircle,
 } from '@phosphor-icons/react'
 import { useKitchen, useDish, useCatalog } from './store'
-import { conflicts, keyOf, slugs, status } from './model'
+import { conflicts, keyOf, needs, slugs, status } from './model'
 import { DIET_NOTE, DIFFICULTY_VI } from '../lib/labels'
 import { Photo, Meta, Back, Notice } from './ui'
 
@@ -128,18 +128,20 @@ function Recipe({ id }: { id: string }) {
         </button>
       )}
       {r.ingredients.map((i, j) => {
-        const missing = status(i, stock) === 'out'
+        const level = status(i, stock)
         return (
           <div className="mini-line" key={j}>
             <span>{i.name}</span>
-            <small className={missing ? 'need' : 'good'}>
+            <small className={level === 'plenty' ? 'good' : 'need'}>
               {pantry.error || pantry.loading ? (
                 'Chưa rõ'
-              ) : missing ? (
+              ) : level === 'out' ? (
                 <>
                   <Basket />
-                  Thiếu
+                  {i.essential ? 'Thiếu' : 'Thiếu, đồ phụ'}
                 </>
+              ) : level === 'low' ? (
+                'Sắp hết'
               ) : (
                 <>
                   <CheckCircle />
@@ -159,7 +161,10 @@ function Recipe({ id }: { id: string }) {
         <section>
           <Photo dish={r} />
           <h1>{r.name}</h1>
-          <Meta dish={r} />
+          <Meta
+            dish={r}
+            lines={pantry.error || pantry.loading ? undefined : needs([r], stock, 1)}
+          />
           {!r.steps.length && <p className="warning">Công thức chưa có hướng dẫn nấu.</p>}
           <div className="mobile-only">{ingredients}</div>
           <h2>Cách nấu</h2>
