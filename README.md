@@ -106,6 +106,8 @@ Nguyên tắc kiến trúc:
 
 ### Matching công thức
 
+Trước khi chấm điểm, `DietSafety` (module `common`, dùng chung với RAG) bỏ mọi món không an toàn với dị ứng hoặc chế độ chay đã khai. Không chắc thì coi là không an toàn: món có nguyên liệu lạ bị loại với người có khai dị ứng.
+
 Matching Service dùng chuỗi `ScoringRule` (Open/Closed — thêm tiêu chí mới chỉ cần thêm 1 class):
 
 1. **Jaccard** — điểm nền giữa nguyên liệu công thức và tủ lạnh người dùng.
@@ -113,7 +115,6 @@ Matching Service dùng chuỗi `ScoringRule` (Open/Closed — thêm tiêu chí m
 3. **ExpiryBonus** — cộng điểm nguyên liệu giao nhau có hạn dùng còn tối đa 3 ngày.
 4. **CalorieProximity** — cộng điểm theo độ gần mục tiêu calo/bữa của người dùng (nếu có đặt).
 5. **TagPreference** — cộng điểm theo tag ưa thích (chay/gymer/vận động viên...).
-6. **AllergyFilter** — loại cứng công thức chứa nguyên liệu dị ứng (chạy cuối, có quyền phủ quyết).
 
 `normalized_name` là khoá so khớp thống nhất giữa Inventory, Recipe, Matching và RAG — không dùng `ingredient_id`.
 
