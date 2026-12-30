@@ -86,4 +86,15 @@ class RecipeSeedDataTest {
         }
         assertEquals(10, recipes.size(), "batch món Việt hiện có 10 công thức");
     }
+
+    /** Bữa cơm chỉ ghép được món đã phân loại, và chỉ tính được lượng mua khi biết khẩu phần. */
+    @Test
+    void everyVietnameseDishHasDishTypeAndServings() throws Exception {
+        java.util.Map<String, Integer> count = new java.util.TreeMap<>();
+        for (JsonNode r : loadVnRecipes()) {
+            assertTrue(r.path("servings").asInt() >= 1, "thiếu khẩu phần: " + r.get("name").asText());
+            count.merge(r.path("dish_type").asText(), 1, Integer::sum);
+        }
+        assertEquals(java.util.Map.of("MAIN", 5, "SOUP", 3, "VEGETABLE", 1, "ONE_DISH", 1), count);
+    }
 }

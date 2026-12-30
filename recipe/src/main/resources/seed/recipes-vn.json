@@ -5,6 +5,8 @@
     "slug": "trung-chien-ca-chua",
     "cook_time_minutes": 15,
     "difficulty": "EASY",
+    "dish_type": "MAIN",
+    "servings": 2,
     "tags": ["nhanh", "bữa sáng", "ít nguyên liệu"],
     "dietary_flags": ["contains_egg"],
     "ingredients": [
@@ -28,6 +30,8 @@
     "slug": "thit-kho-tau",
     "cook_time_minutes": 60,
     "difficulty": "MEDIUM",
+    "dish_type": "MAIN",
+    "servings": 4,
     "tags": ["món kho", "cơm nhà", "đậm đà"],
     "dietary_flags": ["contains_egg", "contains_meat"],
     "ingredients": [
@@ -53,6 +57,8 @@
     "slug": "ca-kho-to",
     "cook_time_minutes": 45,
     "difficulty": "MEDIUM",
+    "dish_type": "MAIN",
+    "servings": 4,
     "tags": ["món kho", "cơm nhà", "đậm đà"],
     "dietary_flags": ["contains_seafood"],
     "ingredients": [
@@ -78,6 +84,8 @@
     "slug": "canh-chua-ca-loc",
     "cook_time_minutes": 40,
     "difficulty": "MEDIUM",
+    "dish_type": "SOUP",
+    "servings": 4,
     "tags": ["món canh", "miền Nam", "chua ngọt"],
     "dietary_flags": ["contains_seafood"],
     "ingredients": [
@@ -103,6 +111,8 @@
     "slug": "dau-hu-sot-ca-chua",
     "cook_time_minutes": 20,
     "difficulty": "EASY",
+    "dish_type": "MAIN",
+    "servings": 2,
     "tags": ["chay", "nhanh", "cơm nhà"],
     "dietary_flags": ["vegetarian", "vegan"],
     "ingredients": [
@@ -126,6 +136,8 @@
     "slug": "rau-muong-xao-toi",
     "cook_time_minutes": 10,
     "difficulty": "EASY",
+    "dish_type": "VEGETABLE",
+    "servings": 3,
     "tags": ["chay", "nhanh", "món xào"],
     "dietary_flags": ["vegetarian", "vegan"],
     "ingredients": [
@@ -148,6 +160,8 @@
     "slug": "ga-kho-gung",
     "cook_time_minutes": 35,
     "difficulty": "MEDIUM",
+    "dish_type": "MAIN",
+    "servings": 4,
     "tags": ["món kho", "cơm nhà", "đậm đà"],
     "dietary_flags": ["contains_meat"],
     "ingredients": [
@@ -171,6 +185,8 @@
     "slug": "com-chien-trung",
     "cook_time_minutes": 15,
     "difficulty": "EASY",
+    "dish_type": "ONE_DISH",
+    "servings": 2,
     "tags": ["nhanh", "tận dụng cơm nguội", "bữa trưa"],
     "dietary_flags": ["contains_egg", "vegetarian"],
     "ingredients": [
@@ -194,6 +210,8 @@
     "slug": "canh-cai-thao-thit-bam",
     "cook_time_minutes": 20,
     "difficulty": "EASY",
+    "dish_type": "SOUP",
+    "servings": 3,
     "tags": ["món canh", "cơm nhà", "thanh mát"],
     "dietary_flags": ["contains_meat"],
     "ingredients": [
@@ -216,6 +234,8 @@
     "slug": "canh-bi-do-nau-tom",
     "cook_time_minutes": 25,
     "difficulty": "EASY",
+    "dish_type": "SOUP",
+    "servings": 3,
     "tags": ["món canh", "cơm nhà", "bổ dưỡng"],
     "dietary_flags": ["contains_seafood"],
     "ingredients": [
