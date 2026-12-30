@@ -23,7 +23,9 @@ import com.dishcover.recipe.entity.RecipeStep;
 import com.dishcover.common.exception.ResourceNotFoundException;
 import com.dishcover.recipe.repository.RecipeRepository;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -47,7 +49,7 @@ public class RecipeService {
     private final RecipeImageStorage imageStorage;
 
     /**
-     * @param repo                repository truy cập collection {@code recipes} trên MongoDB
+     * @param repo                repository truy cập bảng {@code recipes}
      * @param catalog             catalog nguyên liệu chuẩn dùng để chuẩn hóa tên nguyên liệu client gửi lên
      * @param nutritionCalculator tính calo/macro mỗi khẩu phần từ ingredients+servings lúc ghi
      * @param indexer             index công thức vào vector search chạy nền (Giai đoạn B) sau khi lưu
@@ -90,13 +92,14 @@ public class RecipeService {
      * @return trang danh sách công thức dạng tóm tắt
      */
     public Page<RecipeSummaryResponse> list(String tag, String difficulty, String query, Pageable pageable) {
+        pageable = stable(pageable);
         Page<Recipe> page;
         if (StringUtils.hasText(query)) {
             page = repo.findByNormalizedNameContaining(VietnameseTextNormalizer.normalize(query), pageable);
         } else if (StringUtils.hasText(tag) && StringUtils.hasText(difficulty)) {
-            page = repo.findByTagsContainingIgnoreCaseAndDifficulty(tag, difficulty, pageable);
+            page = repo.findByTagAndDifficulty(tag, difficulty, pageable);
         } else if (StringUtils.hasText(tag)) {
-            page = repo.findByTagsContainingIgnoreCase(tag, pageable);
+            page = repo.findByTag(tag, pageable);
         } else if (StringUtils.hasText(difficulty)) {
             page = repo.findByDifficulty(difficulty, pageable);
         } else {
@@ -110,9 +113,9 @@ public class RecipeService {
      * @return trang công thức kèm nguyên liệu, đủ dữ liệu cho Matching chấm điểm
      */
     public Page<RecipeScoringResponse> listWithIngredients(Pageable pageable) {
-        return repo.findAll(pageable).map(r -> new RecipeScoringResponse(r.getId(), r.getName(), r.getSlug(),
+        return repo.findAll(stable(pageable)).map(r -> new RecipeScoringResponse(r.getId(), r.getName(), r.getSlug(),
                 r.getImageUrl(), toIngredients(r), toNutrition(r), r.getTags(), r.getDietaryFlags(),
-                r.getDishType(), r.getServings()));
+                r.getDishType(), r.getServings(), r.getVersion()));
     }
 
     /**
@@ -229,6 +232,12 @@ public class RecipeService {
     }
 
     // ---- helpers ----
+
+    /** Postgres không hứa thứ tự dòng: thiếu tiêu chí cuối thì các trang có thể trùng hoặc sót món. */
+    private static Pageable stable(Pageable pageable) {
+        return PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(),
+                pageable.getSort().and(Sort.by("id")));
+    }
 
     /** Nơi duy nhất ghi công thức xuống database. */
     private List<Recipe> write(List<Recipe> recipes) {

@@ -7,19 +7,24 @@ spring:
   data:
     web:
       pageable:
-        # Chặn size quá lớn (VD ?size=100000) — tránh tải toàn bộ collection gây quá tải.
+        # Chặn size quá lớn (VD ?size=100000) — tránh tải toàn bộ bảng gây quá tải.
         max-page-size: 100
         default-page-size: 20
-    mongodb:
-      # Tách từng property thay vì nhét chung 1 URI cho dễ đọc/đổi từng phần.
-      # Mật khẩu KHÔNG có giá trị mặc định: thiếu MONGO_ROOT_PASSWORD thì service không khởi động
-      # được, thay vì âm thầm chạy bằng mật khẩu mặc định ai cũng đoán ra.
-      host: ${MONGO_HOST:localhost}
-      port: ${MONGO_PORT:27017}
-      database: ${MONGO_DB:recipe_matcher_db}
-      username: ${MONGO_ROOT_USER:larder_app}
-      password: ${MONGO_ROOT_PASSWORD}
-      authentication-database: admin
+  # Mật khẩu KHÔNG có giá trị mặc định: thiếu POSTGRES_PASSWORD thì service không khởi động được,
+  # thay vì âm thầm chạy bằng mật khẩu mặc định ai cũng đoán ra.
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:larder}?currentSchema=recipe_service
+    username: ${POSTGRES_USER:larder_app}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: recipe_service
+  flyway:
+    schemas: recipe_service
+    default-schema: recipe_service
 
 # JWT: chỉ cần cho endpoint ghi (POST/PATCH/DELETE) — đọc công thức là FREE, không cần token
 # (specs/recipe-service.md mục 1). Cùng secret với User/Inventory qua env JWT_SECRET.

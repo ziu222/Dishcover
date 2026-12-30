@@ -1,7 +1,5 @@
 package com.dishcover.recipe.entity;
 
-import org.springframework.data.mongodb.core.mapping.Field;
-
 /**
  * Nguyên liệu nằm trong {@link Recipe}, không lưu riêng.
  *
@@ -13,9 +11,9 @@ import org.springframework.data.mongodb.core.mapping.Field;
  * @param weight         trọng số chấm điểm (chính 1.0, phụ 0.3)
  */
 public record RecipeIngredient(
-        @Field("ingredient_id") String ingredientId,
+        String ingredientId,
         String name,
-        @Field("normalized_name") String normalizedName,
+        String normalizedName,
         Double amount,
         String unit,
         boolean essential,

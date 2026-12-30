@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.time.Instant;
 
-/** Đếm trực tiếp qua {@code count()} tại thời điểm gọi — không cache, dữ liệu chỉ vài trăm document. */
+/** Đếm trực tiếp qua {@code count()} tại thời điểm gọi — không cache, dữ liệu chỉ vài trăm dòng. */
 @Service
 public class AdminStatsService {
 

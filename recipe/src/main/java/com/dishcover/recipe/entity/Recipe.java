@@ -1,15 +1,22 @@
 package com.dishcover.recipe.entity;
 
 import com.dishcover.common.nutrition.RecipeNutrition;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.Field;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.util.List;
 
-/** Map document collection "recipes" (CLAUDE.md mục 3.2). _id là chuỗi có ý nghĩa (VD "vn_ca_kho_to"), không tự sinh. */
-@Document(collection = "recipes")
+/** Bảng recipes. id là chuỗi có ý nghĩa (VD "vn_ca_kho_to"), không tự sinh. */
+@Entity
+@Table(name = "recipes")
 public class Recipe {
 
     @Id
@@ -18,43 +25,50 @@ public class Recipe {
     private String name;
 
     /** name đã chuẩn hóa (bỏ dấu, lowercase) — để tìm kiếm không phân biệt dấu, giống normalized_name của nguyên liệu. */
-    @Field("normalized_name")
     private String normalizedName;
 
     private String slug;
 
-    @Field("cook_time_minutes")
     private int cookTimeMinutes;
 
     private String difficulty; // EASY | MEDIUM | HARD
+
     /** Null khi chưa phân loại: vẫn tìm được nhưng không được ghép vào bữa. */
-    @Field("dish_type")
+    @Enumerated(EnumType.STRING)
     private DishType dishType;
 
     private List<String> tags;
 
-    @Field("dietary_flags")
     private List<String> dietaryFlags;
 
+    /** Lưu JSONB. Phần tử phải có equals (record), không thì Hibernate tưởng mỗi lần đọc là một lần sửa. */
+    @JdbcTypeCode(SqlTypes.JSON)
     private List<RecipeIngredient> ingredients;
+
+    @JdbcTypeCode(SqlTypes.JSON)
     private List<RecipeStep> steps;
 
     /** Số khẩu phần — mẫu số chia calo/macro tổng thành calo/macro mỗi khẩu phần. Null khi không rõ. */
     private Integer servings;
 
     /** Calo/macro mỗi khẩu phần (null khi thiếu servings), tính tại thời điểm ghi (create/update) qua RecipeNutritionCalculator. */
+    @JdbcTypeCode(SqlTypes.JSON)
     private RecipeNutrition nutrition;
 
-    @Field("image_url")
     private String imageUrl;
 
-    @Field("video_url")
     private String videoUrl;
 
-    @Field("created_at")
     private Instant createdAt;
 
-    /** Constructor rỗng bắt buộc cho Spring Data MongoDB mapping. */
+    @UpdateTimestamp
+    private Instant updatedAt;
+
+    /** Null khi chưa lưu, nhờ vậy Spring Data biết là dòng mới dù id tự đặt. */
+    @Version
+    private Long version;
+
+    /** Constructor rỗng bắt buộc cho JPA. */
     protected Recipe() {
     }
 
@@ -66,8 +80,8 @@ public class Recipe {
      * @param slug             slug dùng cho URL thân thiện
      * @param cookTimeMinutes  thời gian nấu ước tính, tính bằng phút
      * @param difficulty       độ khó (EASY | MEDIUM | HARD)
-     * @param tags             danh sách tag phân loại
-     * @param dietaryFlags     danh sách cờ chế độ ăn (VD contains_egg)
+     * @param tags             danh sách tag phân loại, null thành danh sách rỗng
+     * @param dietaryFlags     danh sách cờ chế độ ăn (VD contains_egg), null thành danh sách rỗng
      * @param ingredients      danh sách nguyên liệu của công thức
      * @param steps            danh sách bước nấu của công thức
      * @param servings         số khẩu phần
@@ -85,8 +99,8 @@ public class Recipe {
         this.slug = slug;
         this.cookTimeMinutes = cookTimeMinutes;
         this.difficulty = difficulty;
-        this.tags = tags;
-        this.dietaryFlags = dietaryFlags;
+        this.tags = tags == null ? List.of() : tags;
+        this.dietaryFlags = dietaryFlags == null ? List.of() : dietaryFlags;
         this.ingredients = ingredients;
         this.steps = steps;
         this.servings = servings;
@@ -239,5 +253,15 @@ public class Recipe {
     /** @return thời điểm tạo công thức */
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    /** @return thời điểm nội dung đổi lần cuối */
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+
+    /** @return số phiên bản, tăng 1 mỗi lần nội dung đổi */
+    public Long getVersion() {
+        return version;
     }
 }

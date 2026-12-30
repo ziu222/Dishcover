@@ -2,6 +2,7 @@ package com.dishcover.recipe;
 
 import com.dishcover.common.security.JwtService;
 import com.dishcover.recipe.repository.RecipeRepository;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -16,12 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.hamcrest.Matchers.nullValue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Chạy trên MongoDB thật, database recipe_matcher_test_db riêng (specs/recipe-service.md mục 6).
- * Mỗi test tự dọn recipe đã tạo ở @AfterEach — không giả định database rỗng.
+ * Chạy trên Postgres thật, schema recipe_service_test riêng.
+ * Mỗi test tự dọn recipe đã tạo ở @AfterEach — không giả định bảng rỗng.
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -82,24 +84,24 @@ class RecipeFlowIntegrationTest {
     @Test
     void listWithIngredientsReturnsScoringDataWithoutSteps() throws Exception {
         String id = create("Trứng chấm điểm", "scoring-test");
-        int lastPage = (int) ((repo.count() - 1) / 100);
-
-        String body = mvc.perform(get("/recipes/with-ingredients?size=100&page=" + lastPage))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.last").value(true))
-                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
-
-        for (var recipe : mapper.readTree(body).get("content")) {
-            if (recipe.get("id").asText().equals(id)) {
-                org.junit.jupiter.api.Assertions.assertEquals(
-                        "trung ga", recipe.get("ingredients").get(0).get("normalizedName").asText());
-                org.junit.jupiter.api.Assertions.assertEquals("scoring-test", recipe.get("tags").get(0).asText());
-                org.junit.jupiter.api.Assertions.assertFalse(recipe.has("steps"));
-                org.junit.jupiter.api.Assertions.assertTrue(recipe.has("dietaryFlags"));
-                return;
+        JsonNode page;
+        int number = 0;
+        do { // trang xếp theo mã, mã ngẫu nhiên nên phải dò hết
+            page = mapper.readTree(mvc.perform(get("/recipes/with-ingredients?size=100&page=" + number++))
+                    .andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsByteArray());
+            for (JsonNode recipe : page.get("content")) {
+                if (recipe.get("id").asText().equals(id)) {
+                    assertEquals("trung ga", recipe.get("ingredients").get(0).get("normalizedName").asText());
+                    assertEquals("scoring-test", recipe.get("tags").get(0).asText());
+                    assertEquals(0, recipe.get("version").asLong());
+                    assertFalse(recipe.has("steps"));
+                    assertTrue(recipe.has("dietaryFlags"));
+                    return;
+                }
             }
-        }
-        org.junit.jupiter.api.Assertions.fail("không thấy công thức vừa tạo ở trang cuối");
+        } while (!page.get("last").asBoolean());
+        fail("không thấy công thức vừa tạo");
     }
 
     @Test
@@ -211,6 +213,46 @@ class RecipeFlowIntegrationTest {
     }
 
     @Test
+    void tagFilterMatchesPartIgnoringCaseAndTakesWildcardsLiterally() throws Exception {
+        create("Món lọc tag", "Món Ý thử " + System.nanoTime());
+        mvc.perform(get("/recipes").param("tag", "món ý thử")).andExpect(jsonPath("$.totalElements").value(1));
+        mvc.perform(get("/recipes").param("tag", "món ý thử").param("difficulty", "EASY"))
+                .andExpect(jsonPath("$.totalElements").value(1));
+        mvc.perform(get("/recipes").param("tag", "món ý thử").param("difficulty", "HARD"))
+                .andExpect(jsonPath("$.totalElements").value(0));
+        for (String wildcard : List.of("%", "_", "m.n ý thử")) {
+            mvc.perform(get("/recipes").param("tag", wildcard)).andExpect(jsonPath("$.totalElements").value(0));
+        }
+    }
+
+    /** Giao diện đọc thẳng hai danh sách này, null làm hỏng màn công thức. */
+    @Test
+    void createWithoutTagsOrFlagsReturnsEmptyLists() throws Exception {
+        String body = mvc.perform(post("/recipes")
+                        .header("Authorization", auth())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(createPayload("Món không nhãn", "x").replace("\"tags\":[\"x\"],", "")))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.tags").isEmpty())
+                .andExpect(jsonPath("$.dietaryFlags").isArray())
+                .andReturn().getResponse().getContentAsString();
+        createdIds.add(mapper.readTree(body).get("id").asText());
+    }
+
+    @Test
+    void nameQueryWinsOverTag() throws Exception {
+        create("Zeta lọc theo tên", "khac");
+        mvc.perform(get("/recipes").param("q", "zêta").param("tag", "khong-co-tag-nay"))
+                .andExpect(jsonPath("$.totalElements").value(1));
+    }
+
+    @Test
+    void sortByUnknownFieldReturns400() throws Exception {
+        mvc.perform(get("/recipes").param("sort", "khongco,asc")).andExpect(status().isBadRequest());
+        mvc.perform(get("/recipes").param("sort", "name,desc")).andExpect(status().isOk());
+    }
+
+    @Test
     void createComputesNutritionFromIngredientsAndServings() throws Exception {
         String tag = "test-" + System.nanoTime();
         String payload = """
@@ -282,8 +324,8 @@ class RecipeFlowIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{"))
                 .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
-        org.junit.jupiter.api.Assertions.assertFalse(mapper.readTree(bad).has("id"));
-        org.junit.jupiter.api.Assertions.assertEquals(
+        assertFalse(mapper.readTree(bad).has("id"));
+        assertEquals(
                 mapper.readTree(broken).get("code"), mapper.readTree(bad).get("code"));
     }
 
