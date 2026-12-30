@@ -1,7 +1,5 @@
 package com.dishcover.recipe.entity;
 
-import org.springframework.data.mongodb.core.mapping.Field;
-
 /**
  * Bước nấu nằm trong {@link Recipe}, không lưu riêng.
  *
@@ -12,6 +10,6 @@ public record RecipeStep(
         int order,
         String title,
         String content,
-        @Field("duration_minutes") int durationMinutes
+        int durationMinutes
 ) {
 }

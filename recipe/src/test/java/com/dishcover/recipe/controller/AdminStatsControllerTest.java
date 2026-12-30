@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Chạy trên MongoDB thật, database chung với {@code RecipeFlowIntegrationTest} — không giả định
+ * Chạy trên Postgres thật, schema chung với {@code RecipeFlowIntegrationTest} — không giả định
  * collection rỗng nên so DELTA trước/sau khi tạo thay vì kỳ vọng con số tuyệt đối.
  */
 @SpringBootTest

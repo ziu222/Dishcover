@@ -13,7 +13,7 @@ locals {
     for k, v in local.service_urls : { name = k, value = v }
   ]
 
-  # Bug thật lúc live-verify: user/inventory/matching/notification hardcode "localhost:5432"
+  # Bug thật lúc live-verify: user/inventory/matching/notification/recipe hardcode "localhost:5432"
   # trong application.yml (đúng cho local dev — Postgres cùng máy/docker-compose), KHÔNG đọc biến
   # PGHOST nào cả — set PGHOST không có tác dụng gì (đã tưởng nhầm lúc viết bản đầu). Fix bằng
   # SPRING_DATASOURCE_URL: Spring tự ưu tiên env var (relaxed binding SPRING_DATASOURCE_URL ->
@@ -23,6 +23,7 @@ locals {
     inventory    = "inventory_service"
     matching     = "matching_service,public"
     notification = "notification_service"
+    recipe       = "recipe_service"
   }
 
   common_secrets = [

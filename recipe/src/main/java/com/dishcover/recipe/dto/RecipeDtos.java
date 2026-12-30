@@ -11,7 +11,7 @@ import jakarta.validation.constraints.Pattern;
 import java.util.List;
 
 /**
- * Tập hợp record DTO dùng cho request/response của Recipe Service. Tách khỏi entity JPA/Mongo
+ * Tập hợp record DTO dùng cho request/response của Recipe Service. Tách khỏi entity JPA
  * theo nguyên tắc DTO ≠ Entity (CLAUDE.md mục 9) — API không bao giờ expose entity trực tiếp.
  */
 public final class RecipeDtos {
@@ -127,7 +127,7 @@ public final class RecipeDtos {
     public record RecipeScoringResponse(
             String id, String name, String slug, String imageUrl,
             List<RecipeIngredientResponse> ingredients, NutritionResponse nutrition, List<String> tags,
-            List<String> dietaryFlags, DishType dishType, Integer servings
+            List<String> dietaryFlags, DishType dishType, Integer servings, Long version
     ) {
     }
 

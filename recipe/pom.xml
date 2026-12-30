@@ -13,7 +13,7 @@
   <artifactId>recipe</artifactId>
   <packaging>jar</packaging>
   <name>recipe</name>
-  <description>Recipe Service — CRUD công thức [MongoDB riêng: database recipe_matcher_db]</description>
+  <description>Recipe Service — CRUD công thức [PostgreSQL schema: recipe_service]</description>
 
   <dependencies>
     <dependency>
@@ -31,7 +31,22 @@
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-data-mongodb</artifactId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+    <!-- Flyway: version quản lý qua spring-boot-dependencies BOM (parent pom) -->
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-database-postgresql</artifactId>
+      <scope>runtime</scope>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -41,10 +56,8 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-actuator</artifactId>
     </dependency>
-    <!-- AspectJ weaver cho aspect @CircuitBreaker/@TimeLimiter của Resilience4j — Recipe Service
-         dùng MongoDB (không JPA) nên KHÔNG kéo aspectjweaver transitively (bài học từ rag/image,
-         xem CLAUDE.md mục 10.8, thiếu dòng này thì annotation resilience lặng lẽ no-op). Cần từ
-         Giai đoạn B: Recipe Service gọi ra RAG/Matching lúc index công thức. -->
+    <!-- AspectJ weaver cho aspect @CircuitBreaker/@TimeLimiter của Resilience4j: khai rõ vì thiếu nó thì
+         annotation resilience lặng lẽ no-op. Recipe Service gọi ra RAG/Matching lúc index công thức. -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-aop</artifactId>

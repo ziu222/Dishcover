@@ -4,9 +4,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * Điểm khởi động Recipe Service — microservice CRUD công thức nấu ăn, lưu dữ liệu trên MongoDB
- * riêng (database {@code recipe_matcher_db}), độc lập với các service dùng PostgreSQL trong hệ
- * thống (CLAUDE.md mục 3).
+ * Điểm khởi động Recipe Service — microservice CRUD công thức nấu ăn, lưu dữ liệu ở schema
+ * {@code recipe_service} của PostgreSQL (CLAUDE.md mục 3).
  */
 @SpringBootApplication
 public class RecipeServiceApplication {
