@@ -69,6 +69,18 @@ class IngredientCatalogTest {
     }
 
     @Test
+    void processedFoodsListEveryAllergenGroup() {
+        assertGroups(Map.of(
+                "mi trung", Set.of("gluten", "trung"),
+                "banh quy", Set.of("gluten", "sua", "trung"),
+                "pate", Set.of("sua", "gluten", "trung"),
+                "xuc xich", Set.of("gluten", "dau_nanh", "sua"),
+                "cha ca", Set.of("hai_san", "gluten"),
+                "ca vien", Set.of("hai_san", "gluten"),
+                "tom vien", Set.of("hai_san", "gluten")));
+    }
+
+    @Test
     void lookupUnknownReturnsEmpty() {
         assertTrue(catalog.lookup("nguyên liệu không tồn tại xyz").isEmpty());
     }
