@@ -1,0 +1,222 @@
+.kitchen .pantry {
+  --sage: #e0e6d4;
+  & .pantry-head {
+    position: relative;
+    isolation: isolate;
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 18px 16px;
+    background: var(--color-surface);
+  }
+  & .pantry-head > img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    height: 100%;
+    width: 69%;
+    object-fit: cover;
+    object-position: 85% 50%;
+    z-index: -1;
+    mask-image: linear-gradient(to right, transparent 1%, #000 56%);
+  }
+  & .pantry-head h1 {
+    color: #303d29;
+  }
+  & .pantry-head p {
+    margin: 4px 0 14px;
+    color: #424d38;
+    font-size: 13px;
+  }
+  & .pantry-head p span {
+    display: block;
+  }
+  & .pantry-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  & .pantry-actions .text-link {
+    display: none;
+  }
+  & .pantry-actions .add {
+    border-radius: 12px;
+    background: var(--olive);
+    gap: 8px;
+  }
+  & .pantry-actions .add:hover {
+    background: #3f4e2c;
+  }
+  & .group-block h2 {
+    font-size: 26px;
+  }
+  & .group-block h2 small {
+    background: var(--sage);
+    color: #39452b;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 12px;
+  }
+  & .urgent h2 svg {
+    color: #986115;
+  }
+  & .urgent h2 small {
+    background: #f1ddb8;
+    color: #754a11;
+  }
+  & .food-name {
+    font-size: 14px;
+  }
+  & .food-name small {
+    margin-top: 3px;
+  }
+  & .food-name svg {
+    background: var(--sage);
+    border-radius: 50%;
+    padding: 6px;
+    font-size: 32px;
+  }
+  & .food-name:is([data-category='thit'], [data-category='trai_cay']) svg {
+    color: var(--clay);
+    background: #f6e4d7;
+  }
+  & .food-name:is([data-category='trung_sua'], [data-category='tinh_bot']) svg {
+    color: #925911;
+    background: var(--color-amber-bg);
+  }
+  & .food-name:is([data-category='hai_san'], [data-category='gia_vi']) svg {
+    color: #406871;
+    background: #e2edeb;
+  }
+  & .food-row {
+    padding: 12px 10px;
+  }
+  & .food-row .text-link {
+    flex-shrink: 0;
+    font-size: 13px;
+  }
+  & .shelves .paper {
+    padding: 0 4px;
+  }
+  @media (max-width: 399px) {
+    & .levels button {
+      min-width: clamp(54px, 16.2vw, 64px);
+      font-size: 11px;
+    }
+    & .food-row {
+      gap: 6px;
+      padding: 10px 6px;
+    }
+    & .food-name {
+      font-size: 13px;
+      gap: 7px;
+    }
+    & .food-name svg {
+      font-size: 28px;
+      padding: 5px;
+    }
+    & .food-name small {
+      font-size: 11px;
+    }
+  }
+  @media (min-width: 560px) {
+    & .pantry-head {
+      padding: 26px 30px;
+    }
+    & .pantry-head p {
+      font-size: 15px;
+    }
+    & .pantry-head p span {
+      display: inline;
+    }
+    & .pantry-head p span::before {
+      content: ' · ';
+    }
+    & .pantry-head img {
+      width: 72%;
+      object-position: right center;
+      mask-image: linear-gradient(to right, transparent 7%, #000 56%);
+    }
+    & .food-row {
+      padding: 14px 16px;
+    }
+    & .food-name {
+      gap: 14px;
+      font-size: 16px;
+    }
+    & .food-name svg {
+      font-size: 40px;
+      padding: 9px;
+    }
+  }
+  @media (min-width: 740px) {
+    & .pantry-head {
+      padding: 32px 42px;
+    }
+    & .pantry-actions .text-link {
+      display: flex;
+      color: var(--olive);
+    }
+    & .pantry-head p {
+      margin: 6px 0 22px;
+      font-size: 16px;
+    }
+    & .pantry-head > img {
+      width: 79%;
+      mask-image: linear-gradient(to right, transparent 0%, #000 40%);
+    }
+    & .group-block {
+      margin-top: 36px;
+    }
+    & .group-block h2 {
+      font-size: 30px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    & .group-block h2 svg {
+      font-size: 26px;
+    }
+  }
+  @media (min-width: 880px) {
+    & .shelves:not(.one-group) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2.4vw, 36px);
+    }
+    & .one-group .paper {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+    & .one-group .food-item:nth-child(2) {
+      border-top: 0;
+    }
+    & .levels button {
+      min-width: clamp(62px, 6.3vw, 84px);
+    }
+    & .pantry-head {
+      padding: 38px 48px;
+    }
+    & .pantry-head img {
+      object-position: 100% 35%;
+    }
+  }
+  @media (min-width: 880px) and (max-width: 1090px) {
+    & .food-row {
+      padding: 12px 8px;
+    }
+    & .food-name {
+      font-size: 14px;
+      gap: 8px;
+    }
+    & .food-name svg {
+      font-size: 30px;
+      padding: 6px;
+    }
+    & .levels button {
+      font-size: 12px;
+    }
+  }
+}
