@@ -75,7 +75,7 @@ public class RecipeService {
     public RecipeDetailResponse attachImage(String id, byte[] bytes, String contentType) {
         Recipe recipe = requireById(id);
         recipe.setImageUrl(imageStorage.store(id, bytes, contentType));
-        return toDetail(repo.save(recipe));
+        return toDetail(write(List.of(recipe)).getFirst());
     }
 
     /**
@@ -142,7 +142,7 @@ public class RecipeService {
                 servings, computeNutrition(ingredients, servings),
                 req.imageUrl(), req.videoUrl());
         recipe.setNormalizedName(VietnameseTextNormalizer.normalize(req.name()));
-        Recipe saved = repo.save(recipe);
+        Recipe saved = write(List.of(recipe)).getFirst();
         indexer.indexAsync(bearerToken, saved);
         return toDetail(saved);
     }
@@ -192,7 +192,7 @@ public class RecipeService {
         // Tính lại nutrition mỗi lần update (kể cả khi chỉ đổi field không liên quan) — đơn giản hơn
         // theo dõi "ingredients hoặc servings có đổi không", chi phí tính không đáng kể ở quy mô 1 công thức.
         recipe.setNutrition(computeNutrition(recipe.getIngredients(), recipe.getServings()));
-        Recipe saved = repo.save(recipe);
+        Recipe saved = write(List.of(recipe)).getFirst();
         indexer.indexAsync(bearerToken, saved); // luôn re-index -- văn bản đại diện có thể đổi dù chỉ sửa field khác
         return toDetail(saved);
     }
@@ -211,6 +211,11 @@ public class RecipeService {
     }
 
     // ---- helpers ----
+
+    /** Nơi duy nhất ghi công thức xuống database. */
+    private List<Recipe> write(List<Recipe> recipes) {
+        return repo.saveAll(recipes);
+    }
 
     private Recipe requireById(String id) {
         return repo.findById(id)
