@@ -20,7 +20,7 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "notifications",
         uniqueConstraints = @UniqueConstraint(name = "ux_notifications_dedup",
-                columnNames = {"user_id", "source_inventory_item_id", "type"}))
+                columnNames = {"user_id", "source_inventory_item_id", "type", "source_expiry_date"}))
 public class Notification {
 
     @Id
