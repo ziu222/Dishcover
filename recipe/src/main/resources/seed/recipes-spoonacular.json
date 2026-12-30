@@ -19,7 +19,8 @@
       "primal"
     ],
     "dietary_flags": [
-      "vegan"
+      "contains_dairy",
+      "vegetarian"
     ],
     "ingredients": [
       {
@@ -478,7 +479,8 @@
     ],
     "dietary_flags": [
       "contains_sesame",
-      "vegan"
+      "contains_dairy",
+      "vegetarian"
     ],
     "ingredients": [
       {
@@ -859,7 +861,8 @@
       "lacto ovo vegetarian"
     ],
     "dietary_flags": [
-      "vegan"
+      "contains_dairy",
+      "vegetarian"
     ],
     "ingredients": [
       {
