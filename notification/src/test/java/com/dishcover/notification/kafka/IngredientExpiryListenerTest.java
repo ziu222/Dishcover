@@ -16,6 +16,7 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -40,12 +41,13 @@ class IngredientExpiryListenerTest {
     void newNotificationTriggersEmail() {
         var event = new IngredientExpiryEvent(1L, 2L, "Cà chua", "ca chua", LocalDate.now().plusDays(2), "EXPIRING_SOON");
         when(notificationService.createIfAbsent(any())).thenReturn(Optional.of(new Notification(
-                1L, "INGREDIENT_EXPIRING_SOON", "x", "y", "/goi-y?ingredient=ca chua", 2L)));
+                1L, "INGREDIENT_EXPIRING_SOON", "x", "y", "/goi-y?ingredient=ca chua", 2L, event.expiryDate())));
         when(userClient.getEmail(1L)).thenReturn("user1@test.com");
 
         listener().onExpiryEvent(event);
 
         verify(emailSender, times(1)).send(eq("user1@test.com"), anyString(), anyString(), anyString());
+        verify(notificationService).createIfAbsent(argThat(n -> event.expiryDate().equals(n.getSourceExpiryDate())));
     }
 
     @Test
@@ -63,7 +65,7 @@ class IngredientExpiryListenerTest {
     void userClientFailureSkipsEmailWithoutThrowing() {
         var event = new IngredientExpiryEvent(1L, 2L, "Cà chua", "ca chua", LocalDate.now().plusDays(2), "EXPIRING_SOON");
         when(notificationService.createIfAbsent(any())).thenReturn(Optional.of(new Notification(
-                1L, "INGREDIENT_EXPIRING_SOON", "x", "y", "/goi-y?ingredient=ca chua", 2L)));
+                1L, "INGREDIENT_EXPIRING_SOON", "x", "y", "/goi-y?ingredient=ca chua", 2L, event.expiryDate())));
         when(userClient.getEmail(1L)).thenReturn(null);
 
         listener().onExpiryEvent(event);
