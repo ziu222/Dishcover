@@ -1,0 +1,516 @@
+.kitchen {
+  & .outline {
+    outline-style: none;
+  }
+  & .outline:focus-visible {
+    outline: 3px solid var(--clay);
+  }
+  & .market-row {
+    padding: 6px 12px 6px 16px;
+  }
+  & .market-row label {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex: 1;
+    min-height: 58px;
+    cursor: pointer;
+  }
+  & .market-row input:checked + span {
+    color: var(--dim);
+  }
+  & .market-row button[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  & .stores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 8px 0 12px 38px;
+  }
+  & .stores strong {
+    grid-column: 1/-1;
+  }
+  & .stores a {
+    min-height: 44px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 13px;
+  }
+  & .shared,
+  & .settings {
+    max-width: 650px;
+    margin: auto;
+  }
+  & .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 14px 0 24px;
+  }
+  & .filters label {
+    position: relative;
+    grid-column: 1/-1;
+  }
+  & .filters label svg {
+    position: absolute;
+    left: 14px;
+    top: 20px;
+    font-size: 20px;
+  }
+  & .filters input[type='search'] {
+    padding-left: 44px;
+  }
+  & .filters select {
+    font-size: 14px;
+  }
+  & .results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+  & .results .photo,
+  & .detail .photo {
+    aspect-ratio: 1.5;
+    border-radius: 14px;
+  }
+  & .results h2 {
+    font-size: 21px;
+    margin: 12px 0 6px;
+  }
+  & .desktop-only {
+    display: none;
+  }
+  & .detail {
+    margin-top: 12px;
+  }
+  & .detail h1 {
+    margin: 18px 0 8px;
+  }
+  & .detail .meta {
+    font-size: 14px;
+  }
+  & .detail section h2 {
+    margin: 28px 0 10px;
+  }
+  & .detail .step {
+    border-bottom: 1px solid var(--line);
+  }
+  & .detail summary {
+    cursor: pointer;
+    min-height: 54px;
+    padding: 16px 0;
+    font-weight: 500;
+  }
+  & .detail details p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  & .recipe-info {
+    position: sticky;
+    bottom: calc(var(--nav) + 8px);
+    margin-top: 16px;
+    padding: 8px;
+  }
+  & .mini-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  & .mini-line small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  & .settings > .paper {
+    margin-top: 20px;
+    padding: 20px;
+  }
+  & .picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  & .picks .outline {
+    font-size: 13px;
+    border-radius: 25px;
+    padding: 0 12px;
+  }
+  & .picks button[aria-pressed='true'] {
+    color: var(--olive);
+    background: var(--color-fresh-bg);
+    border-color: var(--olive);
+  }
+  & .exception {
+    min-height: 44px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  & .settings form p {
+    font-size: 13px;
+  }
+  & .cook-page {
+    max-width: 860px;
+    width: calc(100% - 32px);
+    margin: auto;
+    padding: 12px 0 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 95dvh;
+  }
+  & .dish-tabs {
+    display: flex;
+    gap: 8px;
+  }
+  & .dish-tabs button {
+    min-width: 0;
+    flex: 1;
+    background: var(--color-surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px;
+    font-size: 12px;
+    gap: 6px;
+    line-height: 1.4;
+  }
+  & .dish-tabs button[aria-pressed='true'] {
+    background: var(--paper);
+    border-color: var(--color-accent);
+    color: var(--clay);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    font-weight: 600;
+  }
+  & .dish-tabs .photo {
+    width: 100%;
+    height: 52px;
+    border-radius: 8px;
+  }
+  & .timers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .timers:empty {
+    display: none;
+  }
+  & .timers button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--color-fresh-bg);
+    color: var(--olive);
+    font-size: 13px;
+  }
+  & .cooking-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(18px, 4vw, 52px);
+  }
+  & .cooking-step .between {
+    font-size: 14px;
+    color: var(--clay);
+    margin-bottom: 18px;
+  }
+  & .cooking-step strong {
+    flex: none;
+  }
+  & .cooking-step p {
+    font-size: clamp(21px, 3vw, 30px);
+    line-height: 1.6;
+    color: var(--color-ink);
+    margin: 16px 0;
+  }
+  & .cooking-step .outline {
+    align-self: flex-start;
+    font-size: 17px;
+    margin-top: 14px;
+  }
+  & .cooking-step ul {
+    font-size: 18px;
+    margin: 14px 0;
+  }
+  & .cooking-step li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding: 6px 0;
+  }
+  & .cooking-step small {
+    font-size: 14px;
+  }
+  & .cook-controls,
+  & .after-controls {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-bg);
+    padding: 8px 0;
+    display: flex;
+    gap: 12px;
+  }
+  & .cook-controls button {
+    font-size: 18px;
+    min-height: 60px;
+  }
+  & .cook-controls .outline {
+    min-width: 66px;
+    font-size: 24px;
+  }
+  & .sheet .food-row {
+    padding-inline: 0;
+  }
+  & .after-controls {
+    background: var(--paper);
+  }
+  & .after-controls .text-link {
+    flex: none;
+    padding: 0 12px;
+  }
+}
+@media (max-width: 879px) {
+  .kitchen {
+    & .mast > div {
+      gap: 6px;
+    }
+    & .wordmark,
+    & .finder {
+      white-space: nowrap;
+    }
+    & .finder {
+      padding: 0 11px;
+      gap: 6px;
+    }
+    & .settings > .paper {
+      margin-top: 12px;
+      padding: 14px;
+    }
+    & .settings form {
+      gap: 10px;
+    }
+    & .settings .picks button {
+      padding: 0 10px;
+    }
+    & .settings .picks {
+      gap: 5px;
+    }
+    & .settings > .text-link {
+      margin-top: -16px;
+    }
+    & .market-row label {
+      min-height: 62px;
+    }
+    & .today .actions {
+      gap: 0;
+    }
+    & .today section > .text-link {
+      margin-bottom: -20px;
+    }
+    & .detail .recipe-info {
+      border: none;
+      background: var(--color-bg);
+      border-radius: 0;
+      bottom: var(--nav);
+      padding: 10px 0;
+    }
+    & .helper {
+      position: static;
+      min-width: 44px;
+      height: 44px;
+      box-shadow: none;
+      background: var(--color-accent-wash);
+    }
+    & .actions {
+      padding-right: 0;
+    }
+    & .today .actions .primary {
+      width: 100%;
+    }
+    & .today .actions {
+      margin-top: 22px;
+    }
+    & .today .dish {
+      min-height: clamp(112px, 15.5vh, 138px);
+    }
+    & .market .actions {
+      background: var(--color-bg);
+      bottom: var(--nav);
+      padding: 10px 0;
+    }
+  }
+}
+@media (max-width: 359px) {
+  .kitchen {
+    & .mast > div {
+      gap: 4px;
+    }
+    & .finder {
+      padding: 0 7px;
+      min-width: 44px;
+    }
+    & .finder span {
+      display: none;
+    }
+    & .wordmark {
+      font-size: 25px;
+    }
+    & .title-row h1 {
+      font-size: 26px;
+    }
+    & .guests {
+      font-size: 12px;
+      padding: 0 8px;
+    }
+    & .dish > a {
+      gap: 8px;
+    }
+    & .levels button {
+      min-width: 54px;
+      font-size: 11px;
+    }
+    & .food-name svg {
+      display: none;
+    }
+    & .dish h2 {
+      font-size: 18px;
+    }
+    & .today .dish {
+      min-height: 100px;
+    }
+    & .hint {
+      font-size: 12px;
+    }
+  }
+}
+@media (min-width: 880px) and (max-width: 1050px) {
+  .kitchen {
+    & .mast > div {
+      gap: 16px;
+    }
+    & .mast nav {
+      margin-left: 14px;
+      gap: 20px;
+      white-space: nowrap;
+    }
+    & .wordmark {
+      white-space: nowrap;
+      font-size: 32px;
+    }
+    & .finder {
+      width: 150px;
+    }
+    & .levels button {
+      min-width: 66px;
+      font-size: 12px;
+    }
+  }
+}
+@media (max-width: 879px) and (max-height: 750px) {
+  .kitchen {
+    & .today .actions {
+      position: sticky;
+      bottom: var(--nav);
+      padding: 6px 0;
+      background: var(--color-bg);
+    }
+    & .today .dish {
+      min-height: 92px;
+    }
+    & .today .dish-list {
+      gap: 8px;
+    }
+  }
+}
+@media (min-width: 640px) {
+  .kitchen {
+    & .filters {
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 16px;
+    }
+    & .filters label {
+      grid-column: auto;
+    }
+    & .results {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+    & .results h2 {
+      font-size: 25px;
+    }
+    & .settings > .paper {
+      padding: 28px 36px;
+    }
+    & .dish-tabs button {
+      font-size: 15px;
+      flex-direction: row;
+      text-align: left;
+      gap: 12px;
+      padding: 10px;
+    }
+    & .dish-tabs .photo {
+      width: 30%;
+      height: 62px;
+    }
+    & .cooking-step ul {
+      columns: 2;
+      column-gap: 40px;
+    }
+    & .cooking-step li {
+      break-inside: avoid;
+    }
+  }
+}
+@media (min-width: 880px) {
+  .kitchen {
+    & .mobile-only,
+    & .actions.mobile-only {
+      display: none;
+    }
+    & .desktop-only {
+      display: block;
+    }
+    & .market-row {
+      padding: 9px 20px;
+      font-size: 16px;
+    }
+    & .market-row small {
+      font-size: 13px;
+    }
+    & .recipe-info {
+      padding: 24px;
+      top: 16px;
+      bottom: auto;
+      margin-top: 0;
+    }
+    & .recipe-info .primary {
+      margin-top: 24px;
+    }
+    & .detail .recipe-info h2 {
+      margin-top: 0;
+    }
+    & .results {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    & .detail > section .photo {
+      aspect-ratio: 1.9;
+    }
+    & .cook-page {
+      padding-top: 28px;
+    }
+  }
+}
