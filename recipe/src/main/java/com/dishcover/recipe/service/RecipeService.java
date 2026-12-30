@@ -28,6 +28,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.security.SecureRandom;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -140,7 +141,7 @@ public class RecipeService {
                 req.tags(), req.dietaryFlags(),
                 ingredients, toEntitySteps(req.steps()),
                 servings, computeNutrition(ingredients, servings),
-                req.imageUrl(), req.videoUrl());
+                req.imageUrl(), req.videoUrl(), Instant.now());
         recipe.setNormalizedName(VietnameseTextNormalizer.normalize(req.name()));
         Recipe saved = write(List.of(recipe)).getFirst();
         indexer.indexAsync(bearerToken, saved);
@@ -208,6 +209,18 @@ public class RecipeService {
             throw new ResourceNotFoundException("Không tìm thấy công thức id=" + id);
         }
         repo.deleteById(id);
+    }
+
+    /**
+     * Nạp công thức có sẵn mã và nguyên liệu đã chuẩn hóa (dữ liệu mẫu). Calo có sẵn thì giữ, thiếu
+     * thì tính. Không gọi indexer vì lúc này không có token của ai.
+     *
+     * @param recipes công thức cần nạp
+     */
+    public void importAll(List<Recipe> recipes) {
+        recipes.stream().filter(r -> r.getNutrition() == null)
+                .forEach(r -> r.setNutrition(computeNutrition(r.getIngredients(), r.getServings())));
+        write(recipes);
     }
 
     // ---- helpers ----

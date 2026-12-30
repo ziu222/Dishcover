@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -32,7 +33,7 @@ class RecipeIndexerTest {
                 List.of("nhanh"), List.of("contains_egg"),
                 List.of(new RecipeIngredient("ing_trung_ga", "Trứng gà", "trung ga", 2.0, "quả", true, 1.0)),
                 List.of(new RecipeStep(1, "Sơ chế", "Đập trứng ra bát", 5)),
-                2, null, null, null);
+                2, null, null, null, Instant.now());
     }
 
     @Test
