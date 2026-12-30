@@ -18,21 +18,16 @@ public class MatchingEngine {
     }
 
     /**
-     * Chạy tuần tự toàn bộ chuỗi {@link ScoringRule} lên 1 công thức, dừng sớm nếu điểm số về
-     * {@link Double#NEGATIVE_INFINITY} (bị loại cứng bởi 1 rule, VD dị ứng).
+     * Chạy tuần tự toàn bộ chuỗi {@link ScoringRule} lên 1 công thức.
      *
      * @param recipe công thức cần chấm điểm
-     * @param ctx dữ liệu nguyên liệu/dị ứng của người dùng, dùng chung cho mọi rule trong chuỗi
-     * @return điểm số cuối cùng sau khi chạy hết chuỗi rule (hoặc dừng sớm);
-     *         {@link Double#NEGATIVE_INFINITY} nếu công thức bị loại cứng
+     * @param ctx dữ liệu nguyên liệu của người dùng, dùng chung cho mọi rule trong chuỗi
+     * @return điểm số cuối cùng sau khi chạy hết chuỗi rule
      */
     public double score(RecipeDetailDto recipe, MatchingContext ctx) {
         double score = 0.0;
         for (ScoringRule rule : rules) {
             score = rule.apply(recipe, ctx, score);
-            if (score == Double.NEGATIVE_INFINITY) {
-                break;
-            }
         }
         return score;
     }

@@ -8,7 +8,7 @@ import java.util.Locale;
 /**
  * Cộng điểm ưu tiên công thức có tag khớp "định hướng ăn uống" người dùng chọn (VD "high protein"
  * cho gymer, "vegetarian" cho người ăn chay) — chỉ là tín hiệu xếp hạng, KHÔNG phải lọc cứng như
- * {@link AllergyFilterRule}. Không đặt preferredTags, hoặc công thức chưa có tag -> no-op, không
+ * {@link com.dishcover.common.diet.DietSafety}. Không đặt preferredTags, hoặc công thức chưa có tag -> no-op, không
  * ảnh hưởng điểm số cũ (docs/specs/diet-direction-recommendation.md mục 8).
  */
 public class TagPreferenceRule implements ScoringRule {

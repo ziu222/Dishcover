@@ -93,7 +93,6 @@ public class MatchingService {
         return recipes.stream()
                 .filter(r -> dietSafety.conflicts(diet, ingredientNames(r), r.dietaryFlags()).isEmpty())
                 .map(r -> Map.entry(r, engine.score(r, ctx)))
-                .filter(e -> e.getValue() > Double.NEGATIVE_INFINITY)
                 .sorted(Map.Entry.<RecipeDetailDto, Double>comparingByValue().reversed())
                 .limit(limit)
                 .map(e -> toResponse(e.getKey(), e.getValue(), ctx))
@@ -103,8 +102,8 @@ public class MatchingService {
     /**
      * Chấm điểm theo 1 danh sách nguyên liệu tùy ý (không gắn với Inventory/User thật của ai) —
      * dùng cho RAG Service trích xuất nguyên liệu từ câu hỏi chat (specs/rag-service.md mục 1.1).
-     * expiry rỗng + allergen rỗng khiến ExpiryBonusRule/AllergyFilterRule tự nhiên thành no-op,
-     * KHÔNG đổi 1 dòng nào trong ScoringRule/MatchingEngine.
+     * expiry rỗng khiến ExpiryBonusRule tự nhiên thành no-op. KHÔNG lọc dị ứng/ăn chay vì không biết
+     * người dùng là ai; nơi gọi tự lọc bằng ingredientNames/dietaryFlags trong kết quả.
      *
      * @param rawIngredientNames tên nguyên liệu tự do (chưa chuẩn hóa), được resolve qua
      *                           {@link IngredientCatalog} trước khi đưa vào chấm điểm
@@ -122,7 +121,6 @@ public class MatchingService {
 
         return recipes.stream()
                 .map(r -> Map.entry(r, engine.score(r, ctx)))
-                .filter(e -> e.getValue() > Double.NEGATIVE_INFINITY)
                 .sorted(Map.Entry.<RecipeDetailDto, Double>comparingByValue().reversed())
                 .limit(limit)
                 .map(e -> toResponse(e.getKey(), e.getValue(), ctx))
