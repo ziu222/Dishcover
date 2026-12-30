@@ -20,26 +20,6 @@ services:
       timeout: 5s
       retries: 10
 
-  mongo:
-    image: mongo:7
-    container_name: larder-mongo
-    restart: unless-stopped
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:-larder_app}
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-changeme}
-      MONGO_INITDB_DATABASE: ${MONGO_DB:-recipe_matcher_db}
-    volumes:
-      - mongo-data:/data/db
-    ports:
-      - "${MONGO_HOST_PORT:-27017}:27017"
-    networks:
-      - private-net
-    healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   kafka:
     image: apache/kafka:3.8.0
     container_name: larder-kafka
@@ -67,4 +47,3 @@ networks:
 
 volumes:
   postgres-data:
-  mongo-data:

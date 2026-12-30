@@ -2,7 +2,7 @@
 # Bật/tắt hạ tầng demo để tránh trả tiền 24/7 khi không dùng.
 # Dùng: ./toggle.sh stop | ./toggle.sh start
 #
-# stop:  scale 10 ECS service (8 app + mongo + kafka) về desired_count=0 + dừng RDS
+# stop:  scale 9 ECS service (8 app + kafka) về desired_count=0 + dừng RDS
 #        -> hết tiền ECS Fargate ngay, RDS chỉ còn phí storage (~$2/tháng cho 20GB gp3).
 # start: bật RDS trước (mất 2-5 phút "available"), rồi scale ECS service lại về 1.
 #
@@ -14,7 +14,7 @@ set -euo pipefail
 
 CLUSTER="dishcover"
 DB_INSTANCE="dishcover-pg"
-SERVICES=(gateway user inventory recipe matching rag image notification mongo kafka)
+SERVICES=(gateway user inventory recipe matching rag image notification kafka)
 
 action="${1:-}"
 if [[ "$action" != "start" && "$action" != "stop" ]]; then

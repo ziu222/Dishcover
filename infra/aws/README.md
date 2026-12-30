@@ -1,6 +1,6 @@
 # Infra AWS (Terraform) — Dishcover
 
-ECS Fargate (8 service) + RDS Postgres + Mongo/Kafka tự host trong ECS + ALB + S3/CloudFront (frontend).
+ECS Fargate (8 service) + RDS Postgres + Kafka tự host trong ECS + ALB + S3/CloudFront (frontend).
 Chi tiết kiến trúc & cảnh báo chi phí: [docs/aws-deployment-guide.md](../../docs/aws-deployment-guide.md).
 
 ## Domain (Hostinger — `dishcover.online`)
@@ -58,9 +58,13 @@ psql "host=$(terraform output -raw rds_endpoint) dbname=larder user=larder_app s
 ```
 (cần tạm cho `publicly_accessible = true` trong `rds.tf` HOẶC chạy từ 1 máy trong cùng VPC — VD 1 ECS task tạm hoặc EC2 bastion nhỏ.)
 
+Bảng do từng service tự tạo lúc khởi động. Riêng công thức mẫu chỉ được nạp khi Recipe Service chạy với
+`SPRING_PROFILES_ACTIVE=seed` và bảng `recipes` còn trống. Terraform chưa đặt biến này, nên cần thêm vào
+task definition của `recipe` cho lần chạy đầu.
+
 ## Bật/tắt hạ tầng giữa các lần demo (tiết kiệm phí, không cần destroy/apply lại)
 
-`terraform destroy` + `apply` lại mỗi lần demo thì mất 5-10 phút và Mongo/Kafka mất sạch dữ liệu
+`terraform destroy` + `apply` lại mỗi lần demo thì mất 5-10 phút và Kafka mất sạch dữ liệu
 (ephemeral storage). Thay vào đó, **tắt = scale ECS về 0 + dừng RDS** (giữ nguyên hạ tầng, bật lại
 trong ~2-3 phút, dữ liệu Postgres còn nguyên vì RDS storage không mất khi stop):
 

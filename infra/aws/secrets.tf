@@ -26,14 +26,6 @@ resource "aws_secretsmanager_secret_version" "postgres_password" {
   secret_string = var.postgres_master_password
 }
 
-resource "aws_secretsmanager_secret" "mongo_password" {
-  name = "${var.project}/mongo-password"
-}
-resource "aws_secretsmanager_secret_version" "mongo_password" {
-  secret_id     = aws_secretsmanager_secret.mongo_password.id
-  secret_string = var.mongo_root_password
-}
-
 resource "aws_secretsmanager_secret" "gemini_api_key" {
   name = "${var.project}/gemini-api-key"
 }

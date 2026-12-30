@@ -27,11 +27,6 @@ variable "postgres_master_password" {
   sensitive = true
 }
 
-variable "mongo_root_password" {
-  type      = string
-  sensitive = true
-}
-
 variable "jwt_secret" {
   description = ">= 32 ký tự, dùng chung mọi service"
   type        = string
