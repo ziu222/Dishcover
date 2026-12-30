@@ -321,8 +321,9 @@
     "cook_time_minutes": 120,
     "difficulty": "HARD",
     "tags": ["Pháp", "hầm", "cơm khách"],
-    "dietary_flags": ["contains_meat"],
+    "dietary_flags": ["contains_meat", "contains_gluten"],
     "ingredients": [
+      { "ingredient_id": "ing_bot_mi", "name": "Bột mì", "normalized_name": "bot mi", "amount": 30, "unit": "g", "essential": false, "weight": 0.3 },
       { "ingredient_id": "ing_thit_bo", "name": "Thịt bò", "normalized_name": "thit bo", "amount": 800, "unit": "g", "essential": true, "weight": 1.0 },
       { "ingredient_id": "ing_ruou_vang_do", "name": "Rượu vang đỏ", "normalized_name": "ruou vang do", "amount": 500, "unit": "ml", "essential": true, "weight": 1.0 },
       { "ingredient_id": "ing_ca_rot", "name": "Cà rốt", "normalized_name": "ca rot", "amount": 2, "unit": "củ", "essential": true, "weight": 1.0 },

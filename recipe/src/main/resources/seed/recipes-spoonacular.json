@@ -13,13 +13,13 @@
       "appetizer",
       "antipasto",
       "hor d'oeuvre",
-      "dairy free",
       "paleolithic",
       "lacto ovo vegetarian",
       "primal"
     ],
     "dietary_flags": [
-      "vegan"
+      "contains_dairy",
+      "vegetarian"
     ],
     "ingredients": [
       {
@@ -473,12 +473,12 @@
       "appetizer",
       "antipasto",
       "hor d'oeuvre",
-      "dairy free",
       "lacto ovo vegetarian"
     ],
     "dietary_flags": [
       "contains_sesame",
-      "vegan"
+      "contains_dairy",
+      "vegetarian"
     ],
     "ingredients": [
       {
@@ -855,11 +855,11 @@
       "main dish",
       "dinner",
       "gluten free",
-      "dairy free",
       "lacto ovo vegetarian"
     ],
     "dietary_flags": [
-      "vegan"
+      "contains_dairy",
+      "vegetarian"
     ],
     "ingredients": [
       {
@@ -2461,7 +2461,6 @@
       "main dish",
       "dinner",
       "gluten free",
-      "dairy free",
       "lacto ovo vegetarian"
     ],
     "dietary_flags": [
