@@ -41,8 +41,8 @@ class SeedDietSafetyTest {
     private static final String MEAT_OR_FISH = "\\b(thit|bo bam|ga (ta|tay)|chicken|beef|pork|bacon|ham|lamb|sausages?|turkey|duck|gelatin|lard|prosciutto|chorizo|fish|salmon|tuna|shrimp|prawns?|tom|nuoc mam|dau hao)\\b";
     private static final String EGG_DAIRY_HONEY = "\\b(trung ga|eggs?|sua (tuoi|chua|dac)|cheese|parmesan|cream|(?<!almond )butter|yogh?urt|mat ong|honey)\\b";
 
-    /** "múc" (động từ) bỏ dấu trùng "mực"; "teriyaki chicken" là món ăn kèm được nhắc làm ví dụ. */
-    private static final Pattern HARMLESS_IN_STEPS = Pattern.compile("(?iu)múc|teriyaki chicken");
+    /** "múc" (động từ) bỏ dấu trùng "mực"; phần còn lại là câu ví dụ món ăn kèm. */
+    private static final Pattern HARMLESS_IN_STEPS = Pattern.compile("(?iu)múc|something salty and saucy \\(ie\\. teriyaki chicken\\)");
 
     private static final IngredientCatalog CATALOG = IngredientCatalog.loadDefault();
     private static final DietSafety SAFETY = new DietSafety(CATALOG);
@@ -81,6 +81,21 @@ class SeedDietSafetyTest {
     void combinedProfileStillHasSafeRecipes() {
         assertSafeRecipesAvoid(List.of(new Preference("DIET", "Thuần chay"), new Preference("ALLERGY", "Hải sản")),
                 ALLERGY_WORDS.get("Hải sản") + "|" + MEAT_OR_FISH + "|" + EGG_DAIRY_HONEY);
+    }
+
+    @Test
+    void tagsDoNotContradictDietaryFlags() {
+        List<String> wrong = new ArrayList<>();
+        for (JsonNode r : RECIPES) {
+            List<String> tags = texts(r.path("tags"), null);
+            List<String> flags = texts(r.path("dietary_flags"), null);
+            for (String kind : List.of("dairy", "gluten")) {
+                if (tags.contains(kind + " free") && flags.contains("contains_" + kind)) {
+                    wrong.add(r.path("name").asText() + ": " + kind + " free");
+                }
+            }
+        }
+        assertEquals(List.of(), wrong);
     }
 
     private static void assertSafeRecipesAvoid(List<Preference> prefs, String forbiddenWords) {

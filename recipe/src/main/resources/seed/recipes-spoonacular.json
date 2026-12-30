@@ -13,7 +13,6 @@
       "appetizer",
       "antipasto",
       "hor d'oeuvre",
-      "dairy free",
       "paleolithic",
       "lacto ovo vegetarian",
       "primal"
@@ -474,7 +473,6 @@
       "appetizer",
       "antipasto",
       "hor d'oeuvre",
-      "dairy free",
       "lacto ovo vegetarian"
     ],
     "dietary_flags": [
@@ -857,7 +855,6 @@
       "main dish",
       "dinner",
       "gluten free",
-      "dairy free",
       "lacto ovo vegetarian"
     ],
     "dietary_flags": [
@@ -2464,7 +2461,6 @@
       "main dish",
       "dinner",
       "gluten free",
-      "dairy free",
       "lacto ovo vegetarian"
     ],
     "dietary_flags": [
