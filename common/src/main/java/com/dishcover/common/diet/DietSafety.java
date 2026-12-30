@@ -39,6 +39,9 @@ public final class DietSafety {
     private static final Set<String> FISH_GROUPS = Set.of("ca", "hai_san");
     private static final Set<String> FISH_SAUCES = Set.of("nuoc mam", "dau hao");
 
+    /** Có gốc động vật nhưng không thuộc category "thit" hay nhóm cá/hải sản trong catalog. */
+    private static final Set<String> HIDDEN_MEATS = Set.of("nuoc dung ga", "nuoc dung heo", "pate");
+
     private final IngredientCatalog catalog;
 
     public DietSafety(IngredientCatalog catalog) {
@@ -65,7 +68,25 @@ public final class DietSafety {
         if (!profile.allergenGroups().isEmpty() || !profile.allergyIngredients().isEmpty()) {
             addAllergyConflicts(profile, known, unknown, recipeFlags, reasons);
         }
+        if (profile.vegetarian()) {
+            addVegetarianConflicts(known, recipeFlags, reasons);
+        }
         return List.copyOf(reasons);
+    }
+
+    private static void addVegetarianConflicts(List<IngredientEntry> known, Collection<String> flags,
+                                               Set<String> reasons) {
+        for (IngredientEntry e : known) {
+            // Không xét category "hai_san": Rong biển nằm trong đó nhưng là thực vật.
+            if ("thit".equals(e.category()) || intersects(e.allergenGroups(), FISH_GROUPS)
+                    || HIDDEN_MEATS.contains(e.normalizedName())) {
+                reasons.add(e.canonicalName());
+            }
+        }
+        if (!intersects(flags, Set.of("vegetarian", "vegan"))
+                || intersects(flags, Set.of("contains_meat", "contains_seafood"))) {
+            reasons.add("không có nhãn ăn chay");
+        }
     }
 
     private static void addAllergyConflicts(DietProfile profile, List<IngredientEntry> known, List<String> unknown,

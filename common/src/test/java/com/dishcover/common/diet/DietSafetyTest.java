@@ -75,6 +75,30 @@ class DietSafetyTest {
     }
 
     @Test
+    void vegetarianNeedsFlagAndNoAnimalIngredient() {
+        for (String diet : List.of("Chay", "Ăn chay")) {
+            List<Preference> prefs = List.of(pref("DIET", diet));
+            assertEquals(List.of(), conflicts(prefs, List.of("trung ga"), List.of("vegetarian")));
+            assertEquals(List.of(), conflicts(prefs, List.of("rong bien"), List.of("vegan")));
+            assertEquals(List.of("không có nhãn ăn chay"), conflicts(prefs, List.of("ca chua"), null));
+            assertEquals(List.of("không có nhãn ăn chay"),
+                    conflicts(prefs, List.of("ca chua"), List.of("vegetarian", "contains_meat")));
+            for (String animal : List.of("thit bo", "tom", "nuoc mam", "nuoc dung ga", "nuoc dung heo", "pate")) {
+                assertEquals(1, conflicts(prefs, List.of(animal), List.of("vegetarian")).size(), animal);
+            }
+        }
+        assertEquals(List.of("Nước dùng gà"),
+                conflicts(List.of(pref("DIET", "Chay")), List.of("nuoc dung ga"), List.of("vegetarian")));
+    }
+
+    @Test
+    void fishSauceExceptionDoesNotApplyToVegetarians() {
+        assertEquals(List.of("Nước mắm"), conflicts(
+                List.of(pref("DIET", "Chay"), pref("ALLERGY_EXCEPTION", "nước mắm, dầu hào")),
+                List.of("nuoc mam"), List.of("vegetarian")));
+    }
+
+    @Test
     void recipeFlagCountsOnlyWhenNoIngredientExplainsIt() {
         assertEquals(List.of("nhãn công thức báo có sữa"),
                 conflicts(allergy("Sữa"), List.of("ca chua"), List.of("contains_dairy")));
