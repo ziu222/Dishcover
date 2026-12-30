@@ -14,6 +14,8 @@ import java.util.List;
  * @param nutrition calo/macro mỗi khẩu phần, null nếu Recipe Service cũ chưa có field này
  * @param tags nhãn tự do của công thức (VD "high protein", "vegetarian"), dùng bởi TagPreferenceRule;
  *             có thể null/rỗng nếu công thức không có tag nào
+ * @param dietaryFlags nhãn chay và chất gây dị ứng (VD "vegetarian", "contains_dairy"); null nếu
+ *                     Recipe Service cũ chưa có field này hoặc công thức chưa được gắn nhãn
  */
 public record RecipeDetailDto(
         String id,
@@ -22,7 +24,8 @@ public record RecipeDetailDto(
         String imageUrl,
         List<RecipeIngredientDto> ingredients,
         NutritionDto nutrition,
-        List<String> tags
+        List<String> tags,
+        List<String> dietaryFlags
 ) {
     /**
      * Map subset của {@code recipe/dto/RecipeDtos.NutritionResponse} — chỉ lấy field calo cần dùng
