@@ -250,7 +250,7 @@ public class RecipeService {
             return null;
         }
         List<NutritionIngredientLine> lines = ingredients.stream()
-                .map(i -> new NutritionIngredientLine(i.getNormalizedName(), i.getAmount(), i.getUnit()))
+                .map(i -> new NutritionIngredientLine(i.normalizedName(), i.amount(), i.unit()))
                 .toList();
         return nutritionCalculator.calculate(lines, servings);
     }
@@ -263,7 +263,7 @@ public class RecipeService {
     private List<RecipeIngredientResponse> toIngredients(Recipe r) {
         return r.getIngredients().stream()
                 .map(i -> new RecipeIngredientResponse(
-                        i.getName(), i.getNormalizedName(), i.getAmount(), i.getUnit(), i.isEssential(), i.getWeight()))
+                        i.name(), i.normalizedName(), i.amount(), i.unit(), i.essential(), i.weight()))
                 .toList();
     }
 
@@ -276,7 +276,7 @@ public class RecipeService {
 
     private RecipeDetailResponse toDetail(Recipe r) {
         List<RecipeStepResponse> steps = r.getSteps().stream()
-                .map(s -> new RecipeStepResponse(s.getOrder(), s.getTitle(), s.getContent(), s.getDurationMinutes()))
+                .map(s -> new RecipeStepResponse(s.order(), s.title(), s.content(), s.durationMinutes()))
                 .toList();
         return new RecipeDetailResponse(r.getId(), r.getName(), r.getSlug(), r.getCookTimeMinutes(),
                 r.getDifficulty(), r.getTags(), r.getDietaryFlags(), toIngredients(r), steps,

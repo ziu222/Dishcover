@@ -62,11 +62,11 @@ public class RecipeIndexer {
      */
     private String buildContent(Recipe recipe) {
         String ingredients = recipe.getIngredients().stream()
-                .map(RecipeIngredient::getName)
+                .map(RecipeIngredient::name)
                 .collect(Collectors.joining(", "));
         String tags = String.join(", ", recipe.getTags());
         String steps = recipe.getSteps().stream()
-                .map(RecipeStep::getContent)
+                .map(RecipeStep::content)
                 .collect(Collectors.joining(" "));
         return "%s. Nguyên liệu: %s. Thời gian nấu: %d phút. Loại: %s. Cách làm: %s"
                 .formatted(recipe.getName(), ingredients, recipe.getCookTimeMinutes(), tags, steps);
