@@ -23,7 +23,9 @@ class RagRecipeClientTest {
             """;
     private static final String DETAIL = """
             {"id": "au_tiramisu", "name": "Tiramisu", "slug": "tiramisu",
-             "ingredients": [{"name": "Bánh quy"}, {"name": "Cà phê"}]}
+             "dietaryFlags": ["vegetarian"],
+             "ingredients": [{"name": "Bánh quy bơ", "normalizedName": "banh quy"},
+                             {"name": "Cà phê", "normalizedName": "ca phe"}]}
             """;
 
     private RagRecipeClient buildClientReturning(MockRestServiceServer[] serverOut) {
@@ -46,6 +48,9 @@ class RagRecipeClientTest {
 
         assertEquals(1, result.size());
         assertEquals("au_tiramisu", result.get(0).id());
+        // Lọc an toàn dựa vào hai field này
+        assertEquals("banh quy", result.get(0).ingredients().get(0).normalizedName());
+        assertEquals(List.of("vegetarian"), result.get(0).dietaryFlags());
     }
 
     @Test
