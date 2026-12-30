@@ -101,7 +101,7 @@ function useData(demo: boolean) {
   const goal = useRemote<CalorieGoal | undefined>(demo, undefined, () =>
     api(profile + '/calorie-goal'),
   )
-  const menu = useRemote<RecipeDetail[]>(demo, demo ? samples : [], async () => {
+  const base = useRemote<RecipeDetail[]>(demo, demo ? samples : [], async () => {
     const result = await Promise.all(
       samples.map(async (r) => {
         try {
@@ -114,6 +114,13 @@ function useData(demo: boolean) {
     )
     return result.filter((r): r is RecipeDetail => !!r && slugs.includes(r.slug))
   })
+  const menu = {
+    ...base,
+    value: [
+      ...base.value,
+      ...(book.extra ?? []).filter((x) => !base.value.some((r) => r.id === x.id)),
+    ],
+  }
   const stock = demo ? book.stock : pantry.value
   const prefs = demo ? book.prefs : preferences.value
   function patch(fields: Partial<Notebook>) {
@@ -265,14 +272,15 @@ export function useSuggestions() {
   const matches = useRemote<RecipeMatch[]>(!restricted, [], () =>
     api('/matching-service/matching/suggestions', { params: { topN: 20 } }),
   )
-  const candidates = menu.value.filter((r) =>
+  const cleared = (r: RecipeDetail) =>
     demo
       ? !conflicts(r, prefs).length
-      : !restricted || matches.value.some((m) => m.recipeId === r.id),
-  )
+      : !restricted || matches.value.some((m) => m.recipeId === r.id)
+  const candidates = menu.value.filter(cleared)
   return {
     ...matches,
     candidates,
+    cleared,
     loading: restricted && matches.loading,
     error: restricted && matches.error,
   }

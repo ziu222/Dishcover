@@ -18,6 +18,8 @@ export type ListItem = Line & { days: string[]; manual?: boolean; before?: Food;
 export type Notebook = {
   stock: Stock
   meals: Record<string, Meal>
+  // Món thêm từ Tìm món, ngoài thực đơn gợi ý. Giữ cả công thức để mở lại không phải tải.
+  extra?: RecipeDetail[]
   list: ListItem[]
   prefs: DietaryPreference[]
   calories?: number
@@ -263,8 +265,31 @@ export function mergeList(old: ListItem[], lines: Line[], date: string) {
       found.review &&= line.review
       found.low = line.low
       found.sources = [...new Set([...found.sources, ...line.sources])]
-      found.days.push(date)
+      found.days = [...new Set([...found.days, date])]
     } else list.push({ ...line, days: [date] })
   }
   return list
+}
+// Bữa đã có thì thêm vào, chưa có thì mở bữa mới. Danh sách đi chợ đang có của ngày đó giữ nguyên.
+export function addToMeal(
+  book: Notebook,
+  r: RecipeDetail,
+  date: string,
+  stock: Stock,
+  people: number,
+): Partial<Notebook> {
+  const meal = book.meals[date] ?? { ids: [], people }
+  const meals = { ...book.meals, [date]: { ...meal, ids: [...new Set([...meal.ids, r.id])] } }
+  const used = Object.keys(meals).flatMap((d) => (d >= day() ? meals[d].ids : []))
+  return {
+    meals,
+    extra: [...(book.extra ?? []).filter((x) => x.id !== r.id), r].filter((x) =>
+      used.includes(x.id),
+    ),
+    list: mergeList(
+      book.list,
+      [...book.list.filter((l) => l.days.includes(date)), ...needs([r], stock, meal.people)],
+      date,
+    ),
+  }
 }
