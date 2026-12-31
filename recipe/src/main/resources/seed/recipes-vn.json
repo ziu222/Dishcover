@@ -42521,5 +42521,5446 @@
     "nutrition_status": "not_calculated",
     "catalog_version": "vn-300-v1",
     "created_at": "2026-12-31T03:37:57.867Z"
+  },
+  {
+    "_id": "vn_bap_nuong_mo_hanh",
+    "name": "Bắp nướng mỡ hành",
+    "slug": "bap-nuong-mo-hanh",
+    "cook_time_minutes": 54,
+    "prep_time_minutes": 25,
+    "cooking_time_minutes": 29,
+    "servings": 4,
+    "difficulty": "MEDIUM",
+    "tags": [
+      "món nướng",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "ing_bap",
+        "name": "Bắp",
+        "normalized_name": "bap",
+        "amount": 4,
+        "unit": "trái",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_hanh_la",
+        "name": "Hành lá",
+        "normalized_name": "hanh la",
+        "amount": 60,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 50,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 12,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1500,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Làm sạch và ngâm",
+        "content": "Bóc vỏ, nhặt hết râu bắp, rửa sạch. Ngâm bắp trong 1500 ml nước pha 10 g muối khoảng 15 phút, vớt ra và để ráo. Lửa/nhiệt: không dùng bếp.",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp"
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị hành",
+        "content": "Rửa hành lá, để thật ráo, thái khoanh 3 mm. Để riêng đầu trắng cho món khác; dùng phần lá xanh làm mỡ hành. Lửa/nhiệt: không dùng bếp.",
+        "duration_minutes": 5,
+        "heat": "Không dùng bếp"
+      },
+      {
+        "order": 3,
+        "title": "Làm mỡ hành",
+        "content": "Đun 50 ml dầu trong chảo nhỏ. Thả một mẩu hành, thấy sủi nhẹ thì thêm hành còn lại và 2 g muối. Đảo 15–20 giây đến mềm thơm rồi tắt. Lửa/nhiệt: vừa.",
+        "duration_minutes": 2,
+        "heat": "Vừa"
+      },
+      {
+        "order": 4,
+        "title": "Nướng bắp",
+        "content": "Làm nóng chảo nướng 2 phút, xếp bắp một lớp. Nướng khoảng 20 phút, trở mỗi 3–4 phút, quét ít dầu lấy từ bát mỡ hành khi trở. Lửa/nhiệt: vừa.",
+        "duration_minutes": 22,
+        "heat": "Vừa"
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra hạt",
+        "content": "Dùng đầu dao lấy thử một hạt ở phần giữa: hạt phải mềm, mọng, không còn sượng bột. Nếu chưa chín, tiếp tục nướng, hạ nhiệt khi mặt ngoài sẫm nhanh. Lửa/nhiệt: nhỏ vừa.",
+        "duration_minutes": 3,
+        "heat": "Nhỏ vừa"
+      },
+      {
+        "order": 6,
+        "title": "Phủ hành và dọn",
+        "content": "Quét cả hành và dầu còn lại lên bắp nóng. Đợi khoảng 30 giây cho thơm rồi dọn ngay. Chỉ để vệt nướng vàng, không ăn phần hạt cháy đen. Lửa/nhiệt: tắt bếp.",
+        "duration_minutes": 2,
+        "heat": "Tắt bếp"
+      }
+    ],
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "sources": [
+      {
+        "title": "Delightful Plate: Bắp nướng mỡ hành",
+        "url": "https://delightfulplate.com/vietnamese-grilled-corn-with-scallion-oil/",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Biên soạn lại và chuẩn hóa cho 4 người. Bắp tính theo trái nguyên lõi; đây là bắp nướng nguyên trái, khác món bắp xào tôm khô đã có.",
+    "catalog_version": "vn-extension-10-v1",
+    "created_at": "2026-12-31T03:08:21.687Z"
+  },
+  {
+    "_id": "vn_hau_nuong_mo_hanh",
+    "name": "Hàu nướng mỡ hành",
+    "slug": "hau-nuong-mo-hanh",
+    "cook_time_minutes": 39,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 24,
+    "servings": 4,
+    "difficulty": "MEDIUM",
+    "tags": [
+      "món nướng",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood",
+      "contains_peanut"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "ing_hau",
+        "name": "Hàu",
+        "normalized_name": "hau",
+        "amount": 12,
+        "unit": "con",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_hanh_la",
+        "name": "Hành lá",
+        "normalized_name": "hanh la",
+        "amount": 50,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_phong",
+        "name": "Đậu phộng",
+        "normalized_name": "dau phong",
+        "amount": 50,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 45,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 1,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Chọn và làm sạch",
+        "content": "Dùng hàu sống còn tươi, bỏ con vỡ hoặc có mùi lạ. Chà sạch vỏ dưới nước chảy. Nhờ nơi bán tách sẵn một mảnh vỏ nếu chưa quen dùng dao tách hàu. Lửa/nhiệt: không dùng bếp.",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp"
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị khay",
+        "content": "Làm nóng lò. Kiểm tra hàu đã tách không lẫn mảnh vỏ, giữ thịt trong vỏ sâu. Xếp vào khay có giá đỡ để hàu nằm ngang, không đổ nước ra ngoài. Lửa/nhiệt: lò 220°C.",
+        "duration_minutes": 8,
+        "heat": "Lò 220°C"
+      },
+      {
+        "order": 3,
+        "title": "Làm mỡ hành",
+        "content": "Rửa ráo hành, cắt nhỏ. Đun dầu, cho hành và muối vào đảo 15–20 giây đến mềm thơm, nhấc khỏi bếp ngay, tránh làm hành chuyển nâu. Lửa/nhiệt: vừa.",
+        "duration_minutes": 3,
+        "heat": "Vừa"
+      },
+      {
+        "order": 4,
+        "title": "Nướng lượt đầu",
+        "content": "Đặt khay giữa lò, nướng 4–5 phút để thịt hàu nóng và bắt đầu săn. Đeo găng khi kéo khay, tránh nước hàu nóng tràn. Lửa/nhiệt: lò 220°C.",
+        "duration_minutes": 5,
+        "heat": "Lò 220°C"
+      },
+      {
+        "order": 5,
+        "title": "Thêm hành và nướng chín",
+        "content": "Chia mỡ hành lên 12 con, nướng tiếp đến thịt đục, mép co và nước sôi rõ trong vỏ. Hàu lớn cần lâu hơn; không dừng khi lõi còn trong. Lửa/nhiệt: lò 220°C.",
+        "duration_minutes": 6,
+        "heat": "Lò 220°C"
+      },
+      {
+        "order": 6,
+        "title": "Dọn món",
+        "content": "Rắc đậu phộng đã rang chín, giã dập. Dọn nóng ngay; hàu chín mọng, không khô quắt. Không dùng đồ đã chạm hàu sống để gắp hàu chín. Lửa/nhiệt: tắt lò.",
+        "duration_minutes": 2,
+        "heat": "Tắt lò"
+      }
+    ],
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "sources": [
+      {
+        "title": "Delightful Plate: Hàu nướng mỡ hành",
+        "url": "https://delightfulplate.com/grilled-oysters-scallions-fried-shallots/",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Biên soạn lại và chuẩn hóa cho 4 người. Thời gian được chuẩn hóa cho lò gia đình thay chảo nướng có nắp của nguồn; dùng hàu tách nửa vỏ.",
+    "catalog_version": "vn-extension-10-v1",
+    "created_at": "2026-12-31T03:08:21.692Z"
+  },
+  {
+    "_id": "vn_che_dau_xanh_danh",
+    "name": "Chè đậu xanh đánh",
+    "slug": "che-dau-xanh-danh",
+    "cook_time_minutes": 186,
+    "prep_time_minutes": 130,
+    "cooking_time_minutes": 56,
+    "servings": 4,
+    "difficulty": "MEDIUM",
+    "tags": [
+      "món chè",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "ingredients": [
+      {
+        "ingredient_id": "ing_dau_xanh",
+        "name": "Đậu xanh",
+        "normalized_name": "dau xanh",
+        "amount": 250,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_gao_nep",
+        "name": "Gạo nếp",
+        "normalized_name": "gao nep",
+        "amount": 80,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 100,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 15,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 2200,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Vo và ngâm",
+        "content": "Dùng đậu xanh cà vỏ, nhặt hạt hỏng. Vo riêng đậu và nếp, ngâm nước mát 2 giờ rồi xả, để ráo. Lượng nước ngâm dùng đủ ngập, đổ bỏ sau ngâm. Lửa/nhiệt: không dùng bếp.",
+        "duration_minutes": 130,
+        "heat": "Không dùng bếp"
+      },
+      {
+        "order": 2,
+        "title": "Nấu mềm",
+        "content": "Cho đậu, nếp, 1800 ml nước sạch và muối vào nồi đáy dày. Đun sôi, hớt bọt, hé nắp nấu 35–40 phút, khuấy đáy đều để không khê. Lửa/nhiệt: nhỏ.",
+        "duration_minutes": 40,
+        "heat": "Nhỏ"
+      },
+      {
+        "order": 3,
+        "title": "Đánh nhuyễn",
+        "content": "Khi hạt đậu bóp nát dễ và nếp hết lõi trắng, dùng phới đánh nhẹ cho nhuyễn. Nếu đặc quá, thêm nước nóng từng ít từ lượng nước còn lại. Lửa/nhiệt: nhỏ.",
+        "duration_minutes": 6,
+        "heat": "Nhỏ"
+      },
+      {
+        "order": 4,
+        "title": "Nêm và làm sánh",
+        "content": "Thêm 80 g đường, khuấy tan. Hòa bột năng với 40 ml nước nguội, rót từ từ vào chè sôi nhẹ, khuấy đến trong, hết mùi bột sống. Lửa/nhiệt: nhỏ vừa.",
+        "duration_minutes": 5,
+        "heat": "Nhỏ vừa"
+      },
+      {
+        "order": 5,
+        "title": "Nấu nước dừa",
+        "content": "Trong nồi nhỏ, đun nước cốt dừa với 20 g đường còn lại đến nóng và đường tan. Không để sôi cuộn lâu làm tách dầu. Lửa/nhiệt: nhỏ.",
+        "duration_minutes": 3,
+        "heat": "Nhỏ"
+      },
+      {
+        "order": 6,
+        "title": "Dọn chè",
+        "content": "Chia chè ra bát, chan nước cốt dừa. Chè nóng hơi lỏng, sẽ đặc hơn khi nguội; dùng ấm hoặc làm nguội nhanh rồi giữ lạnh. Lửa/nhiệt: tắt bếp.",
+        "duration_minutes": 2,
+        "heat": "Tắt bếp"
+      }
+    ],
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "sources": [
+      {
+        "title": "Delightful Plate: Chè đậu xanh đánh",
+        "url": "https://delightfulplate.com/pressure-cooker-vietnamese-mung-bean-pudding/",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Biên soạn lại và chuẩn hóa cho 4 người. Biên soạn cho nồi thường thay nồi áp suất của nguồn; thêm bước ngâm để giảm thời gian nấu và đánh nhuyễn.",
+    "catalog_version": "vn-extension-10-v1",
+    "created_at": "2026-12-31T03:08:21.704Z"
+  },
+  {
+    "_id": "vn_muc_nuong_sa_te",
+    "slug": "muc-nuong-sa-te",
+    "name": "Mực nướng sa tế",
+    "servings": 4,
+    "cook_time_minutes": 57,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 42,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_muc",
+        "name": "Mực",
+        "normalized_name": "muc",
+        "amount": 650,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sa_te",
+        "name": "Sa tế",
+        "normalized_name": "sa te",
+        "amount": 35,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dua_leo",
+        "name": "Dưa leo",
+        "normalized_name": "dua leo",
+        "amount": 250,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 25,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 3,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế mực",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Khứa caro nông mặt trong thân mực, thấm khô. Chuẩn bị riêng sa tế và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tẩm vị",
+        "duration_minutes": 22,
+        "heat": "Không dùng bếp",
+        "content": "Trộn phần gia vị trong danh sách, dùng từng ít để áo đều mực. Giữ lạnh trong thời gian chờ, chừa riêng phần rau rắc cuối và sốt dùng sau nấu. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Làm nóng lò",
+        "duration_minutes": 8,
+        "heat": "Lò 190°C",
+        "content": "Đặt giá ở giữa lò, quét một lớp dầu mỏng và lót khay hứng ở dưới. Xếp một lớp, tránh miếng dày che miếng mỏng. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 4,
+        "title": "Nướng đều",
+        "duration_minutes": 6,
+        "heat": "Lò 190°C",
+        "content": "Nướng mỗi mặt 3 phút đến mực đục và cuộn nhẹ. Dọn dưa leo thái lát riêng. Canh mặt có gia vị dễ cháy, giảm nhiệt nếu viền sậm nhanh. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra phần dày",
+        "duration_minutes": 3,
+        "heat": "Lò 180°C",
+        "content": "Thịt phải chín đục hoàn toàn, không còn lõi trong. Dùng kẹp sạch kiểm tra miếng lớn nhất. Nếu giữa miếng còn sống hoặc nguội, nấu thêm từng đợt ngắn và kiểm tra lại. Lửa/nhiệt: lò 180°C."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Thịt phải chín đục hoàn toàn, không còn lõi trong. Lấy ra bằng găng cách nhiệt, đợi hơi nóng dịu rồi chia bốn phần. Dùng ngay để giữ độ mọng và hương thơm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món nướng",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood",
+      "contains_peanut"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Mực nướng sa tế",
+        "url": "https://vncooking.com/cong-thuc/muc-nuong-sa-te-17",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.768Z"
+  },
+  {
+    "_id": "vn_banh_trang_tron",
+    "slug": "banh-trang-tron",
+    "name": "Bánh tráng trộn",
+    "servings": 4,
+    "cook_time_minutes": 61,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 46,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_banh_trang",
+        "name": "Bánh tráng",
+        "normalized_name": "banh trang",
+        "amount": 160,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_xoai",
+        "name": "Xoài",
+        "normalized_name": "xoai",
+        "amount": 250,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_trung_cut",
+        "name": "Trứng cút",
+        "normalized_name": "trung cut",
+        "amount": 12,
+        "unit": "quả",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_kho_bo",
+        "name": "Khô bò",
+        "normalized_name": "kho bo",
+        "amount": 100,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_rau_ram",
+        "name": "Rau răm",
+        "normalized_name": "rau ram",
+        "amount": 25,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_sa_te",
+        "name": "Sa tế",
+        "normalized_name": "sa te",
+        "amount": 12,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_giam",
+        "name": "Giấm",
+        "normalized_name": "giam",
+        "amount": 35,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 30,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_mam",
+        "name": "Nước mắm",
+        "normalized_name": "nuoc mam",
+        "amount": 30,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 50,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế bánh tráng",
+        "duration_minutes": 23,
+        "heat": "Vừa",
+        "content": "Luộc trứng cút chín 6 phút, bóc vỏ. Chuẩn bị riêng xoài và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 2,
+        "title": "Làm chín và cắt sợi",
+        "duration_minutes": 26,
+        "heat": "Vừa",
+        "content": "Xoài xanh bào sợi, bánh cắt dải 1 cm. Trộn khô bò và rau răm trước, cho bánh và trứng vào cuối để tránh bết. Dùng thớt sạch cắt phần ăn chín. Để rau ráo kỹ trên rổ, giữ riêng phần dễ dập cho lần trộn cuối. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 3,
+        "title": "Pha nước trộn",
+        "duration_minutes": 5,
+        "heat": "Không dùng bếp",
+        "content": "Hòa đường với nước uống, thêm giấm và nước mắm. Khuấy đến hết hạt đường, nếm thử trên một miếng rau để điều chỉnh độ chua. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Trộn từng lượt",
+        "duration_minutes": 4,
+        "heat": "Không dùng bếp",
+        "content": "Cho phần chắc vào tô rộng, rưới nửa sốt rồi dùng đũa nâng từ đáy lên. Thêm phần mềm và sốt còn lại từng thìa, dừng khi vừa thấm. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Gắp gỏi ra đĩa, để phần nước thừa lại trong tô. Dọn ngay để rau còn giòn và phần nhân không bị ngấm quá mặn. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món gỏi",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_egg",
+      "contains_peanut",
+      "contains_seafood",
+      "contains_meat"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Bánh tráng trộn Homemade",
+        "url": "https://vncooking.com/cong-thuc/banh-trang-tron-homemade-31",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.778Z"
+  },
+  {
+    "_id": "vn_banh_quay",
+    "slug": "banh-quay",
+    "name": "Bánh quẩy",
+    "servings": 4,
+    "cook_time_minutes": 118,
+    "prep_time_minutes": 97,
+    "cooking_time_minutes": 21,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_bot_mi",
+        "name": "Bột mì",
+        "normalized_name": "bot mi",
+        "amount": 350,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_men_no",
+        "name": "Men nở",
+        "normalized_name": "men no",
+        "amount": 5,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 5,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 210,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 700,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Chuẩn bị mẻ chiên",
+        "duration_minutes": 12,
+        "heat": "Không dùng bếp",
+        "content": "Cân riêng các nguyên liệu, chuẩn bị rổ ráo dầu, kẹp dài và nồi sâu. Thấm khô phần nguyên liệu ướt trước khi cho vào dầu. Dùng dầu vừa đủ dưới nửa chiều cao nồi. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tạo hình và áo bột",
+        "duration_minutes": 85,
+        "heat": "Không dùng bếp",
+        "content": "Nhào bột với nước ấm, men và muối. Ủ 60 phút đến nở gần gấp đôi. Cán dày 5 mm, ghép hai dải, ấn sống giữa rồi kéo dài. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Thử nhiệt dầu",
+        "duration_minutes": 6,
+        "heat": "170°C",
+        "content": "Đun dầu đến 170°C. Thả thử mẩu bột, bọt phải nổi đều và lớp ngoài lên màu từ từ. Nếu bột sẫm ngay, nhấc nồi ra bớt nóng. Lửa/nhiệt: 170°C."
+      },
+      {
+        "order": 4,
+        "title": "Chiên từng mẻ",
+        "duration_minutes": 12,
+        "heat": "Vừa",
+        "content": "Chia khoảng 3 mẻ, mỗi mẻ 4 phút tùy độ dày. Gắp sát mặt dầu, chừa khoảng trống, chờ viền se rồi trở để hai mặt lên màu đều. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Vớt lên giá, cắt thử miếng dày nhất, bên trong phải chín hoàn toàn và lớp bột hết ướt. Nếu còn sống, hạ nhiệt và chiên thêm, dọn trên đĩa thoáng. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chiên",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "contains_gluten",
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Bánh quẩy Homemade hợp vệ sinh cho cả nhà",
+        "url": "https://vncooking.com/cong-thuc/banh-quay-homemade-hop-ve-sinh-cho-ca-nha-34",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.780Z"
+  },
+  {
+    "_id": "vn_banh_tieu",
+    "slug": "banh-tieu",
+    "name": "Bánh tiêu",
+    "servings": 4,
+    "cook_time_minutes": 128,
+    "prep_time_minutes": 107,
+    "cooking_time_minutes": 21,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_bot_mi",
+        "name": "Bột mì",
+        "normalized_name": "bot mi",
+        "amount": 400,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_me",
+        "name": "Mè",
+        "normalized_name": "me",
+        "amount": 50,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_men_no",
+        "name": "Men nở",
+        "normalized_name": "men no",
+        "amount": 6,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 70,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 230,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 700,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Chuẩn bị mẻ chiên",
+        "duration_minutes": 12,
+        "heat": "Không dùng bếp",
+        "content": "Cân riêng các nguyên liệu, chuẩn bị rổ ráo dầu, kẹp dài và nồi sâu. Thấm khô phần nguyên liệu ướt trước khi cho vào dầu. Dùng dầu vừa đủ dưới nửa chiều cao nồi. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tạo hình và áo bột",
+        "duration_minutes": 95,
+        "heat": "Không dùng bếp",
+        "content": "Hòa men với nước ấm và đường, nhồi cùng bột, muối đến mịn. Ủ 75 phút cho nở gấp đôi, chia 12 viên lăn mè rồi cán mỏng 4 mm. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Thử nhiệt dầu",
+        "duration_minutes": 6,
+        "heat": "170°C",
+        "content": "Đun dầu đến 170°C. Thả thử mẩu bột, bọt phải nổi đều và lớp ngoài lên màu từ từ. Nếu bột sẫm ngay, nhấc nồi ra bớt nóng. Lửa/nhiệt: 170°C."
+      },
+      {
+        "order": 4,
+        "title": "Chiên từng mẻ",
+        "duration_minutes": 12,
+        "heat": "Vừa",
+        "content": "Chia khoảng 3 mẻ, mỗi mẻ 4 phút tùy độ dày. Gắp sát mặt dầu, chừa khoảng trống, chờ viền se rồi trở để hai mặt lên màu đều. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Vớt lên giá, cắt thử miếng dày nhất, bên trong phải chín hoàn toàn và lớp bột hết ướt. Nếu còn sống, hạ nhiệt và chiên thêm, dọn trên đĩa thoáng. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chiên",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "contains_gluten",
+      "contains_sesame",
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Cách làm bánh tiêu chiên phồng đẹp mắt",
+        "url": "https://vncooking.com/cong-thuc/cach-lam-banh-tieu-chien-phong-dep-mat-40",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.781Z"
+  },
+  {
+    "_id": "vn_do_chua_ca_rot_cu_cai",
+    "slug": "do-chua-ca-rot-cu-cai",
+    "name": "Đồ chua cà rốt củ cải",
+    "servings": 4,
+    "cook_time_minutes": 170,
+    "prep_time_minutes": 10,
+    "cooking_time_minutes": 160,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_ca_rot",
+        "name": "Cà rốt",
+        "normalized_name": "ca rot",
+        "amount": 300,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_cu_cai_trang",
+        "name": "Củ cải trắng",
+        "normalized_name": "cu cai trang",
+        "amount": 350,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_giam",
+        "name": "Giấm",
+        "normalized_name": "giam",
+        "amount": 150,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 90,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 8,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 300,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Gọt hai loại củ, thái que 4 mm để ngấm đều. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Trộn với muối, nghỉ đến que củ uốn được, xả sạch, vắt nhẹ. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 5,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Đun nước và đường đến tan, tắt bếp thêm giấm. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp",
+        "content": "Để nước giấm nguội hoàn toàn rồi rót ngập củ trong lọ sạch. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 120,
+        "heat": "Không dùng bếp",
+        "content": "Đậy và giữ ngăn mát 2 giờ. Dùng đũa sạch gắp, củ giòn có vị chua ngọt nhẹ. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Cà rốt, củ cải chua - món ăn kèm đa năng",
+        "url": "https://vncooking.com/cong-thuc/ca-rot-cu-cai-chua-mon-an-kem-da-nang-43",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.782Z"
+  },
+  {
+    "_id": "vn_mut_dua_soi",
+    "slug": "mut-dua-soi",
+    "name": "Mứt dừa sợi",
+    "servings": 4,
+    "cook_time_minutes": 245,
+    "prep_time_minutes": 20,
+    "cooking_time_minutes": 225,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_cui_dua",
+        "name": "Cùi dừa",
+        "normalized_name": "cui dua",
+        "amount": 500,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 220,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 1,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1000,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp",
+        "content": "Bào cùi dừa bánh tẻ thành dải dài đều, xả nhiều lần cho nước bớt đục. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 5,
+        "heat": "Không dùng bếp",
+        "content": "Chần trong nước sôi pha muối 2 phút rồi vớt để ráo. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 180,
+        "heat": "Không dùng bếp",
+        "content": "Trộn đường, đậy và để lạnh 3 giờ đến sợi trong và đường tan. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 30,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Sên chảo rộng lửa vừa, khi siro sệt hạ nhỏ, đảo từ đáy liên tục. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Nhấc chảo khi đường bám trắng khô, tiếp tục đảo rời sợi. Để nguội hẳn trước khi cất kín. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Mứt dừa sắc màu ngày Tết",
+        "url": "https://vncooking.com/cong-thuc/mut-dua-sac-mau-ngay-tet-44",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.783Z"
+  },
+  {
+    "_id": "vn_kho_ga_la_chanh",
+    "slug": "kho-ga-la-chanh",
+    "name": "Khô gà lá chanh",
+    "servings": 4,
+    "cook_time_minutes": 94,
+    "prep_time_minutes": 12,
+    "cooking_time_minutes": 82,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_uc_ga",
+        "name": "Ức gà",
+        "normalized_name": "uc ga",
+        "amount": 750,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sa",
+        "name": "Sả",
+        "normalized_name": "sa",
+        "amount": 50,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_la_chanh",
+        "name": "Lá chanh",
+        "normalized_name": "la chanh",
+        "amount": 15,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_ot",
+        "name": "Ớt",
+        "normalized_name": "ot",
+        "amount": 10,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_mam",
+        "name": "Nước mắm",
+        "normalized_name": "nuoc mam",
+        "amount": 35,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 35,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 20,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1200,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 12,
+        "heat": "Không dùng bếp",
+        "content": "Đập sả, cắt lá chanh thành sợi, băm ớt. Chia ức gà thành miếng cùng độ dày. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 25,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Luộc gà với sả trong nước sôi nhẹ đến tâm đạt 74°C, vớt nghỉ. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Xé thịt dọc thớ thành sợi bằng đầu đũa, bỏ gân dai. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 12,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Xào ớt với dầu, cho mắm và đường, đảo gà đến ráo rồi thêm lá chanh. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 35,
+        "heat": "Không dùng bếp",
+        "content": "Dàn mỏng, sấy 110°C, đảo mỗi 10 phút đến sợi khô tơi. Làm nguội nhanh, bảo quản lạnh. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood",
+      "contains_meat"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Khô gà lá chanh hot nhất một thời",
+        "url": "https://vncooking.com/cong-thuc/kho-ga-la-chanh-hot-nhat-mot-thoi-45",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.783Z"
+  },
+  {
+    "_id": "vn_chuoi_nep_nuong_ben_tre",
+    "slug": "chuoi-nep-nuong-ben-tre",
+    "name": "Chuối nếp nướng Bến Tre",
+    "servings": 4,
+    "cook_time_minutes": 320,
+    "prep_time_minutes": 245,
+    "cooking_time_minutes": 75,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_chuoi",
+        "name": "Chuối",
+        "normalized_name": "chuoi",
+        "amount": 600,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_gao_nep",
+        "name": "Gạo nếp",
+        "normalized_name": "gao nep",
+        "amount": 350,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 45,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 3,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 10,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1500,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 245,
+        "heat": "Không dùng bếp",
+        "content": "Ngâm nếp 4 giờ rồi xả ráo, chọn chuối sứ chín vừa. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 35,
+        "heat": "Không dùng bếp",
+        "content": "Trộn nếp với muối, hấp 25 phút, thêm 150 ml cốt dừa rồi hấp đến trong dẻo. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dàn xôi ấm thành lớp mỏng, đặt chuối bóc vỏ vào giữa và cuốn kín, miết chặt mép. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp",
+        "content": "Áp chảo nướng lửa vừa, lăn thường xuyên đến vỏ nếp vàng giòn và chuối mềm nóng. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 5,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Nấu cốt dừa còn lại cùng đường, thêm bột hòa 30 ml nước nguội. Khuấy đến sánh, chan lên chuối cắt khoanh. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chuối nướng Bến Tre",
+        "url": "https://vncooking.com/cong-thuc/chuoi-nuong-ben-tre-47",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.784Z"
+  },
+  {
+    "_id": "vn_khoai_mo_chien_gion",
+    "slug": "khoai-mo-chien-gion",
+    "name": "Khoai mỡ chiên giòn",
+    "servings": 4,
+    "cook_time_minutes": 89,
+    "prep_time_minutes": 62,
+    "cooking_time_minutes": 27,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_khoai_mo",
+        "name": "Khoai mỡ",
+        "normalized_name": "khoai mo",
+        "amount": 500,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 100,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_bot_nep",
+        "name": "Bột nếp",
+        "normalized_name": "bot nep",
+        "amount": 60,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 45,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_sua_dac",
+        "name": "Sữa đặc",
+        "normalized_name": "sua dac",
+        "amount": 40,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 500,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Chuẩn bị mẻ chiên",
+        "duration_minutes": 12,
+        "heat": "Không dùng bếp",
+        "content": "Cân riêng các nguyên liệu, chuẩn bị rổ ráo dầu, kẹp dài và nồi sâu. Thấm khô phần nguyên liệu ướt trước khi cho vào dầu. Dùng dầu vừa đủ dưới nửa chiều cao nồi. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tạo hình và áo bột",
+        "duration_minutes": 50,
+        "heat": "Không dùng bếp",
+        "content": "Hấp khoai cắt lát 20 phút đến mềm, nghiền nóng. Trộn với hai loại bột, sữa và đường, nghỉ 20 phút rồi nặn thanh dày 1,5 cm. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Thử nhiệt dầu",
+        "duration_minutes": 6,
+        "heat": "165°C",
+        "content": "Đun dầu đến 165°C. Thả thử mẩu bột, bọt phải nổi đều và lớp ngoài lên màu từ từ. Nếu bột sẫm ngay, nhấc nồi ra bớt nóng. Lửa/nhiệt: 165°C."
+      },
+      {
+        "order": 4,
+        "title": "Chiên từng mẻ",
+        "duration_minutes": 18,
+        "heat": "Vừa",
+        "content": "Chia khoảng 3 mẻ, mỗi mẻ 6 phút tùy độ dày. Gắp sát mặt dầu, chừa khoảng trống, chờ viền se rồi trở để hai mặt lên màu đều. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Vớt lên giá, cắt thử miếng dày nhất, bên trong phải chín hoàn toàn và lớp bột hết ướt. Nếu còn sống, hạ nhiệt và chiên thêm, dọn trên đĩa thoáng. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chiên",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_dairy",
+      "vegetarian"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Khoai mỡ chiên giòn dai tại nhà",
+        "url": "https://vncooking.com/cong-thuc/khoai-mo-chien-gion-dai-tai-nha-58",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.785Z"
+  },
+  {
+    "_id": "vn_trung_cut_lon_xao_me",
+    "slug": "trung-cut-lon-xao-me",
+    "name": "Trứng cút lộn xào me",
+    "servings": 4,
+    "cook_time_minutes": 58,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 43,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_trung_cut_lon",
+        "name": "Trứng cút lộn",
+        "normalized_name": "trung cut lon",
+        "amount": 24,
+        "unit": "quả",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_me_chua",
+        "name": "Me chua",
+        "normalized_name": "me chua",
+        "amount": 40,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_rau_ram",
+        "name": "Rau răm",
+        "normalized_name": "rau ram",
+        "amount": 20,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_phong",
+        "name": "Đậu phộng",
+        "normalized_name": "dau phong",
+        "amount": 30,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 200,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_hanh_tim",
+        "name": "Hành tím",
+        "normalized_name": "hanh tim",
+        "amount": 25,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 20,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_mam",
+        "name": "Nước mắm",
+        "normalized_name": "nuoc mam",
+        "amount": 25,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 15,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_tieu",
+        "name": "Tiêu",
+        "normalized_name": "tieu",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế trứng cút lộn",
+        "duration_minutes": 35,
+        "heat": "Vừa",
+        "content": "Luộc trứng chín kỹ theo hướng dẫn nơi bán, bóc nhẹ. Chuẩn bị riêng me chua và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 2,
+        "title": "Pha nước kho",
+        "duration_minutes": 4,
+        "heat": "Không dùng bếp",
+        "content": "Hòa đường với nước mắm và tiêu, giữ riêng để nêm dần. Băm hành tím. Chia nước ra để điều chỉnh, món có nước dừa dùng nước dừa trước. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Làm săn mặt",
+        "duration_minutes": 7,
+        "heat": "Vừa",
+        "content": "Làm nóng dầu, phi hành tím đến vàng nhạt. Xếp trứng cút lộn thành lớp vừa phải, trở nhẹ khi mặt dưới se lại. Với đậu hoặc cá dễ vỡ, dùng xẻng rộng đỡ từng miếng. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 4,
+        "title": "Kho thấm",
+        "duration_minutes": 5,
+        "heat": "Nhỏ",
+        "content": "Dầm me lọc lấy nước, rim trứng trong sốt me 5 phút, rắc rau răm và đậu phộng rang. Cho nước kho vào, châm nước từng ít cho xâm xấp đáy. Đun sôi rồi hạ lửa, hé nắp và kiểm tra giữa chừng, châm thêm nếu sốt cạn sớm. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Cô nước",
+        "duration_minutes": 4,
+        "heat": "Nhỏ vừa",
+        "content": "Mở nắp khi nguyên liệu đã mềm chín, nghiêng nồi và dùng thìa rưới đều. Hạ lửa khi sốt nổi bọt chậm và bắt đầu bám vào lưng thìa. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Để nghỉ 2 phút cho sốt ổn định. Gắp ra đĩa, chan sốt vừa đủ, kiểm tra xương nhỏ với món cá trước khi chia. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món kho",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_egg",
+      "contains_peanut",
+      "contains_seafood"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Cút lộn xào me chua ngọt",
+        "url": "https://vncooking.com/cong-thuc/cut-lon-xao-me-chua-ngot-63",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.787Z"
+  },
+  {
+    "_id": "vn_oc_gao_xao_sa_ot",
+    "slug": "oc-gao-xao-sa-ot",
+    "name": "Ốc gạo xào sả ớt",
+    "servings": 4,
+    "cook_time_minutes": 36,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 21,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_oc_gao",
+        "name": "Ốc gạo",
+        "normalized_name": "oc gao",
+        "amount": 400,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sa",
+        "name": "Sả",
+        "normalized_name": "sa",
+        "amount": 50,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_ot",
+        "name": "Ớt",
+        "normalized_name": "ot",
+        "amount": 8,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_giam",
+        "name": "Giấm",
+        "normalized_name": "giam",
+        "amount": 15,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 30,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_tuong",
+        "name": "Nước tương",
+        "normalized_name": "nuoc tuong",
+        "amount": 18,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 4,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 50,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_toi",
+        "name": "Tỏi",
+        "normalized_name": "toi",
+        "amount": 12,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế ốc gạo",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dùng thịt ốc gạo đã luộc chín, loại mảnh vỏ. Chuẩn bị riêng sả và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Pha sốt và chuẩn bị chảo",
+        "duration_minutes": 4,
+        "heat": "Không dùng bếp",
+        "content": "Hòa nước tương với đường và nước, để riêng. Băm tỏi. Cắt nguyên liệu thành miếng có độ dày gần nhau, giữ phần dễ chín riêng để cho sau. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Xào ốc gạo",
+        "duration_minutes": 5,
+        "heat": "Vừa lớn",
+        "content": "Làm nóng nửa dầu, trải ốc gạo thành một lớp. Đảo đến chín đều, gắp sang đĩa sạch. Lửa/nhiệt: vừa lớn."
+      },
+      {
+        "order": 4,
+        "title": "Xào sả",
+        "duration_minutes": 6,
+        "heat": "Vừa lớn",
+        "content": "Dùng dầu còn lại phi tỏi khoảng 20 giây đến thơm. Xào sả băm và ớt, rưới giấm cuối để vị cay dịu hơn. Giảm nhiệt nếu đáy chảo bắt đầu khô và gia vị sẫm nhanh. Lửa/nhiệt: vừa lớn."
+      },
+      {
+        "order": 5,
+        "title": "Áo sốt",
+        "duration_minutes": 3,
+        "heat": "Vừa",
+        "content": "Cho phần đã xào trở lại. Rưới từng ít sốt quanh chảo, đảo từ dưới lên cho nguyên liệu nóng kỹ và thấm đều. Dừng thêm sốt khi vừa vị. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Dàn ra đĩa rộng để hơi nóng thoát nhanh. Kiểm tra phần dày nhất chín tới, mặt bóng nhẹ, dưới đĩa chỉ còn ít sốt. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món xào",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood",
+      "contains_soy",
+      "contains_gluten"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Ốc gạo xào sả ớt vị miền Trung",
+        "url": "https://vncooking.com/cong-thuc/oc-gao-xao-sa-ot-vi-mien-trung-79",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.795Z"
+  },
+  {
+    "_id": "vn_oc_buou_hap_sa",
+    "slug": "oc-buou-hap-sa",
+    "name": "Ốc bươu hấp sả",
+    "servings": 4,
+    "cook_time_minutes": 49,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 34,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_oc_buou",
+        "name": "Ốc bươu",
+        "normalized_name": "oc buou",
+        "amount": 600,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sa",
+        "name": "Sả",
+        "normalized_name": "sa",
+        "amount": 100,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_la_chanh",
+        "name": "Lá chanh",
+        "normalized_name": "la chanh",
+        "amount": 8,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_ot",
+        "name": "Ớt",
+        "normalized_name": "ot",
+        "amount": 10,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1500,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 3,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_tieu",
+        "name": "Tiêu",
+        "normalized_name": "tieu",
+        "amount": 1,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế ốc bươu",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dùng thịt ốc bươu đã làm sạch và luộc chín kỹ. Chuẩn bị riêng sả và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tẩm vị",
+        "duration_minutes": 8,
+        "heat": "Không dùng bếp",
+        "content": "Trộn phần gia vị trong danh sách, dùng từng ít để áo đều ốc bươu. Giữ lạnh trong thời gian chờ, chừa riêng phần rau rắc cuối và sốt dùng sau nấu. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Chuẩn bị xửng",
+        "duration_minutes": 8,
+        "heat": "Lớn",
+        "content": "Đổ nước vào đáy xửng, giữ dưới vỉ. Đun đến hơi lên đều, đặt đĩa chịu nhiệt vào giữa, chừa đường cho hơi đi vòng quanh. Lửa/nhiệt: lớn."
+      },
+      {
+        "order": 4,
+        "title": "Hấp kín",
+        "duration_minutes": 12,
+        "heat": "Vừa lớn",
+        "content": "Hấp trên sả đập dập 10 phút, thêm lá chanh và ớt thái sợi 2 phút cuối. Tính thời gian từ khi hơi lên lại, giữ nước sôi đều. Lửa/nhiệt: vừa lớn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra phần dày",
+        "duration_minutes": 3,
+        "heat": "Vừa",
+        "content": "Dùng kẹp sạch kiểm tra miếng lớn nhất. Nếu giữa miếng còn sống hoặc nguội, nấu thêm từng đợt ngắn và kiểm tra lại. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Lấy ra bằng găng cách nhiệt, đợi hơi nóng dịu rồi chia bốn phần. Dùng ngay để giữ độ mọng và hương thơm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món hấp",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Ốc bươu hấp sả ngon nhất",
+        "url": "https://vncooking.com/cong-thuc/oc-buou-hap-sa-ngon-nhat-80",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.795Z"
+  },
+  {
+    "_id": "vn_oc_len_xao_dua",
+    "slug": "oc-len-xao-dua",
+    "name": "Ốc len xào dừa",
+    "servings": 4,
+    "cook_time_minutes": 43,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 28,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_oc_len",
+        "name": "Ốc len",
+        "normalized_name": "oc len",
+        "amount": 600,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_sa",
+        "name": "Sả",
+        "normalized_name": "sa",
+        "amount": 40,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_rau_ram",
+        "name": "Rau răm",
+        "normalized_name": "rau ram",
+        "amount": 25,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 200,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_hanh_tim",
+        "name": "Hành tím",
+        "normalized_name": "hanh tim",
+        "amount": 25,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 20,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_mam",
+        "name": "Nước mắm",
+        "normalized_name": "nuoc mam",
+        "amount": 25,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 15,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_tieu",
+        "name": "Tiêu",
+        "normalized_name": "tieu",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế ốc len",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dùng ốc len đã sơ chế luộc chín. Chuẩn bị riêng nước cốt dừa và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Pha nước kho",
+        "duration_minutes": 4,
+        "heat": "Không dùng bếp",
+        "content": "Hòa đường với nước mắm và tiêu, giữ riêng để nêm dần. Băm hành tím. Chia nước ra để điều chỉnh, món có nước dừa dùng nước dừa trước. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Làm săn mặt",
+        "duration_minutes": 7,
+        "heat": "Vừa",
+        "content": "Làm nóng dầu, phi hành tím đến vàng nhạt. Xếp ốc len thành lớp vừa phải, trở nhẹ khi mặt dưới se lại. Với đậu hoặc cá dễ vỡ, dùng xẻng rộng đỡ từng miếng. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 4,
+        "title": "Kho thấm",
+        "duration_minutes": 10,
+        "heat": "Nhỏ",
+        "content": "Phi sả, cho ốc và cốt dừa vào rim nhẹ 10 phút, đảo liên tục tránh tách dầu. Thêm rau răm khi tắt bếp. Cho nước kho vào, châm nước từng ít cho xâm xấp đáy. Đun sôi rồi hạ lửa, hé nắp và kiểm tra giữa chừng, châm thêm nếu sốt cạn sớm. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Cô nước",
+        "duration_minutes": 4,
+        "heat": "Nhỏ vừa",
+        "content": "Mở nắp khi nguyên liệu đã mềm chín, nghiêng nồi và dùng thìa rưới đều. Hạ lửa khi sốt nổi bọt chậm và bắt đầu bám vào lưng thìa. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Để nghỉ 2 phút cho sốt ổn định. Gắp ra đĩa, chan sốt vừa đủ, kiểm tra xương nhỏ với món cá trước khi chia. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món kho",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Ốc len xào dừa",
+        "url": "https://vncooking.com/cong-thuc/oc-len-xao-dua-81",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.796Z"
+  },
+  {
+    "_id": "vn_so_long_nuong_mo_hanh",
+    "slug": "so-long-nuong-mo-hanh",
+    "name": "Sò lông nướng mỡ hành",
+    "servings": 4,
+    "cook_time_minutes": 42,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 27,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_so",
+        "name": "Sò lông",
+        "normalized_name": "so",
+        "amount": 1000,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_hanh_la",
+        "name": "Hành lá",
+        "normalized_name": "hanh la",
+        "amount": 80,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_phong",
+        "name": "Đậu phộng",
+        "normalized_name": "dau phong",
+        "amount": 50,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 25,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 3,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế sò lông",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dùng sò đã hấp chín, bỏ con không mở. Chuẩn bị riêng hành lá và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tẩm vị",
+        "duration_minutes": 8,
+        "heat": "Không dùng bếp",
+        "content": "Trộn phần gia vị trong danh sách, dùng từng ít để áo đều sò lông. Giữ lạnh trong thời gian chờ, chừa riêng phần rau rắc cuối và sốt dùng sau nấu. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Làm nóng lò",
+        "duration_minutes": 8,
+        "heat": "Lò 190°C",
+        "content": "Đặt giá ở giữa lò, quét một lớp dầu mỏng và lót khay hứng ở dưới. Xếp một lớp, tránh miếng dày che miếng mỏng. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 4,
+        "title": "Nướng đều",
+        "duration_minutes": 5,
+        "heat": "Lò 190°C",
+        "content": "Xếp nửa vỏ, rưới dầu hành rồi nướng 5 phút cho sôi nóng. Rắc đậu phộng rang giã dập. Canh mặt có gia vị dễ cháy, giảm nhiệt nếu viền sậm nhanh. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra phần dày",
+        "duration_minutes": 3,
+        "heat": "Lò 180°C",
+        "content": "Dùng kẹp sạch kiểm tra miếng lớn nhất. Nếu giữa miếng còn sống hoặc nguội, nấu thêm từng đợt ngắn và kiểm tra lại. Lửa/nhiệt: lò 180°C."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Lấy ra bằng găng cách nhiệt, đợi hơi nóng dịu rồi chia bốn phần. Dùng ngay để giữ độ mọng và hương thơm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món nướng",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood",
+      "contains_peanut"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Sò lông nướng mỡ hành đậu phộng",
+        "url": "https://vncooking.com/cong-thuc/so-long-nuoc-mo-hanh-dau-phong-83",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.796Z"
+  },
+  {
+    "_id": "vn_oc_mo_xao_toi",
+    "slug": "oc-mo-xao-toi",
+    "name": "Ốc mỡ xào tỏi",
+    "servings": 4,
+    "cook_time_minutes": 36,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 21,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_oc_mo",
+        "name": "Ốc mỡ",
+        "normalized_name": "oc mo",
+        "amount": 450,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_toi",
+        "name": "Tỏi",
+        "normalized_name": "toi",
+        "amount": 50,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_rau_ram",
+        "name": "Rau răm",
+        "normalized_name": "rau ram",
+        "amount": 30,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_ot",
+        "name": "Ớt",
+        "normalized_name": "ot",
+        "amount": 8,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 30,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_tuong",
+        "name": "Nước tương",
+        "normalized_name": "nuoc tuong",
+        "amount": 18,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 4,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 50,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế ốc mỡ",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dùng thịt ốc mỡ luộc chín, nhặt vụn vỏ. Chuẩn bị riêng tỏi và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Pha sốt và chuẩn bị chảo",
+        "duration_minutes": 4,
+        "heat": "Không dùng bếp",
+        "content": "Hòa nước tương với đường và nước, để riêng. Băm tỏi. Cắt nguyên liệu thành miếng có độ dày gần nhau, giữ phần dễ chín riêng để cho sau. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Xào ốc mỡ",
+        "duration_minutes": 5,
+        "heat": "Vừa lớn",
+        "content": "Làm nóng nửa dầu, trải ốc mỡ thành một lớp. Đảo đến chín đều, gắp sang đĩa sạch. Lửa/nhiệt: vừa lớn."
+      },
+      {
+        "order": 4,
+        "title": "Xào tỏi",
+        "duration_minutes": 6,
+        "heat": "Vừa lớn",
+        "content": "Dùng dầu còn lại phi tỏi khoảng 20 giây đến thơm. Phi tỏi vàng nhạt, vớt nửa làm topping. Đảo ốc cùng ớt rồi thêm rau răm khi tắt. Giảm nhiệt nếu đáy chảo bắt đầu khô và gia vị sẫm nhanh. Lửa/nhiệt: vừa lớn."
+      },
+      {
+        "order": 5,
+        "title": "Áo sốt",
+        "duration_minutes": 3,
+        "heat": "Vừa",
+        "content": "Cho phần đã xào trở lại. Rưới từng ít sốt quanh chảo, đảo từ dưới lên cho nguyên liệu nóng kỹ và thấm đều. Dừng thêm sốt khi vừa vị. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Dàn ra đĩa rộng để hơi nóng thoát nhanh. Kiểm tra phần dày nhất chín tới, mặt bóng nhẹ, dưới đĩa chỉ còn ít sốt. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món xào",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood",
+      "contains_soy",
+      "contains_gluten"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Ốc mỡ xào tỏi truyền thống",
+        "url": "https://vncooking.com/cong-thuc/oc-mo-xao-toi-truyen-thong-84",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.797Z"
+  },
+  {
+    "_id": "vn_banh_duc_la_dua",
+    "slug": "banh-duc-la-dua",
+    "name": "Bánh đúc lá dứa",
+    "servings": 4,
+    "cook_time_minutes": 87,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 72,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_bot_gao",
+        "name": "Bột gạo",
+        "normalized_name": "bot gao",
+        "amount": 200,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 120,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_la_dua",
+        "name": "Lá dứa",
+        "normalized_name": "la dua",
+        "amount": 80,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 350,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 150,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 900,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Xay lá dứa cắt nhỏ với 700 ml nước rồi lọc kỹ qua vải, bỏ bã. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Trộn hai bột với nước lá dứa và muối, để nghỉ 10 phút rồi khuấy lại. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 12,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Đun nhỏ lửa, đảo sát thành nồi đến bột đặc nửa chín, nhấc phới thấy chảy thành dải. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 30,
+        "heat": "Không dùng bếp",
+        "content": "Dàn khuôn dày 3 cm, hấp cách thủy trên nồi nước sôi đến bánh trong và hết lõi bột trắng. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 15,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Nấu đường với 200 ml nước đến sánh nhẹ. Làm nóng riêng cốt dừa. Cắt bánh nguội bằng dao ướt, chan hai loại sốt. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Bánh đúc lá dứa dân gian",
+        "url": "https://vncooking.com/cong-thuc/banh-duc-la-dua-dan-gian-86",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.798Z"
+  },
+  {
+    "_id": "vn_banh_chuoi_nuong_noi_com_dien",
+    "slug": "banh-chuoi-nuong-noi-com-dien",
+    "name": "Bánh chuối nướng nồi cơm điện",
+    "servings": 4,
+    "cook_time_minutes": 118,
+    "prep_time_minutes": 20,
+    "cooking_time_minutes": 98,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_chuoi",
+        "name": "Chuối",
+        "normalized_name": "chuoi",
+        "amount": 700,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_banh_mi",
+        "name": "Bánh mì",
+        "normalized_name": "banh mi",
+        "amount": 250,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sua_tuoi",
+        "name": "Sữa tươi",
+        "normalized_name": "sua tuoi",
+        "amount": 300,
+        "unit": "ml",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 65,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_bo",
+        "name": "Bơ",
+        "normalized_name": "bo",
+        "amount": 30,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_trung_ga",
+        "name": "Trứng gà",
+        "normalized_name": "trung ga",
+        "amount": 2,
+        "unit": "quả",
+        "essential": true,
+        "weight": 1
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp",
+        "content": "Chuối sứ chín thái lát 5 mm, trộn đường nghỉ 15 phút cho tiết mật. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Xé nhỏ bánh mì, ngâm với sữa và nước cốt dừa đến mềm. Đánh tan trứng rồi trộn đều. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 8,
+        "heat": "Không dùng bếp",
+        "content": "Phết bơ vào lòng nồi, xếp một lớp chuối, trộn phần chuối còn lại với bánh rồi dàn đều. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 60,
+        "heat": "Không dùng bếp",
+        "content": "Dùng chế độ làm bánh theo hướng dẫn nồi, khoảng 55–60 phút. Xiên giữa bánh thấy hết bột lỏng, lõi chín đông. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp",
+        "content": "Để bánh nghỉ cho ổn định, úp ra đĩa. Nếu đáy chưa vàng, áp nhẹ mặt bánh trong chảo chống dính trước khi cắt. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_gluten",
+      "contains_dairy",
+      "contains_egg",
+      "vegetarian"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Bánh chuối nướng bằng nồi cơm điện",
+        "url": "https://vncooking.com/cong-thuc/banh-chuoi-nuong-bang-noi-com-dien-91",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.799Z"
+  },
+  {
+    "_id": "vn_rau_cau_la_dua",
+    "slug": "rau-cau-la-dua",
+    "name": "Rau câu lá dứa",
+    "servings": 4,
+    "cook_time_minutes": 173,
+    "prep_time_minutes": 10,
+    "cooking_time_minutes": 163,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_la_dua",
+        "name": "Lá dứa",
+        "normalized_name": "la dua",
+        "amount": 80,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 300,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_bot_rau_cau",
+        "name": "Bột rau câu",
+        "normalized_name": "bot rau cau",
+        "amount": 10,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1000,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Lấy màu lá",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Rửa sạch lá dứa, thái ngắn, xay với 300 ml nước, lọc lấy nước xanh. Để riêng nước cốt dừa, chuẩn bị khuôn khô. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Ngâm bột",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Trộn bột rau câu giòn với đường, rắc vào 700 ml nước còn lại, khuấy đều cho bột ngậm nước. Vét đáy kiểm tra không còn cục. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Nấu thạch",
+        "duration_minutes": 10,
+        "heat": "Vừa",
+        "content": "Đun và khuấy liên tục đến dung dịch trong, sôi nhẹ và tan hết. Chia đôi, thêm nước lá vào một phần, cốt dừa vào phần kia rồi đun nóng lại. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 4,
+        "title": "Đổ lớp",
+        "duration_minutes": 18,
+        "heat": "Nhỏ",
+        "content": "Giữ hai nồi nóng nhẹ. Đổ từng lớp khoảng 5 mm, chờ mặt vừa se còn dính rồi rót lớp sau qua lưng thìa để không thủng lớp trước. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Làm lạnh",
+        "duration_minutes": 120,
+        "heat": "Ngăn mát",
+        "content": "Để khuôn nguội bớt rồi làm lạnh 2 giờ. Khi khối thạch đông, cắt thành miếng và kiểm tra các lớp dính liền, thơm lá dứa. Lửa/nhiệt: ngăn mát."
+      }
+    ],
+    "tags": [
+      "tráng miệng",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Rau câu lá dứa - tráng miệng mát lạnh",
+        "url": "https://vncooking.com/cong-thuc/rau-cau-la-dua-trang-mieng-mat-lanh-92",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.799Z"
+  },
+  {
+    "_id": "vn_khoai_lang_chien_gion",
+    "slug": "khoai-lang-chien-gion",
+    "name": "Khoai lang chiên giòn",
+    "servings": 4,
+    "cook_time_minutes": 57,
+    "prep_time_minutes": 30,
+    "cooking_time_minutes": 27,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_khoai_lang",
+        "name": "Khoai lang",
+        "normalized_name": "khoai lang",
+        "amount": 600,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_chien_gion",
+        "name": "Bột chiên giòn",
+        "normalized_name": "bot chien gion",
+        "amount": 120,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 150,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 600,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Chuẩn bị mẻ chiên",
+        "duration_minutes": 12,
+        "heat": "Không dùng bếp",
+        "content": "Cân riêng các nguyên liệu, chuẩn bị rổ ráo dầu, kẹp dài và nồi sâu. Thấm khô phần nguyên liệu ướt trước khi cho vào dầu. Dùng dầu vừa đủ dưới nửa chiều cao nồi. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tạo hình và áo bột",
+        "duration_minutes": 18,
+        "heat": "Không dùng bếp",
+        "content": "Thái khoai que vuông 1 cm, hấp sơ 5 phút và để nguội ráo. Hòa bột với nước và muối rồi nhúng từng thanh, gạt bột thừa. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Thử nhiệt dầu",
+        "duration_minutes": 6,
+        "heat": "170°C",
+        "content": "Đun dầu đến 170°C. Thả thử mẩu bột, bọt phải nổi đều và lớp ngoài lên màu từ từ. Nếu bột sẫm ngay, nhấc nồi ra bớt nóng. Lửa/nhiệt: 170°C."
+      },
+      {
+        "order": 4,
+        "title": "Chiên từng mẻ",
+        "duration_minutes": 18,
+        "heat": "Vừa",
+        "content": "Chia khoảng 3 mẻ, mỗi mẻ 6 phút tùy độ dày. Gắp sát mặt dầu, chừa khoảng trống, chờ viền se rồi trở để hai mặt lên màu đều. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Vớt lên giá, cắt thử miếng dày nhất, bên trong phải chín hoàn toàn và lớp bột hết ướt. Nếu còn sống, hạ nhiệt và chiên thêm, dọn trên đĩa thoáng. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chiên",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "contains_gluten",
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Khoai lang chiên giòn ngon tuyệt",
+        "url": "https://vncooking.com/cong-thuc/khoai-lang-chien-gion-ngon-tuyet-110",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.802Z"
+  },
+  {
+    "_id": "vn_mut_mang_cau_xiem",
+    "slug": "mut-mang-cau-xiem",
+    "name": "Mứt mãng cầu xiêm",
+    "servings": 4,
+    "cook_time_minutes": 210,
+    "prep_time_minutes": 20,
+    "cooking_time_minutes": 190,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_mang_cau_xiem",
+        "name": "Mãng cầu xiêm",
+        "normalized_name": "mang cau xiem",
+        "amount": 800,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 350,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp",
+        "content": "Chọn mãng cầu chín, tách kỹ hạt, bỏ lõi xơ cứng, giữ phần cơm quả. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 120,
+        "heat": "Không dùng bếp",
+        "content": "Trộn đường và muối, ướp lạnh 2 giờ đến khi đường tan thành nước. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 15,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Cho vào chảo dày, đun vừa đến sôi, đảo từ ngoài vào trong. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 40,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Hạ nhỏ, sên liên tục đến mứt dẻo, kéo phới thấy lộ đáy vài giây. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dàn lớp mỏng cho nguội, chia viên bằng thìa sạch và gói riêng. Giữ lạnh vì mứt còn ẩm. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Mứt mãng cầu cho ngày Tết",
+        "url": "https://vncooking.com/cong-thuc/mut-mang-cau-cho-ngay-tet-137",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.807Z"
+  },
+  {
+    "_id": "vn_banh_flan_caramel",
+    "slug": "banh-flan-caramel",
+    "name": "Bánh flan caramel",
+    "servings": 4,
+    "cook_time_minutes": 235,
+    "prep_time_minutes": 8,
+    "cooking_time_minutes": 227,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_trung_ga",
+        "name": "Trứng gà",
+        "normalized_name": "trung ga",
+        "amount": 5,
+        "unit": "quả",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sua_tuoi",
+        "name": "Sữa tươi",
+        "normalized_name": "sua tuoi",
+        "amount": 550,
+        "unit": "ml",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 140,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_vani",
+        "name": "Vani",
+        "normalized_name": "vani",
+        "amount": 2,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 60,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 8,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Nấu 70 g đường với nước đến màu mật ong, chia đáy 8 khuôn chịu nhiệt và để se. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 6,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Làm nóng sữa với 70 g đường còn lại đến ấm, khuấy tan, tắt trước khi sôi. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 6,
+        "heat": "Không dùng bếp",
+        "content": "Khuấy trứng nhẹ cùng vani, rót sữa ấm từ từ, lọc hai lần, rót khuôn rồi che mặt khuôn. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 35,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Hấp trên xửng nước sôi nhẹ, tránh hơi nước nhỏ xuống. Khi giữa bánh rung nhẹ và đạt 71°C thì lấy ra. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 180,
+        "heat": "Không dùng bếp",
+        "content": "Làm nguội nhanh và giữ lạnh 3 giờ. Lách dao quanh mép, úp ra đĩa để caramel phủ mặt. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_egg",
+      "contains_dairy",
+      "vegetarian"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Bánh Flan truyền thống",
+        "url": "https://vncooking.com/cong-thuc/banh-flan-truyen-thong-144",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.808Z"
+  },
+  {
+    "_id": "vn_che_khuc_bach",
+    "slug": "che-khuc-bach",
+    "name": "Chè khúc bạch",
+    "servings": 4,
+    "cook_time_minutes": 272,
+    "prep_time_minutes": 10,
+    "cooking_time_minutes": 262,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_kem_tuoi",
+        "name": "Kem tươi",
+        "normalized_name": "kem tuoi",
+        "amount": 250,
+        "unit": "ml",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sua_tuoi",
+        "name": "Sữa tươi",
+        "normalized_name": "sua tuoi",
+        "amount": 350,
+        "unit": "ml",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_gelatin",
+        "name": "Gelatin",
+        "normalized_name": "gelatin",
+        "amount": 15,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_hanh_nhan",
+        "name": "Hạnh nhân",
+        "normalized_name": "hanh nhan",
+        "amount": 40,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_vai_thieu",
+        "name": "Vải thiều",
+        "normalized_name": "vai thieu",
+        "amount": 250,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1000,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Ngâm gelatin với 80 ml nước nguội cho nở đều. Vải bóc vỏ tách hạt, giữ lạnh. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 6,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Làm nóng sữa, kem và 55 g đường đến nóng vừa, tắt rồi khuấy gelatin nở đến tan hết. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 240,
+        "heat": "Không dùng bếp",
+        "content": "Lọc hỗn hợp vào khay nông, để nguội nhanh, giữ ngăn mát 4 giờ đến đông chắc. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 10,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Nấu nước còn lại với 75 g đường, thêm vải 2 phút, làm nguội và giữ lạnh. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 6,
+        "heat": "Không dùng bếp",
+        "content": "Rang hạnh nhân vàng thơm. Cắt thạch sữa khối 2 cm, thêm nước vải lạnh rồi rắc hạnh nhân. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_dairy",
+      "contains_nuts",
+      "contains_meat"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè khúc bạch dẻo mịn",
+        "url": "https://vncooking.com/cong-thuc/che-khuc-bach-deo-min-145",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.808Z"
+  },
+  {
+    "_id": "vn_mut_gung_lat",
+    "slug": "mut-gung-lat",
+    "name": "Mứt gừng lát",
+    "servings": 4,
+    "cook_time_minutes": 200,
+    "prep_time_minutes": 20,
+    "cooking_time_minutes": 180,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_gung",
+        "name": "Gừng",
+        "normalized_name": "gung",
+        "amount": 500,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 300,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_chanh",
+        "name": "Chanh",
+        "normalized_name": "chanh",
+        "amount": 1,
+        "unit": "quả",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 3000,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 20,
+        "heat": "Không dùng bếp",
+        "content": "Chọn gừng bánh tẻ, cạo vỏ thái ngang lát 2 mm, rửa sạch. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 20,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Luộc hai lượt mỗi lượt 8 phút, thay nước giữa hai lần. Thêm nước chanh vào lượt sau, xả ráo. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 120,
+        "heat": "Không dùng bếp",
+        "content": "Trộn đường, đậy kín ướp lạnh 2 giờ đến khi đường tan. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 30,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Đun chảo rộng lửa vừa đến sệt, hạ nhỏ, đảo đều tránh đường đổi màu. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Khi đường kết tinh trắng quanh lát, nhấc chảo và đảo đến rời. Dàn nguội rồi cất kín. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Mứt gừng cùng ly trà ấm",
+        "url": "https://vncooking.com/cong-thuc/mut-gung-cung-ly-tra-am-150",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.810Z"
+  },
+  {
+    "_id": "vn_mut_hat_sen",
+    "slug": "mut-hat-sen",
+    "name": "Mứt hạt sen",
+    "servings": 4,
+    "cook_time_minutes": 260,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 245,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_hat_sen",
+        "name": "Hạt sen",
+        "normalized_name": "hat sen",
+        "amount": 400,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 280,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1500,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_vani",
+        "name": "Vani",
+        "normalized_name": "vani",
+        "amount": 1,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Lấy hết tâm sen tươi, nhặt phần vỏ lụa còn sót, rửa để ráo. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 25,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Luộc sen sôi nhẹ đến xiên qua được nhưng không nứt, chắt nước. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 180,
+        "heat": "Không dùng bếp",
+        "content": "Trộn sen với đường, giữ mát 3 giờ để hạt thấm đều, chỉ lắc nhẹ. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 30,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Đun cả nước đường và sen trong chảo rộng. Khi nước sánh, hạ lửa nhỏ và đảo nhẹ bằng xẻng mềm. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Thêm vani, tắt khi đường phủ trắng, đảo tới khô rời. Để sen nguội trên khay, giữ lạnh nếu lõi còn ẩm. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Mứt hạt sen thơm",
+        "url": "https://vncooking.com/cong-thuc/mut-hat-sen-thom-153",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.810Z"
+  },
+  {
+    "_id": "vn_che_buoi",
+    "slug": "che-buoi",
+    "name": "Chè bưởi",
+    "servings": 4,
+    "cook_time_minutes": 184,
+    "prep_time_minutes": 125,
+    "cooking_time_minutes": 59,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_cui_buoi",
+        "name": "Cùi bưởi",
+        "normalized_name": "cui buoi",
+        "amount": 300,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_xanh",
+        "name": "Đậu xanh",
+        "normalized_name": "dau xanh",
+        "amount": 150,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 180,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 220,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 300,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 15,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 4000,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 125,
+        "heat": "Không dùng bếp",
+        "content": "Ngâm đậu cà vỏ 2 giờ. Cùi trắng bỏ hết vỏ xanh, cắt hạt lựu, bóp muối rồi xả nhiều lần hết đắng. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 25,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Hấp đậu mềm còn nguyên hạt. Chần cùi, vắt ráo, trộn với 50 g đường đến ngấm. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 12,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Sên cùi với 50 ml nước cho nóng, áo 130 g bột năng khi còn ấm, rây bỏ bột rời. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 12,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Luộc cùi trong 1,5 lít nước đến trong, vớt ra ngâm nước mát, để ráo. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 10,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Đun 1 lít nước với đường còn lại, khuấy thêm 50 g bột hòa nước nguội đến sánh. Thêm đậu và cùi, chan nước dừa đã nấu nóng. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè bưởi Vĩnh Long",
+        "url": "https://vncooking.com/cong-thuc/che-buoi-vinh-long-188",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.816Z"
+  },
+  {
+    "_id": "vn_banh_chuoi_hap",
+    "slug": "banh-chuoi-hap",
+    "name": "Bánh chuối hấp",
+    "servings": 4,
+    "cook_time_minutes": 68,
+    "prep_time_minutes": 12,
+    "cooking_time_minutes": 56,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_chuoi",
+        "name": "Chuối",
+        "normalized_name": "chuoi",
+        "amount": 700,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 220,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_bot_gao",
+        "name": "Bột gạo",
+        "normalized_name": "bot gao",
+        "amount": 40,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 90,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 300,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 350,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 12,
+        "heat": "Không dùng bếp",
+        "content": "Bóc chuối chín vừa, cắt khoanh 5 mm. Dành vài lát đẹp để phủ mặt. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Hòa bột gạo, 210 g bột năng, 70 g đường với 320 ml nước, trộn chuối thật nhẹ. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 5,
+        "heat": "Không dùng bếp",
+        "content": "Lót khuôn chịu nhiệt bằng giấy nến, dàn hỗn hợp dày 3 cm, xếp chuối trên mặt. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 35,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Hấp trên nước đang sôi, bọc nắp bằng khăn cố định. Khi bột trong dẻo, xiên không dính hồ trắng thì lấy ra. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 6,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Đun cốt dừa với muối, đường còn lại và 10 g bột hòa 30 ml nước. Khuấy sánh, chan lên bánh nguội cắt miếng. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Bánh chuối hấp nước cốt dừa",
+        "url": "https://vncooking.com/cong-thuc/banh-chuoi-hap-nuoc-cot-dua-189",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.816Z"
+  },
+  {
+    "_id": "vn_che_ba_ba",
+    "slug": "che-ba-ba",
+    "name": "Chè bà ba",
+    "servings": 4,
+    "cook_time_minutes": 193,
+    "prep_time_minutes": 130,
+    "cooking_time_minutes": 63,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_khoai_lang",
+        "name": "Khoai lang",
+        "normalized_name": "khoai lang",
+        "amount": 200,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_khoai_mon",
+        "name": "Khoai môn",
+        "normalized_name": "khoai mon",
+        "amount": 250,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_xanh",
+        "name": "Đậu xanh",
+        "normalized_name": "dau xanh",
+        "amount": 120,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_bang",
+        "name": "Bột báng",
+        "normalized_name": "bot bang",
+        "amount": 50,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_rong_bien",
+        "name": "Rong biển",
+        "normalized_name": "rong bien",
+        "amount": 10,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế phần cái",
+        "duration_minutes": 155,
+        "heat": "Vừa",
+        "content": "Nhặt bỏ hạt hỏng và chuẩn bị riêng từng loại. Ngâm đậu cà vỏ 2 giờ, nấu mềm. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 2,
+        "title": "Nấu phần nền",
+        "duration_minutes": 26,
+        "heat": "Nhỏ vừa",
+        "content": "Khoai gọt cắt khối 2 cm, luộc chín kỹ. Nấu bột báng đến trong, dùng rong biển khô loại nấu chè đã ngâm mềm. Dùng phần nước nấu đã đong, giữ sôi nhẹ và đảo sát đáy. Với hạt hoặc củ, thử ở giữa để chắc chắn đã mềm trước khi cho đường. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 3,
+        "title": "Hòa đường",
+        "duration_minutes": 5,
+        "heat": "Nhỏ",
+        "content": "Múc một vá nước nóng hòa tan đường rồi rót lại từ từ, khuấy tránh vỡ phần cái. Chừa lại khoảng 15 g đường để nấu cùng nước cốt dừa. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 4,
+        "title": "Nấu nước cốt",
+        "duration_minutes": 4,
+        "heat": "Nhỏ",
+        "content": "Đun riêng cốt dừa cùng muối và phần đường để dành. Khuấy quanh thành nồi, khi bốc hơi và vừa sủi tăm thì nhấc xuống để cốt dừa mượt. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Chia đều cái và nước ra bốn chén, chan cốt dừa lên mặt. Để chè hơi lỏng lúc còn nóng vì khi nguội sẽ đặc thêm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chè",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè bà ba miền Tây",
+        "url": "https://vncooking.com/cong-thuc/che-ba-ba-mien-tay-192",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.817Z"
+  },
+  {
+    "_id": "vn_che_chuoi_bot_bang",
+    "slug": "che-chuoi-bot-bang",
+    "name": "Chè chuối bột báng",
+    "servings": 4,
+    "cook_time_minutes": 75,
+    "prep_time_minutes": 25,
+    "cooking_time_minutes": 50,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_chuoi",
+        "name": "Chuối",
+        "normalized_name": "chuoi",
+        "amount": 550,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_bang",
+        "name": "Bột báng",
+        "normalized_name": "bot bang",
+        "amount": 70,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_phong",
+        "name": "Đậu phộng",
+        "normalized_name": "dau phong",
+        "amount": 40,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế phần cái",
+        "duration_minutes": 37,
+        "heat": "Vừa",
+        "content": "Nhặt bỏ hạt hỏng và chuẩn bị riêng từng loại. Ngâm bột báng 25 phút, luộc đến trong rồi xả. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 2,
+        "title": "Nấu phần nền",
+        "duration_minutes": 26,
+        "heat": "Nhỏ vừa",
+        "content": "Chuối sứ cắt khoanh 2 cm, chỉ nấu 4 phút cuối. Rắc đậu phộng rang giã khi ăn. Dùng phần nước nấu đã đong, giữ sôi nhẹ và đảo sát đáy. Với hạt hoặc củ, thử ở giữa để chắc chắn đã mềm trước khi cho đường. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 3,
+        "title": "Hòa đường",
+        "duration_minutes": 5,
+        "heat": "Nhỏ",
+        "content": "Múc một vá nước nóng hòa tan đường rồi rót lại từ từ, khuấy tránh vỡ phần cái. Chừa lại khoảng 15 g đường để nấu cùng nước cốt dừa. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 4,
+        "title": "Nấu nước cốt",
+        "duration_minutes": 4,
+        "heat": "Nhỏ",
+        "content": "Đun riêng cốt dừa cùng muối và phần đường để dành. Khuấy quanh thành nồi, khi bốc hơi và vừa sủi tăm thì nhấc xuống để cốt dừa mượt. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Chia đều cái và nước ra bốn chén, chan cốt dừa lên mặt. Để chè hơi lỏng lúc còn nóng vì khi nguội sẽ đặc thêm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chè",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "contains_peanut",
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè chuối",
+        "url": "https://vncooking.com/cong-thuc/che-chuoi-193",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.818Z"
+  },
+  {
+    "_id": "vn_che_dau_trang",
+    "slug": "che-dau-trang",
+    "name": "Chè đậu trắng",
+    "servings": 4,
+    "cook_time_minutes": 168,
+    "prep_time_minutes": 130,
+    "cooking_time_minutes": 38,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_dau_trang",
+        "name": "Đậu trắng",
+        "normalized_name": "dau trang",
+        "amount": 450,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_gao_nep",
+        "name": "Gạo nếp",
+        "normalized_name": "gao nep",
+        "amount": 130,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_la_dua",
+        "name": "Lá dứa",
+        "normalized_name": "la dua",
+        "amount": 10,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế phần cái",
+        "duration_minutes": 130,
+        "heat": "Không dùng bếp",
+        "content": "Nhặt bỏ hạt hỏng và chuẩn bị riêng từng loại. Dùng đậu trắng đã luộc chín mềm. Ngâm nếp 2 giờ. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Nấu phần nền",
+        "duration_minutes": 26,
+        "heat": "Nhỏ vừa",
+        "content": "Nấu nếp với lá dứa đến nở bung rồi cho đậu vào đảo nhẹ. Dùng phần nước nấu đã đong, giữ sôi nhẹ và đảo sát đáy. Với hạt hoặc củ, thử ở giữa để chắc chắn đã mềm trước khi cho đường. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 3,
+        "title": "Hòa đường",
+        "duration_minutes": 5,
+        "heat": "Nhỏ",
+        "content": "Múc một vá nước nóng hòa tan đường rồi rót lại từ từ, khuấy tránh vỡ phần cái. Chừa lại khoảng 15 g đường để nấu cùng nước cốt dừa. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 4,
+        "title": "Nấu nước cốt",
+        "duration_minutes": 4,
+        "heat": "Nhỏ",
+        "content": "Đun riêng cốt dừa cùng muối và phần đường để dành. Khuấy quanh thành nồi, khi bốc hơi và vừa sủi tăm thì nhấc xuống để cốt dừa mượt. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Chia đều cái và nước ra bốn chén, chan cốt dừa lên mặt. Để chè hơi lỏng lúc còn nóng vì khi nguội sẽ đặc thêm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chè",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè đậu trắng nước cốt dừa",
+        "url": "https://vncooking.com/cong-thuc/che-dau-trang-nuoc-cot-dua-194",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.818Z"
+  },
+  {
+    "_id": "vn_che_khoai_mon",
+    "slug": "che-khoai-mon",
+    "name": "Chè khoai môn",
+    "servings": 4,
+    "cook_time_minutes": 177,
+    "prep_time_minutes": 130,
+    "cooking_time_minutes": 47,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_khoai_mon",
+        "name": "Khoai môn",
+        "normalized_name": "khoai mon",
+        "amount": 500,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_gao_nep",
+        "name": "Gạo nếp",
+        "normalized_name": "gao nep",
+        "amount": 150,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_la_dua",
+        "name": "Lá dứa",
+        "normalized_name": "la dua",
+        "amount": 10,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế phần cái",
+        "duration_minutes": 130,
+        "heat": "Không dùng bếp",
+        "content": "Nhặt bỏ hạt hỏng và chuẩn bị riêng từng loại. Ngâm nếp 2 giờ. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Nấu phần nền",
+        "duration_minutes": 35,
+        "heat": "Nhỏ vừa",
+        "content": "Nấu nếp cùng lá dứa. Hấp riêng khoai khối 2 cm đến chín bở, cho vào khi nếp mềm để không bị nát. Dùng phần nước nấu đã đong, giữ sôi nhẹ và đảo sát đáy. Với hạt hoặc củ, thử ở giữa để chắc chắn đã mềm trước khi cho đường. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 3,
+        "title": "Hòa đường",
+        "duration_minutes": 5,
+        "heat": "Nhỏ",
+        "content": "Múc một vá nước nóng hòa tan đường rồi rót lại từ từ, khuấy tránh vỡ phần cái. Chừa lại khoảng 15 g đường để nấu cùng nước cốt dừa. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 4,
+        "title": "Nấu nước cốt",
+        "duration_minutes": 4,
+        "heat": "Nhỏ",
+        "content": "Đun riêng cốt dừa cùng muối và phần đường để dành. Khuấy quanh thành nồi, khi bốc hơi và vừa sủi tăm thì nhấc xuống để cốt dừa mượt. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Chia đều cái và nước ra bốn chén, chan cốt dừa lên mặt. Để chè hơi lỏng lúc còn nóng vì khi nguội sẽ đặc thêm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chè",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè khoai môn béo",
+        "url": "https://vncooking.com/cong-thuc/che-khoai-mon-beo-195",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.819Z"
+  },
+  {
+    "_id": "vn_sua_chua_nep_cam",
+    "slug": "sua-chua-nep-cam",
+    "name": "Sữa chua nếp cẩm",
+    "servings": 4,
+    "cook_time_minutes": 328,
+    "prep_time_minutes": 245,
+    "cooking_time_minutes": 83,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_nep_cam",
+        "name": "Nếp cẩm",
+        "normalized_name": "nep cam",
+        "amount": 250,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sua_chua",
+        "name": "Sữa chua",
+        "normalized_name": "sua chua",
+        "amount": 500,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 180,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 70,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1300,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 245,
+        "heat": "Không dùng bếp",
+        "content": "Vo nếp cẩm, ngâm ngăn mát 4 giờ và xả ráo. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 40,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Nấu nếp cùng muối và 1 lít nước, hé nắp, đảo đáy đến hạt nở, không còn lõi cứng. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 8,
+        "heat": "Không dùng bếp",
+        "content": "Thêm đường và 100 ml cốt dừa, khuấy đến sánh, nếp còn nguyên hạt. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 30,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Chia khay nông làm nguội nhanh rồi giữ lạnh. Làm nóng riêng phần cốt dừa còn lại, để nguội. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 5,
+        "heat": "Không dùng bếp",
+        "content": "Múc nếp nguội vào ly, phủ sữa chua và nước cốt dừa. Tránh trộn sữa chua khi nếp còn nóng. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_dairy",
+      "vegetarian"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Sữa chua nếp cẩm",
+        "url": "https://vncooking.com/cong-thuc/sua-chua-nep-cam-197",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.819Z"
+  },
+  {
+    "_id": "vn_che_dau_do_dau_phong",
+    "slug": "che-dau-do-dau-phong",
+    "name": "Chè đậu đỏ đậu phộng",
+    "servings": 4,
+    "cook_time_minutes": 63,
+    "prep_time_minutes": 25,
+    "cooking_time_minutes": 38,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_dau_do",
+        "name": "Đậu đỏ",
+        "normalized_name": "dau do",
+        "amount": 450,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_dau_phong",
+        "name": "Đậu phộng",
+        "normalized_name": "dau phong",
+        "amount": 150,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_la_dua",
+        "name": "Lá dứa",
+        "normalized_name": "la dua",
+        "amount": 10,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế phần cái",
+        "duration_minutes": 25,
+        "heat": "Không dùng bếp",
+        "content": "Nhặt bỏ hạt hỏng và chuẩn bị riêng từng loại. Dùng đậu đỏ đã luộc chín hoàn toàn. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Nấu phần nền",
+        "duration_minutes": 26,
+        "heat": "Nhỏ vừa",
+        "content": "Luộc đậu phộng đến mềm bùi, trộn hai loại đậu cùng lá dứa và nấu đến thơm. Dùng phần nước nấu đã đong, giữ sôi nhẹ và đảo sát đáy. Với hạt hoặc củ, thử ở giữa để chắc chắn đã mềm trước khi cho đường. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 3,
+        "title": "Hòa đường",
+        "duration_minutes": 5,
+        "heat": "Nhỏ",
+        "content": "Múc một vá nước nóng hòa tan đường rồi rót lại từ từ, khuấy tránh vỡ phần cái. Chừa lại khoảng 15 g đường để nấu cùng nước cốt dừa. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 4,
+        "title": "Nấu nước cốt",
+        "duration_minutes": 4,
+        "heat": "Nhỏ",
+        "content": "Đun riêng cốt dừa cùng muối và phần đường để dành. Khuấy quanh thành nồi, khi bốc hơi và vừa sủi tăm thì nhấc xuống để cốt dừa mượt. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Chia đều cái và nước ra bốn chén, chan cốt dừa lên mặt. Để chè hơi lỏng lúc còn nóng vì khi nguội sẽ đặc thêm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chè",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "contains_peanut",
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè đậu đỏ đậu phộng",
+        "url": "https://vncooking.com/cong-thuc/che-dau-do-dau-phong-199",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.820Z"
+  },
+  {
+    "_id": "vn_xoi_com_dep",
+    "slug": "xoi-com-dep",
+    "name": "Xôi cốm dẹp",
+    "servings": 4,
+    "cook_time_minutes": 170,
+    "prep_time_minutes": 120,
+    "cooking_time_minutes": 50,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_com_dep",
+        "name": "Cốm dẹp",
+        "normalized_name": "com dep",
+        "amount": 400,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_cui_dua",
+        "name": "Cùi dừa",
+        "normalized_name": "cui dua",
+        "amount": 150,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_xanh",
+        "name": "Đậu xanh",
+        "normalized_name": "dau xanh",
+        "amount": 150,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 65,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 200,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1200,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 120,
+        "heat": "Không dùng bếp",
+        "content": "Ngâm đậu xanh cà vỏ 2 giờ, để ráo. Nhặt sạn và vỏ trấu trong cốm. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 25,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Hấp đậu trên nước sôi đến chín bùi, nghiền thô khi còn nóng. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 5,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Đun cốt dừa với đường và muối, khuấy tan, để bớt nóng. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Rưới cốt dừa từng ít lên cốm, trộn tơi rồi đậy nghỉ 15 phút để cánh cốm nở mềm. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 5,
+        "heat": "Không dùng bếp",
+        "content": "Trộn với đậu và dừa nạo, bóp tơi từng cụm. Cốm dẻo, không còn cạnh khô, dọn ngay. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Xôi cốm dẹp ngon miệng",
+        "url": "https://vncooking.com/cong-thuc/xoi-com-dep-ngon-mieng-220",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.822Z"
+  },
+  {
+    "_id": "vn_banh_da_lon_dau_xanh",
+    "slug": "banh-da-lon-dau-xanh",
+    "name": "Bánh da lợn đậu xanh",
+    "servings": 4,
+    "cook_time_minutes": 227,
+    "prep_time_minutes": 120,
+    "cooking_time_minutes": 107,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_dau_xanh",
+        "name": "Đậu xanh",
+        "normalized_name": "dau xanh",
+        "amount": 160,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 300,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_bot_gao",
+        "name": "Bột gạo",
+        "normalized_name": "bot gao",
+        "amount": 100,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_la_dua",
+        "name": "Lá dứa",
+        "normalized_name": "la dua",
+        "amount": 60,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 500,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 180,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 2000,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 120,
+        "heat": "Không dùng bếp",
+        "content": "Ngâm đậu cà vỏ 2 giờ rồi xả sạch. Xay lá dứa với 300 ml nước rồi lọc. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 25,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Hấp đậu mềm, xay nhuyễn với 200 ml nước. Đun cốt dừa với đường vừa tan rồi để nguội. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 12,
+        "heat": "Không dùng bếp",
+        "content": "Hòa hai bột và cốt dừa. Chia đôi, trộn một nửa với nước lá dứa, phần kia với đậu xay. Lọc từng màu riêng. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 45,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Làm nóng khuôn, đổ lớp xanh dày 4 mm, hấp đến se khoảng 6 phút. Xen lớp đậu và xanh, khuấy lại trước mỗi lần rót. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 25,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Hấp lớp cuối thêm 10 phút đến bột trong, không dính tăm. Để nguội cho ổn định, cắt bằng dao bọc màng sạch. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Bánh da lợn dân gian",
+        "url": "https://vncooking.com/cong-thuc/banh-da-lon-dan-gian-233",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.823Z"
+  },
+  {
+    "_id": "vn_chan_ga_nuong_sa",
+    "slug": "chan-ga-nuong-sa",
+    "name": "Chân gà nướng sả",
+    "servings": 4,
+    "cook_time_minutes": 91,
+    "prep_time_minutes": 27,
+    "cooking_time_minutes": 64,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_chan_ga",
+        "name": "Chân gà",
+        "normalized_name": "chan ga",
+        "amount": 800,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sa",
+        "name": "Sả",
+        "normalized_name": "sa",
+        "amount": 60,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_toi",
+        "name": "Tỏi",
+        "normalized_name": "toi",
+        "amount": 25,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_ot",
+        "name": "Ớt",
+        "normalized_name": "ot",
+        "amount": 10,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 25,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 3,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế chân gà",
+        "duration_minutes": 23,
+        "heat": "Vừa",
+        "content": "Cắt móng, chần chân gà 8 phút rồi để ráo, khứa lòng bàn chân. Chuẩn bị riêng sả và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 2,
+        "title": "Tẩm vị",
+        "duration_minutes": 34,
+        "heat": "Không dùng bếp",
+        "content": "Trộn phần gia vị trong danh sách, dùng từng ít để áo đều chân gà. Giữ lạnh trong thời gian chờ, chừa riêng phần rau rắc cuối và sốt dùng sau nấu. Ướp chân gà với sả, tỏi, ớt băm trong ngăn mát 30 phút. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Làm nóng lò",
+        "duration_minutes": 8,
+        "heat": "Lò 190°C",
+        "content": "Đặt giá ở giữa lò, quét một lớp dầu mỏng và lót khay hứng ở dưới. Xếp một lớp, tránh miếng dày che miếng mỏng. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 4,
+        "title": "Nướng đều",
+        "duration_minutes": 20,
+        "heat": "Lò 190°C",
+        "content": "Nướng 20 phút và trở thường xuyên. Canh mặt có gia vị dễ cháy, giảm nhiệt nếu viền sậm nhanh. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra phần dày",
+        "duration_minutes": 3,
+        "heat": "Lò 180°C",
+        "content": "Đo phần dày nhất đến 74°C, tránh chạm xương. Dùng kẹp sạch kiểm tra miếng lớn nhất. Nếu giữa miếng còn sống hoặc nguội, nấu thêm từng đợt ngắn và kiểm tra lại. Lửa/nhiệt: lò 180°C."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Đo phần dày nhất đến 74°C, tránh chạm xương. Lấy ra bằng găng cách nhiệt, đợi hơi nóng dịu rồi chia bốn phần. Dùng ngay để giữ độ mọng và hương thơm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món nướng",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_meat"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chân gà nướng thơm với sả",
+        "url": "https://vncooking.com/cong-thuc/chan-ga-nuong-thom-voi-sa-238",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.826Z"
+  },
+  {
+    "_id": "vn_oc_buou_nuong_tieu_xanh",
+    "slug": "oc-buou-nuong-tieu-xanh",
+    "name": "Ốc bươu nướng tiêu xanh",
+    "servings": 4,
+    "cook_time_minutes": 47,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 32,
+    "difficulty": "MEDIUM",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_oc_buou",
+        "name": "Ốc bươu",
+        "normalized_name": "oc buou",
+        "amount": 500,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sa",
+        "name": "Sả",
+        "normalized_name": "sa",
+        "amount": 45,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_tieu_xanh",
+        "name": "Tiêu xanh",
+        "normalized_name": "tieu xanh",
+        "amount": 30,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_dau_an",
+        "name": "Dầu ăn",
+        "normalized_name": "dau an",
+        "amount": 25,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 3,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế ốc bươu",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Dùng thịt ốc bươu đã luộc kỹ, cắt miếng vừa ăn. Chuẩn bị riêng sả và các nguyên liệu còn lại. Rửa rau, để ráo, bỏ phần già. Dùng thớt sạch riêng cho đồ ăn chín. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Tẩm vị",
+        "duration_minutes": 8,
+        "heat": "Không dùng bếp",
+        "content": "Trộn phần gia vị trong danh sách, dùng từng ít để áo đều ốc bươu. Giữ lạnh trong thời gian chờ, chừa riêng phần rau rắc cuối và sốt dùng sau nấu. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 3,
+        "title": "Làm nóng lò",
+        "duration_minutes": 8,
+        "heat": "Lò 190°C",
+        "content": "Đặt giá ở giữa lò, quét một lớp dầu mỏng và lót khay hứng ở dưới. Xếp một lớp, tránh miếng dày che miếng mỏng. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 4,
+        "title": "Nướng đều",
+        "duration_minutes": 10,
+        "heat": "Lò 190°C",
+        "content": "Giã tiêu xanh và sả làm sốt, chia ốc vào chén chịu nhiệt, nướng 10 phút đến sôi nóng đều. Canh mặt có gia vị dễ cháy, giảm nhiệt nếu viền sậm nhanh. Lửa/nhiệt: lò 190°C."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra phần dày",
+        "duration_minutes": 3,
+        "heat": "Lò 180°C",
+        "content": "Dùng kẹp sạch kiểm tra miếng lớn nhất. Nếu giữa miếng còn sống hoặc nguội, nấu thêm từng đợt ngắn và kiểm tra lại. Lửa/nhiệt: lò 180°C."
+      },
+      {
+        "order": 6,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Lấy ra bằng găng cách nhiệt, đợi hơi nóng dịu rồi chia bốn phần. Dùng ngay để giữ độ mọng và hương thơm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món nướng",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Ốc bươu nướng tiêu",
+        "url": "https://vncooking.com/cong-thuc/oc-buou-nuong-tieu-342",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.843Z"
+  },
+  {
+    "_id": "vn_chan_ga_ngam_sa_tac",
+    "slug": "chan-ga-ngam-sa-tac",
+    "name": "Chân gà ngâm sả tắc",
+    "servings": 4,
+    "cook_time_minutes": 300,
+    "prep_time_minutes": 15,
+    "cooking_time_minutes": 285,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_chan_ga",
+        "name": "Chân gà",
+        "normalized_name": "chan ga",
+        "amount": 800,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_sa",
+        "name": "Sả",
+        "normalized_name": "sa",
+        "amount": 80,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_qua_tac",
+        "name": "Quả tắc",
+        "normalized_name": "qua tac",
+        "amount": 150,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_gung",
+        "name": "Gừng",
+        "normalized_name": "gung",
+        "amount": 40,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_mam",
+        "name": "Nước mắm",
+        "normalized_name": "nuoc mam",
+        "amount": 100,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_giam",
+        "name": "Giấm",
+        "normalized_name": "giam",
+        "amount": 100,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 2000,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế",
+        "duration_minutes": 15,
+        "heat": "Không dùng bếp",
+        "content": "Cắt móng, chia chân ở khớp. Đập nửa sả, thái gừng, để riêng sả còn lại thái khoanh. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 2,
+        "title": "Chuẩn bị phần nền",
+        "duration_minutes": 25,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Luộc chân gà cùng gừng và sả đập trong 1,5 lít nước đến chín kỹ ít nhất 74°C, vớt ráo. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 3,
+        "title": "Tạo hình và phối vị",
+        "duration_minutes": 10,
+        "heat": "Vừa, điều chỉnh theo hướng dẫn",
+        "content": "Nấu nước còn lại với mắm, giấm và đường cho tan, đun sôi rồi làm nguội nhanh. Lửa/nhiệt: vừa, điều chỉnh theo hướng dẫn."
+      },
+      {
+        "order": 4,
+        "title": "Chế biến chính",
+        "duration_minutes": 10,
+        "heat": "Không dùng bếp",
+        "content": "Tắc rửa kỹ, cắt lát bỏ hạt. Cho chân gà chín vào hộp sạch cùng sả khoanh, tắc và nước ngâm nguội. Lửa/nhiệt: không dùng bếp."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra thành phẩm",
+        "duration_minutes": 240,
+        "heat": "Không dùng bếp",
+        "content": "Đậy kín, ngâm ngăn mát ít nhất 4 giờ cho thấm. Gắp bằng kẹp sạch, dùng lạnh khi da săn giòn. Lửa/nhiệt: không dùng bếp."
+      }
+    ],
+    "tags": [
+      "món bánh",
+      "món Việt"
+    ],
+    "dietary_flags": [
+      "contains_seafood",
+      "contains_meat"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chân gà ngâm sả tắc",
+        "url": "https://vncooking.com/cong-thuc/chan-ga-ngam-sa-tac-360",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.847Z"
+  },
+  {
+    "_id": "vn_che_hat_sen_dau_xanh",
+    "slug": "che-hat-sen-dau-xanh",
+    "name": "Chè hạt sen đậu xanh",
+    "servings": 4,
+    "cook_time_minutes": 188,
+    "prep_time_minutes": 130,
+    "cooking_time_minutes": 58,
+    "difficulty": "HARD",
+    "ingredients": [
+      {
+        "ingredient_id": "ing_dau_xanh",
+        "name": "Đậu xanh",
+        "normalized_name": "dau xanh",
+        "amount": 150,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_hat_sen",
+        "name": "Hạt sen",
+        "normalized_name": "hat sen",
+        "amount": 250,
+        "unit": "g",
+        "essential": true,
+        "weight": 1
+      },
+      {
+        "ingredient_id": "ing_bot_nang",
+        "name": "Bột năng",
+        "normalized_name": "bot nang",
+        "amount": 20,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc",
+        "name": "Nước",
+        "normalized_name": "nuoc",
+        "amount": 1400,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_nuoc_cot_dua",
+        "name": "Nước cốt dừa",
+        "normalized_name": "nuoc cot dua",
+        "amount": 250,
+        "unit": "ml",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_duong",
+        "name": "Đường",
+        "normalized_name": "duong",
+        "amount": 130,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      },
+      {
+        "ingredient_id": "ing_muoi",
+        "name": "Muối",
+        "normalized_name": "muoi",
+        "amount": 2,
+        "unit": "g",
+        "essential": false,
+        "weight": 0.3
+      }
+    ],
+    "steps": [
+      {
+        "order": 1,
+        "title": "Sơ chế phần cái",
+        "duration_minutes": 150,
+        "heat": "Vừa",
+        "content": "Nhặt bỏ hạt hỏng và chuẩn bị riêng từng loại. Ngâm đậu cà vỏ 2 giờ, hấp mềm. Lửa/nhiệt: vừa."
+      },
+      {
+        "order": 2,
+        "title": "Nấu phần nền",
+        "duration_minutes": 26,
+        "heat": "Nhỏ vừa",
+        "content": "Nấu sen tươi bỏ tâm đến bùi rồi thêm đậu. Hòa bột năng với 50 ml nước nguội rót từ từ, khuấy đến trong. Dùng phần nước nấu đã đong, giữ sôi nhẹ và đảo sát đáy. Với hạt hoặc củ, thử ở giữa để chắc chắn đã mềm trước khi cho đường. Lửa/nhiệt: nhỏ vừa."
+      },
+      {
+        "order": 3,
+        "title": "Hòa đường",
+        "duration_minutes": 5,
+        "heat": "Nhỏ",
+        "content": "Múc một vá nước nóng hòa tan đường rồi rót lại từ từ, khuấy tránh vỡ phần cái. Chừa lại khoảng 15 g đường để nấu cùng nước cốt dừa. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 4,
+        "title": "Nấu nước cốt",
+        "duration_minutes": 4,
+        "heat": "Nhỏ",
+        "content": "Đun riêng cốt dừa cùng muối và phần đường để dành. Khuấy quanh thành nồi, khi bốc hơi và vừa sủi tăm thì nhấc xuống để cốt dừa mượt. Lửa/nhiệt: nhỏ."
+      },
+      {
+        "order": 5,
+        "title": "Kiểm tra và chia phần",
+        "duration_minutes": 3,
+        "heat": "Tắt bếp",
+        "content": "Chia đều cái và nước ra bốn chén, chan cốt dừa lên mặt. Để chè hơi lỏng lúc còn nóng vì khi nguội sẽ đặc thêm. Lửa/nhiệt: tắt bếp."
+      }
+    ],
+    "tags": [
+      "món chè",
+      "món Việt",
+      "thuần chay"
+    ],
+    "dietary_flags": [
+      "vegetarian",
+      "vegan"
+    ],
+    "sources": [
+      {
+        "title": "VN Cooking: Chè hạt sen đậu xanh",
+        "url": "https://vncooking.com/cong-thuc/che-hat-sen-dau-xanh-477",
+        "accessed_at": "2026-12-31"
+      }
+    ],
+    "source_note": "Phỏng theo kỹ thuật và thành phần chính của VN Cooking. Định lượng, thời gian và gia vị được biên soạn cho bốn phần. ",
+    "image_url": null,
+    "video_url": null,
+    "nutrition": null,
+    "nutrition_status": "not_calculated",
+    "catalog_version": "vn-300-v1",
+    "created_at": "2026-12-31T03:37:57.869Z"
   }
 ]
