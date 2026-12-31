@@ -17,6 +17,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Sort;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -27,7 +28,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -183,6 +183,20 @@ class RecipePersistenceTest {
         assertThat(repo.findById("vn_thit_kho_tau").orElseThrow().getVersion()).isZero();
     }
 
+    /** Đổi tên hay ảnh không được bịa ra số dinh dưỡng, hoặc đè số thật của Spoonacular. */
+    @Test
+    void nutritionOnlyRecalculatedWhenIngredientsOrServingsChange() throws Exception {
+        seed();
+        var original = repo.findById("spoon_716406").orElseThrow().getNutrition();
+        service.update("spoon_716406", patch("{\"name\":\"Tên mới\"}"), "Bearer x");
+        service.update("vn_cha_gio", patch("{\"name\":\"Tên mới\"}"), "Bearer x");
+        assertThat(repo.findById("spoon_716406").orElseThrow().getNutrition()).isEqualTo(original);
+        assertThat(repo.findById("vn_cha_gio").orElseThrow().getNutrition()).isNull();
+
+        service.update("vn_cha_gio", patch("{\"servings\":2}"), "Bearer x");
+        assertThat(repo.findById("vn_cha_gio").orElseThrow().getNutrition()).isNotNull();
+    }
+
     @Test
     void staleUpdateIsRejected() {
         repo.save(recipe("a", "Món a"));
@@ -206,7 +220,7 @@ class RecipePersistenceTest {
             r.setCookTimeMinutes(r.getCookTimeMinutes() + 1);
             repo.save(r);
         }
-        Set<String> all = repo.findAll().stream().map(Recipe::getId).collect(Collectors.toSet());
+        List<String> all = repo.findAll(Sort.by("id")).stream().map(Recipe::getId).toList();
         for (String path : List.of("/recipes", "/recipes/with-ingredients")) {
             List<String> seen = new ArrayList<>();
             JsonNode page;
@@ -216,7 +230,7 @@ class RecipePersistenceTest {
                         .andReturn().getResponse().getContentAsByteArray());
                 page.get("content").forEach(r -> seen.add(r.get("id").asText()));
             } while (!page.get("last").asBoolean());
-            assertThat(seen).as(path).isSorted().containsExactlyInAnyOrderElementsOf(all);
+            assertThat(seen).as(path).containsExactlyElementsOf(all);
         }
     }
 }

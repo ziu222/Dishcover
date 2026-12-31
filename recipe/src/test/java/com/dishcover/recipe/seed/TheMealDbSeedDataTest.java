@@ -53,7 +53,8 @@ class TheMealDbSeedDataTest {
     /** Từ vựng dietary_flags được phép — dùng chung cho cả 2 nguồn seed để không trôi mỗi nơi một kiểu. */
     private static final Set<String> ALLOWED_FLAGS = Set.of(
             "contains_meat", "contains_seafood", "contains_egg", "contains_dairy",
-            "contains_gluten", "contains_nuts", "contains_sesame", "vegetarian", "vegan");
+            "contains_gluten", "contains_nuts", "contains_sesame", "contains_soy", "contains_peanut",
+            "vegetarian", "vegan");
 
     private static final Pattern MEAT = Pattern.compile(
             "\\b(beef|pork|lamb|mutton|bacon|ham|chicken|turkey|duck|steak|mince|minced|sausage|chorizo|veal|liver)\\b",

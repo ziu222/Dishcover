@@ -84,17 +84,46 @@ class RecipeSeedDataTest {
             assertTrue(r.get("steps").size() > 0, "món phải có bước nấu");
             assertTrue(ids.add(r.get("_id").asText()), "trùng _id: " + r.get("_id").asText());
         }
-        assertEquals(10, recipes.size(), "batch món Việt hiện có 10 công thức");
+        assertTrue(recipes.size() >= 100, "catalog món Việt phải có ít nhất 100 công thức");
     }
 
-    /** Bữa cơm chỉ ghép được món đã phân loại, và chỉ tính được lượng mua khi biết khẩu phần. */
+    @Test
+    void detailedCatalogHasPortionsSourcesAndConsistentTimes() throws Exception {
+        for (JsonNode r : loadVnRecipes()) {
+            String name = r.path("name").asText();
+            assertEquals(4, r.path("servings").asInt(), name);
+            assertTrue(r.path("steps").size() >= 5, name);
+            int duration = 0;
+            int order = 1;
+            for (JsonNode step : r.path("steps")) {
+                assertEquals(order++, step.path("order").asInt(), name);
+                assertTrue(step.path("duration_minutes").asInt() > 0, name);
+                assertFalse(step.path("heat").asText().isBlank(), name);
+                duration += step.path("duration_minutes").asInt();
+            }
+            assertEquals(duration, r.path("cook_time_minutes").asInt(), name);
+            assertEquals(duration, r.path("prep_time_minutes").asInt() + r.path("cooking_time_minutes").asInt(), name);
+            assertTrue(r.path("sources").size() > 0, name);
+            for (JsonNode source : r.path("sources")) {
+                assertTrue(source.path("url").asText().startsWith("https://"), name);
+                assertFalse(source.path("title").asText().isBlank(), name);
+            }
+            for (JsonNode ingredient : r.path("ingredients")) {
+                assertTrue(ingredient.path("amount").asDouble() > 0, name);
+                assertFalse(ingredient.path("unit").asText().isBlank(), name);
+            }
+        }
+    }
+
+    /** Bữa cơm chỉ ghép được món đã phân loại (chè thì không ghép), và chỉ tính được lượng mua khi biết khẩu phần. */
     @Test
     void everyVietnameseDishHasDishTypeAndServings() throws Exception {
         java.util.Map<String, Integer> count = new java.util.TreeMap<>();
         for (JsonNode r : loadVnRecipes()) {
             assertTrue(r.path("servings").asInt() >= 1, "thiếu khẩu phần: " + r.get("name").asText());
+            assertEquals(r.get("tags").toString().contains("món chè"), !r.hasNonNull("dish_type"), r.get("name").asText());
             count.merge(r.path("dish_type").asText(), 1, Integer::sum);
         }
-        assertEquals(java.util.Map.of("MAIN", 5, "SOUP", 3, "VEGETABLE", 1, "ONE_DISH", 1), count);
+        assertEquals(java.util.Map.of("MAIN", 42, "SOUP", 15, "VEGETABLE", 10, "ONE_DISH", 30, "", 4), count);
     }
 }

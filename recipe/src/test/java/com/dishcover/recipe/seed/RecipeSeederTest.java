@@ -84,6 +84,15 @@ class RecipeSeederTest {
                 n.get("incomplete").asBoolean()));
     }
 
+    /** Món Việt chưa có số dinh dưỡng đáng tin (nguyên liệu thiếu số, dầu chiên không ăn hết). */
+    @Test
+    void missingNutritionStaysEmpty() {
+        assertThat(files.get("vn_cha_gio").get("nutrition_status").asText()).isEqualTo("not_calculated");
+        assertThat(saved.get("vn_cha_gio").getServings()).isEqualTo(4);
+        assertThat(saved.get("vn_cha_gio").getNutrition()).isNull();
+        assertThat(saved.get("vn_cha_gio").getSources()).isNotEmpty();
+    }
+
     @Test
     void ingredientValuesComeFromFile() {
         files.forEach((id, file) -> {
