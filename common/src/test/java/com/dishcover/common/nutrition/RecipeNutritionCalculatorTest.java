@@ -47,6 +47,17 @@ class RecipeNutritionCalculatorTest {
     }
 
     @Test
+    void knownIngredientWithoutNutritionStillMarksTheEstimateIncomplete() {
+        assertTrue(catalog.lookup("khoai mỡ").isPresent());
+        RecipeNutrition result = calculator.calculate(List.of(
+                new NutritionIngredientLine("khoai mo", 100.0, "g"),
+                new NutritionIngredientLine("trung ga", 1.0, "quả")
+        ), 1);
+        assertTrue(result.incomplete());
+        assertEquals(77.5, result.caloriesPerServing(), 0.1);
+    }
+
+    @Test
     void missingServingsDefaultsToOne() {
         RecipeNutrition withNull = calculator.calculate(
                 List.of(new NutritionIngredientLine("gao", 100.0, "g")), null);

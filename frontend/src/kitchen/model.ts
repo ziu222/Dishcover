@@ -155,6 +155,8 @@ const flagGroups: [string, string[], string][] = [
   ['contains_egg', ['trung'], 'trứng'],
   ['contains_gluten', ['gluten'], 'gluten'],
   ['contains_sesame', ['me'], 'mè'],
+  ['contains_soy', ['dau_nanh'], 'đậu nành'],
+  ['contains_peanut', ['dau_phong'], 'đậu phộng'],
   ['contains_nuts', ['hat', 'dau_phong'], 'các loại hạt'],
 ]
 // Bản sao của DietSafety.java để cảnh báo trên trang công thức và lọc bản xem thử. Đổi quy tắc bên đó

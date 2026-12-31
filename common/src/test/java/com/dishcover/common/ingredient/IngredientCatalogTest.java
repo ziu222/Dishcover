@@ -165,16 +165,24 @@ class IngredientCatalogTest {
     }
 
     @Test
-    void everyEntryHasCompleteNutritionData() {
-        // Guard cho phần "tính calo" (common/nutrition) — mọi mục catalog PHẢI có đủ 4 số dinh dưỡng
-        // + defaultState hợp lệ, không được bỏ sót khi thêm nguyên liệu mới (khác unitToGram, được
-        // phép null cho nguyên liệu không dùng đơn vị đếm).
+    void nutritionIsEitherCompleteOrExplicitlyUnavailable() {
+        // Nguyên liệu mới vẫn cần chuẩn hóa/dị ứng khi chưa có nguồn dinh dưỡng.
+        // Không bịa số 0 để lấp dữ liệu: hoặc đủ bốn số + trạng thái, hoặc cả nhóm đều null.
         for (IngredientEntry e : catalog.entries()) {
+            if (e.caloriesPer100g() == null) {
+                assertNull(e.proteinPer100g(), e.normalizedName() + " dữ liệu dinh dưỡng dở dang");
+                assertNull(e.carbPer100g(), e.normalizedName() + " dữ liệu dinh dưỡng dở dang");
+                assertNull(e.fatPer100g(), e.normalizedName() + " dữ liệu dinh dưỡng dở dang");
+                assertNull(e.defaultState(), e.normalizedName() + " chưa có cơ sở trạng thái dinh dưỡng");
+                continue;
+            }
             assertNotNull(e.caloriesPer100g(), e.normalizedName() + " thiếu caloriesPer100g");
             assertNotNull(e.proteinPer100g(), e.normalizedName() + " thiếu proteinPer100g");
             assertNotNull(e.carbPer100g(), e.normalizedName() + " thiếu carbPer100g");
             assertNotNull(e.fatPer100g(), e.normalizedName() + " thiếu fatPer100g");
             assertTrue(e.caloriesPer100g() >= 0, e.normalizedName() + " calo âm");
+            assertTrue(e.proteinPer100g() >= 0 && e.carbPer100g() >= 0 && e.fatPer100g() >= 0,
+                    e.normalizedName() + " macro âm");
             assertTrue("RAW".equals(e.defaultState()) || "COOKED".equals(e.defaultState()),
                     e.normalizedName() + " defaultState phải là RAW hoặc COOKED, hiện: " + e.defaultState());
         }
