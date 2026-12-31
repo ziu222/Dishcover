@@ -5043,5 +5043,200 @@
     "fatPer100g": null,
     "defaultState": null,
     "unitToGram": {}
+  },
+  {
+    "canonicalName": "Men nở",
+    "normalizedName": "men no",
+    "aliases": [],
+    "category": "gia_vi",
+    "shelfLifeDays": 365,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bột chiên xù",
+    "normalizedName": "bot chien xu",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 180,
+    "allergenGroups": [
+      "trung",
+      "gluten"
+    ],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Trứng cút lộn",
+    "normalizedName": "trung cut lon",
+    "aliases": [],
+    "category": "trung_sua",
+    "shelfLifeDays": 5,
+    "allergenGroups": [
+      "trung"
+    ],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bia",
+    "normalizedName": "bia",
+    "aliases": [],
+    "category": "gia_vi",
+    "shelfLifeDays": 180,
+    "allergenGroups": [
+      "gluten"
+    ],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bột rau câu",
+    "normalizedName": "bot rau cau",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 365,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bún gạo khô",
+    "normalizedName": "bun gao kho",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 365,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bánh canh",
+    "normalizedName": "banh canh",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 3,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Sữa đậu nành",
+    "normalizedName": "sua dau nanh",
+    "aliases": [],
+    "category": "dau_hat",
+    "shelfLifeDays": 5,
+    "allergenGroups": [
+      "dau_nanh"
+    ],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Nếp cẩm",
+    "normalizedName": "nep cam",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 180,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Cốm dẹp",
+    "normalizedName": "com dep",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 5,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Đậu hũ chao",
+    "normalizedName": "dau hu chao",
+    "aliases": [
+      "Chao đậu hũ"
+    ],
+    "category": "gia_vi",
+    "shelfLifeDays": 180,
+    "allergenGroups": [
+      "dau_nanh"
+    ],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Ớt bột",
+    "normalizedName": "ot bot",
+    "aliases": [],
+    "category": "gia_vi",
+    "shelfLifeDays": 365,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Kỷ tử",
+    "normalizedName": "ky tu",
+    "aliases": [],
+    "category": "do_kho",
+    "shelfLifeDays": 180,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
   }
 ]
