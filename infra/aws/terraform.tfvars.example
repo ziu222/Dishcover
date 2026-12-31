@@ -3,7 +3,6 @@ aws_region  = "ap-southeast-1"
 github_repo = "ziu222/Dishcover"
 
 postgres_master_password = "CHANGE-ME-strong-password"
-mongo_root_password      = "CHANGE-ME-strong-password"
 jwt_secret                = "CHANGE-ME-at-least-32-characters-random"
 internal_service_secret   = "CHANGE-ME-random"
 

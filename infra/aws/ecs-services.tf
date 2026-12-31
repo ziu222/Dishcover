@@ -30,7 +30,6 @@ locals {
     { name = "JWT_SECRET", valueFrom = aws_secretsmanager_secret.jwt_secret.arn },
     { name = "INTERNAL_SERVICE_SECRET", valueFrom = aws_secretsmanager_secret.internal_service_secret.arn },
     { name = "POSTGRES_PASSWORD", valueFrom = aws_secretsmanager_secret.postgres_password.arn },
-    { name = "MONGO_ROOT_PASSWORD", valueFrom = aws_secretsmanager_secret.mongo_password.arn },
     { name = "GEMINI_API_KEY", valueFrom = aws_secretsmanager_secret.gemini_api_key.arn },
     { name = "OPENAI_API_KEY", valueFrom = aws_secretsmanager_secret.openai_api_key.arn },
     { name = "MAIL_PASSWORD", valueFrom = aws_secretsmanager_secret.mail_password.arn },
@@ -56,9 +55,6 @@ resource "aws_ecs_task_definition" "app" {
     environment = concat(local.common_env, [
       { name = "POSTGRES_DB", value = "larder" },
       { name = "POSTGRES_USER", value = "larder_app" },
-      { name = "MONGO_DB", value = "recipe_matcher_db" },
-      { name = "MONGO_ROOT_USER", value = "larder_app" },
-      { name = "MONGO_HOST", value = "mongo.${var.project}.local" },
       { name = "KAFKA_BOOTSTRAP_SERVERS", value = "kafka.${var.project}.local:9092" },
       { name = "MAIL_USERNAME", value = var.mail_username },
       { name = "FRONTEND_URL", value = "https://www.${var.domain_name}" },
@@ -129,5 +125,5 @@ resource "aws_ecs_service" "app" {
     }
   }
 
-  depends_on = [aws_ecs_service.mongo, aws_ecs_service.kafka]
+  depends_on = [aws_ecs_service.kafka]
 }

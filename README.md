@@ -34,7 +34,7 @@ flowchart LR
         User --> UserDb[(PostgreSQL\nuser_service)]
         Matching --> MatchingDb[(PostgreSQL\nmatching_service + pgvector)]
         Notification --> NotificationDb[(PostgreSQL\nnotification_service)]
-        Recipe --> Mongo[(MongoDB\nrecipe_matcher_db)]
+        Recipe --> RecipeDb[(PostgreSQL\nrecipe_service)]
 
         Rag --> Matching
         Rag --> Recipe
@@ -54,7 +54,7 @@ flowchart LR
     Notification --> SMTP[SMTP\nemail cảnh báo hết hạn]
     User --> SMTP2[SMTP\nOTP xác thực đăng ký]
 
-    Mongo -. CDC, planned .-> Search
+    RecipeDb -. CDC, planned .-> Search
 
     classDef planned fill:#f8f9fa,stroke:#9ca3af,stroke-dasharray: 5 5,color:#4b5563;
 ```
@@ -62,7 +62,7 @@ flowchart LR
 Nguyên tắc kiến trúc:
 
 - **Database-per-service ở mức logic**: mỗi service chỉ truy cập schema/database của mình; trao đổi liên service đi qua REST API (trừ Inventory → Notification qua Kafka, bất đồng bộ có chủ đích).
-- PostgreSQL dùng chung một instance với bốn schema (`user_service`, `inventory_service`, `matching_service`, `notification_service`, đều dùng Flyway migration); Recipe Service dùng MongoDB riêng (`recipe_matcher_db`).
+- PostgreSQL dùng chung một instance với năm schema (`user_service`, `inventory_service`, `recipe_service`, `matching_service`, `notification_service`), đều dùng Flyway migration.
 - Chỉ API Gateway expose port ra ngoài; mọi service khác chỉ giao tiếp nội bộ.
 - Mọi lời gọi API ngoài (LLM, Vision) bọc Circuit Breaker + TimeLimiter (Resilience4j) và có fallback hữu ích — không bao giờ màn hình lỗi trắng.
 - Nhận diện ảnh luôn có bước người dùng xác nhận trước khi ghi DB (human-in-the-loop).
@@ -76,13 +76,12 @@ Nguyên tắc kiến trúc:
 | Frontend | React + TypeScript (Vite), Tailwind CSS v4, Framer Motion, Phosphor Icons |
 | Backend | Java 21, Spring Boot 3.5.3 |
 | Microservices | Spring Cloud Gateway, Config Server (skeleton) |
-| Dữ liệu quan hệ | PostgreSQL 16 + pgvector |
-| Dữ liệu công thức | MongoDB 7 |
+| Dữ liệu | PostgreSQL 16 (JSONB cho nguyên liệu và bước nấu) + pgvector |
 | AI | Spring AI — Gemini/Groq/OpenAI (LLM), OpenAI embeddings, OpenAI Vision |
 | Sự kiện bất đồng bộ | Kafka (KRaft mode) — chỉ cho cảnh báo hết hạn nguyên liệu |
 | Độ bền lời gọi ngoài | Resilience4j (Circuit Breaker + TimeLimiter) |
 | Hình ảnh | Cloudinary |
-| Hạ tầng | AWS ECS Fargate + RDS PostgreSQL + Mongo/Kafka tự host trong ECS + S3/CloudFront, quản lý bằng Terraform |
+| Hạ tầng | AWS ECS Fargate + RDS PostgreSQL + Kafka tự host trong ECS + S3/CloudFront, quản lý bằng Terraform |
 
 ## Thành phần và cổng mặc định
 
@@ -92,7 +91,7 @@ Nguyên tắc kiến trúc:
 | Config Server | 8888 | Cấu hình tập trung (native backend, skeleton) |
 | User Service | 8081 | Đăng ký/đăng nhập, xác thực email OTP, JWT, sở thích ăn uống — `user_service` |
 | Inventory Service | 8082 | Tủ lạnh ảo, hạn dùng, quét cảnh báo hết hạn — `inventory_service` |
-| Recipe Service | 8083 | CRUD công thức — MongoDB `recipe_matcher_db` |
+| Recipe Service | 8083 | CRUD công thức — `recipe_service` |
 | Matching Service | 8084 | Chấm điểm công thức (6 `ScoringRule`), embedding cho RAG — `matching_service` + pgvector |
 | RAG Service | 8085 | Chatbot dựa trên công thức thật (hybrid retrieval) |
 | Image Service | 8086 | Nhận diện nguyên liệu từ ảnh, không tự ghi dữ liệu |
@@ -139,7 +138,7 @@ Module `common` có:
 - Bảng hạn dùng mặc định theo category, dùng làm fallback cho nguyên liệu ngoài catalog.
 - `IngredientWeights` (essential=1.0, phụ=0.3) dùng chung giữa Recipe và Matching.
 
-Recipe Service có 153 công thức đã seed thật (10 món Việt tự soạn, 52 từ TheMealDB, 30 từ Spoonacular theo hướng ăn uống chay/gymer/vận động viên) và đã index đầy đủ embedding cho vector search. Mọi nguyên liệu của công thức phải có `essential` và `weight` để phục vụ Matching và RAG.
+Recipe Service có 161 công thức đã seed thật (10 món Việt tự soạn, 27 món Âu, 94 từ TheMealDB, 30 từ Spoonacular theo hướng ăn uống chay/gymer/vận động viên) và đã index đầy đủ embedding cho vector search. Mọi nguyên liệu của công thức phải có `essential` và `weight` để phục vụ Matching và RAG.
 
 ## Chạy môi trường phát triển
 
@@ -159,13 +158,12 @@ docker compose ps
 cd ..
 ```
 
-PostgreSQL mở ở `localhost:5432`, MongoDB ở `localhost:27017` (hoặc `27018` nếu bị trùng cổng máy khác — xem `MONGO_HOST_PORT` trong `.env`).
+PostgreSQL mở ở `localhost:5432`.
 
 ### 2. Đặt biến môi trường cho service
 
 ```powershell
 $env:POSTGRES_PASSWORD = "<mật khẩu trong docker-setup/.env>"
-$env:MONGO_ROOT_PASSWORD = "<mật khẩu trong docker-setup/.env>"
 $env:JWT_SECRET = "<chuỗi ngẫu nhiên tối thiểu 32 ký tự>"
 $env:INTERNAL_SERVICE_SECRET = "<chuỗi ngẫu nhiên>"
 ```
@@ -179,13 +177,18 @@ Các service AI (`rag`, `image`) cần thêm `GEMINI_API_KEY`/`OPENAI_API_KEY` t
 .\mvnw.cmd test
 ```
 
+Test của Recipe chạy trên PostgreSQL ở bước 1 (schema riêng `recipe_service_test`) và cần `POSTGRES_PASSWORD`; các module khác dùng H2.
+
 ### 4. Chạy service (mỗi service một cửa sổ terminal, không kèm `-am`)
 
 ```powershell
 .\mvnw.cmd -pl user spring-boot:run
 .\mvnw.cmd -pl inventory spring-boot:run
-# ... tương tự cho recipe, matching, rag, image, notification, gateway
+.\mvnw.cmd -pl recipe spring-boot:run "-Dspring-boot.run.profiles=seed"
+# ... tương tự cho matching, rag, image, notification, gateway
 ```
+
+Profile `seed` nạp công thức mẫu khi bảng `recipes` còn trống. Đã có công thức thì bỏ qua, nên sửa file seed không cập nhật dữ liệu đã nạp.
 
 ### 5. Chạy frontend
 
@@ -212,13 +215,13 @@ Hạ tầng có thể bật/tắt để tiết kiệm chi phí giữa các lần
 ├── gateway/         # API Gateway (skeleton)
 ├── user/            # User/Auth service — JWT, OTP email, dietary preferences
 ├── inventory/       # Virtual fridge service — CRUD, expiry scanner
-├── recipe/          # Recipe service, MongoDB seed data
+├── recipe/          # Recipe service — CRUD công thức, dữ liệu seed
 ├── matching/        # Scoring engine (ScoringRule chain) và pgvector store
 ├── rag/             # RAG chatbot (hybrid retrieval)
 ├── image/           # Vision-based ingredient recognition
 ├── notification/    # Cảnh báo hết hạn nguyên liệu qua Kafka
 ├── frontend/        # React + Vite + TypeScript SPA
-├── docker-setup/    # PostgreSQL, MongoDB, Kafka cho môi trường dev
+├── docker-setup/    # PostgreSQL, Kafka cho môi trường dev
 ├── infra/aws/       # Terraform — ECS Fargate, RDS, S3/CloudFront
 ├── docs/            # Specs, kiến trúc, hướng dẫn deploy
 └── scripts/         # Công cụ lấy và transform dữ liệu seed
@@ -226,10 +229,10 @@ Hạ tầng có thể bật/tắt để tiết kiệm chi phí giữa các lần
 
 ## Lộ trình hiện tại
 
-- [x] Maven multi-module, Docker Compose (Postgres + pgvector, MongoDB), Vietnamese normalizer + Ingredient Catalog.
+- [x] Maven multi-module, Docker Compose (Postgres + pgvector), Vietnamese normalizer + Ingredient Catalog.
 - [x] User Service — JWT, xác thực email OTP, dietary preferences, calorie goal.
 - [x] Inventory Service — tủ lạnh ảo với ba mức Còn nhiều / Sắp hết / Hết, quét hạn dùng.
-- [x] Recipe Service — CRUD công thức, 153 công thức seed thật.
+- [x] Recipe Service — CRUD công thức, 161 công thức seed thật.
 - [x] Matching Service — 6 `ScoringRule`, circuit breaker cho 3 HTTP client.
 - [x] RAG chatbot — giai đoạn A (keyword+Matching) và B (vector search pgvector).
 - [x] Image Recognition — OpenAI Vision, human-in-the-loop.
@@ -241,7 +244,7 @@ Hạ tầng có thể bật/tắt để tiết kiệm chi phí giữa các lần
 
 ## Quy ước đóng góp
 
-- DTO không được là JPA/Mongo entity; controller xác thực input bằng `@Valid`.
+- DTO không được là JPA entity; controller xác thực input bằng `@Valid`.
 - Mỗi service giữ cấu trúc `controller / service / repository / client / config / dto / exception` và có `@RestControllerAdvice` riêng kế thừa `CommonExceptionHandler`.
 - Secret chỉ nằm trong biến môi trường, Secrets Manager (AWS) hoặc Config Server; không commit `.env`, API key, JWT secret hay connection string chứa password.
 - Kiểm tra `git diff` và dấu hiệu secret trước mỗi commit; dùng Conventional Commits, không thêm `Co-Authored-By`.

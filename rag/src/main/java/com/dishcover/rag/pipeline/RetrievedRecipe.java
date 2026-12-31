@@ -7,7 +7,7 @@ import java.util.List;
  * về {@code sourceRecipeIds} cho client — tách khỏi {@code RecipeMatchDto} (DTO của Matching
  * Service) để pipeline nội bộ của RAG không phụ thuộc trực tiếp shape response bên ngoài.
  *
- * @param recipeId           id công thức bên Recipe Service (MongoDB {@code _id})
+ * @param recipeId           id công thức bên Recipe Service
  * @param name                tên công thức
  * @param slug                slug công thức
  * @param matchedIngredients  nguyên liệu công thức khớp với nguyên liệu người dùng nhắc tới

@@ -31,7 +31,7 @@ export const services = [
   { name: 'API Gateway', role: 'Cửa duy nhất ra ngoài, xác thực JWT tập trung', store: '—' },
   { name: 'User Service', role: 'Account, email OTP, dietary preferences, calorie goal', store: 'PostgreSQL' },
   { name: 'Inventory Service', role: 'Virtual fridge, trừ kho sau khi nấu theo FEFO', store: 'PostgreSQL' },
-  { name: 'Recipe Service', role: 'Recipe document lồng nhau: ingredients, steps, nutrition', store: 'MongoDB' },
+  { name: 'Recipe Service', role: 'Công thức, nguyên liệu và bước nấu lưu dạng JSONB', store: 'PostgreSQL' },
   { name: 'Matching Service', role: 'Chuỗi scoring rule + vector search cho retrieval', store: 'PostgreSQL + pgvector' },
   { name: 'RAG Service', role: 'Hybrid retrieval 4 kênh rồi mới gọi LLM', store: '—' },
   { name: 'Image Service', role: 'Vision API đọc ảnh, luôn human-in-the-loop', store: '—' },
@@ -49,7 +49,7 @@ export const stack = [
   },
   {
     layer: 'Database',
-    items: ['PostgreSQL 16', 'pgvector (HNSW)', 'MongoDB 7', 'Flyway'],
+    items: ['PostgreSQL 16', 'pgvector (HNSW)', 'Flyway'],
   },
   {
     layer: 'AI',

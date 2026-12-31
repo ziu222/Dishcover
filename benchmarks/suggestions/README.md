@@ -20,11 +20,12 @@ Danh sách 20 món gợi ý trước và sau giống hệt nhau (`before-answer.
 
 **Điều kiện đo:** service, database và công cụ đo chạy chung một máy (i7-12850HX, RAM 32 GB, còn trống
 khoảng 1 GB), mỗi JVM tối đa 256 MB, gọi thẳng Matching, không qua Gateway. Đây không phải số production.
+Lúc đo, Recipe Service còn dùng MongoDB; hiện đã chuyển sang PostgreSQL.
 
 ## Chạy lại
 
 ```powershell
-docker compose -f docker-setup/docker-compose.yml up -d postgres mongo
+docker compose -f docker-setup/docker-compose.yml up -d postgres
 .\mvnw.cmd -DskipTests package -pl user,inventory,recipe,matching -am
 .\benchmarks\suggestions\services.ps1 start
 node --env-file=docker-setup/.env benchmarks/suggestions/load.mjs <nhãn> --concurrency=10

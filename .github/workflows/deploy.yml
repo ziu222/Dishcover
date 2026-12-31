@@ -1,7 +1,7 @@
 name: Deploy to AWS
 
 # ponytail: kích hoạt THỦ CÔNG (workflow_dispatch), không tự deploy mỗi lần merge master — hạ tầng
-# demo (ECS+RDS+Mongo/Kafka tự host) tốn phí theo giờ, không nên tự động tái tạo container ngoài ý
+# demo (ECS+RDS+Kafka tự host) tốn phí theo giờ, không nên tự động tái tạo container ngoài ý
 # muốn. Hạ tầng (Terraform, infra/aws/) apply bằng tay 1 lần từ máy có quyền — workflow này chỉ lo
 # rollout image mới lên ECS/CloudFront, KHÔNG chạy `terraform apply` (state Terraform là local, CI
 # không có quyền truy cập — xem infra/aws/providers.tf).

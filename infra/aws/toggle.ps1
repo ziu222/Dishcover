@@ -1,7 +1,7 @@
 # Ban PowerShell cua toggle.sh (dung khi may khong co Git Bash trong PATH hoac "bash" bi WSL chiem).
 # Dung: .\toggle.ps1 stop | .\toggle.ps1 start
 #
-# stop:  scale 10 ECS service (8 app + mongo + kafka) ve desired_count=0 + dung RDS
+# stop:  scale 9 ECS service (8 app + kafka) ve desired_count=0 + dung RDS
 #        -> het tien ECS Fargate ngay, RDS chi con phi storage (~$2/thang cho 20GB gp3).
 # start: bat RDS truoc (mat 2-5 phut "available"), roi scale ECS service lai ve 1.
 #
@@ -18,7 +18,7 @@ param(
 $ErrorActionPreference = "Stop"
 $Cluster = "dishcover"
 $DbInstance = "dishcover-pg"
-$Services = @("gateway", "user", "inventory", "recipe", "matching", "rag", "image", "notification", "mongo", "kafka")
+$Services = @("gateway", "user", "inventory", "recipe", "matching", "rag", "image", "notification", "kafka")
 
 if ($Action -eq "stop") {
     Write-Host "Scale $($Services.Count) ECS service ve 0..."

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
  * giới "Matching = business logic + DB, không gọi AI ngoài" đã có từ đầu dự án. Vẫn yêu cầu JWT hợp
  * lệ như mọi endpoint {@code /internal/*} khác (route Gateway là prefix match phẳng).
  *
- * <p><b>Luồng index</b>: Recipe Service (sau khi lưu MongoDB) tự dựng văn bản đại diện, gọi RAG
+ * <p><b>Luồng index</b>: Recipe Service (sau khi lưu công thức) tự dựng văn bản đại diện, gọi RAG
  * {@code POST /internal/embed} lấy vector, rồi gọi {@link #index} ở đây để lưu — best-effort, lỗi
  * ở bước nào cũng KHÔNG chặn việc lưu công thức (xem RecipeService phía Recipe Service).</p>
  *

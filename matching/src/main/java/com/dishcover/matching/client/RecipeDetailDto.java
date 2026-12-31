@@ -6,7 +6,7 @@ import java.util.List;
  * Map response của GET /recipes/{id} và từng phần tử của GET /recipes/with-ingredients — chỉ lấy
  * field cần dùng để chấm điểm.
  *
- * @param id id công thức bên MongoDB (Recipe Service)
+ * @param id id công thức bên Recipe Service
  * @param name tên hiển thị của công thức
  * @param slug slug dùng cho URL thân thiện
  * @param imageUrl URL ảnh minh họa công thức, có thể null

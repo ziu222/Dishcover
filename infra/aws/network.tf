@@ -45,12 +45,12 @@ resource "aws_security_group" "public" {
   tags = { Project = var.project }
 }
 
-# 1 security group dùng chung cho mọi service nội bộ + RDS + Mongo + Kafka (self-referencing —
+# 1 security group dùng chung cho mọi service nội bộ + RDS + Kafka (self-referencing —
 # ponytail: đơn giản hơn 1 SG riêng cho từng cặp service, đủ an toàn vì tất cả đều là tài nguyên
 # của cùng 1 project, không có tenant khác trong VPC).
 resource "aws_security_group" "internal" {
   name        = "${var.project}-internal"
-  description = "Internal traffic - ECS service, RDS, Mongo, Kafka"
+  description = "Internal traffic - ECS service, RDS, Kafka"
   vpc_id      = data.aws_vpc.default.id
 
   ingress {
@@ -62,7 +62,7 @@ resource "aws_security_group" "internal" {
   }
 
   ingress {
-    description = "Everything in this SG talks to each other (service-to-service, Postgres 5432, Mongo 27017, Kafka 9092)"
+    description = "Everything in this SG talks to each other (service-to-service, Postgres 5432, Kafka 9092)"
     from_port   = 0
     to_port     = 65535
     protocol    = "tcp"

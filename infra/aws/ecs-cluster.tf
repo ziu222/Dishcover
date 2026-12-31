@@ -21,7 +21,7 @@ resource "aws_cloudwatch_log_group" "app" {
 }
 
 resource "aws_cloudwatch_log_group" "datastores" {
-  for_each          = toset(["mongo", "kafka"])
+  for_each          = toset(["kafka"])
   name              = "/ecs/${var.project}/${each.key}"
   retention_in_days = 7
 }

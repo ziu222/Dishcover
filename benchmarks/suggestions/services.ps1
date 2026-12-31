@@ -28,7 +28,6 @@ if ($Action -eq 'stop') { 'Stopped.'; return }
 foreach ($line in Get-Content "$root\docker-setup\.env") {
     if ($line -match '^\s*([A-Z_]+)=(.*)$') { Set-Item "env:$($Matches[1])" $Matches[2] }
 }
-if ($env:MONGO_HOST_PORT) { $env:MONGO_PORT = $env:MONGO_HOST_PORT }
 
 foreach ($service in 'user', 'inventory', 'recipe', 'matching') {
     $jar = Get-ChildItem "$root\$service\target\$service-*.jar" | Select-Object -First 1
