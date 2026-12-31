@@ -42,7 +42,7 @@ export function Find() {
     <>
       <h1>Tìm món</h1>
       {!catalog.loading && !catalog.error && <p className="catalog-count">{rows.length} món{query || level || tag ? ' phù hợp' : ' trong kho công thức'}</p>}
-      <a className="text-link" href="/downloads/100-mon-viet.xlsx" download>Tải Excel món Việt</a>
+      <a className="text-link" href="/downloads/300-mon-viet.xlsx" download>Tải Excel món Việt</a>
       <div className="filters">
         <label>
           <MagnifyingGlass />
