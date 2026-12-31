@@ -23,6 +23,8 @@ public final class DietSafety {
         EGG("contains_egg", Set.of("trung"), "trứng"),
         GLUTEN("contains_gluten", Set.of("gluten"), "gluten"),
         SESAME("contains_sesame", Set.of("me"), "mè"),
+        SOY("contains_soy", Set.of("dau_nanh"), "đậu nành"),
+        PEANUT("contains_peanut", Set.of("dau_phong"), "đậu phộng"),
         NUTS("contains_nuts", Set.of("hat", "dau_phong"), "các loại hạt");
 
         private final String flag;

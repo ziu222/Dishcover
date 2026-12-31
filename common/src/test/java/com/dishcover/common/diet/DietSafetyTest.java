@@ -122,5 +122,9 @@ class DietSafetyTest {
         assertEquals(List.of("nhãn công thức báo có sữa"),
                 conflicts(allergy("Sữa"), List.of("ca chua"), List.of("contains_dairy")));
         assertEquals(List.of(), conflicts(allergy("Cá"), List.of("tom"), List.of("contains_seafood")));
+        assertEquals(List.of("nhãn công thức báo có đậu nành"),
+                conflicts(allergy("Đậu nành"), List.of("ca chua"), List.of("contains_soy")));
+        assertEquals(List.of("nhãn công thức báo có đậu phộng"),
+                conflicts(allergy("Đậu phộng"), List.of("ca chua"), List.of("contains_peanut")));
     }
 }
