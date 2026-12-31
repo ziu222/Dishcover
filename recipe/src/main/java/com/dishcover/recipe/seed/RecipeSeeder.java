@@ -5,8 +5,8 @@ import com.dishcover.common.text.VietnameseTextNormalizer;
 import com.dishcover.recipe.entity.DishType;
 import com.dishcover.recipe.entity.Recipe;
 import com.dishcover.recipe.entity.RecipeIngredient;
+import com.dishcover.recipe.entity.RecipeSource;
 import com.dishcover.recipe.entity.RecipeStep;
-import com.dishcover.recipe.repository.RecipeRepository;
 import com.dishcover.recipe.service.RecipeService;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies.LowerCamelCaseStrategy;
@@ -28,8 +28,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Nạp công thức mẫu từ {@code classpath:seed/*.json}. Chỉ chạy khi bật profile "seed" và khi chưa có
- * công thức nào, nên sửa file seed không cập nhật dữ liệu đã nạp.
+ * Nạp công thức mẫu từ {@code classpath:seed/*.json}, chỉ chạy khi bật profile "seed". Thêm món còn thiếu
+ * và thay món có catalog_version mới; muốn sửa món đã nạp thì phải đổi catalog_version trong file.
  */
 @Component
 @Profile("seed")
@@ -44,28 +44,18 @@ public class RecipeSeeder implements CommandLineRunner {
             .addMixIn(RecipeNutrition.class, CamelCase.class)
             .build();
 
-    private final RecipeRepository repo;
     private final RecipeService service;
 
     /**
-     * @param repo    dùng để biết đã có công thức nào chưa
      * @param service đường ghi chung với API
      */
-    public RecipeSeeder(RecipeRepository repo, RecipeService service) {
-        this.repo = repo;
+    public RecipeSeeder(RecipeService service) {
         this.service = service;
     }
 
     @Override
     public void run(String... args) throws IOException {
-        long existing = repo.count();
-        if (existing > 0) {
-            log.info("Đã có {} công thức, bỏ qua seed.", existing);
-            return;
-        }
-        List<Recipe> recipes = loadAll();
-        service.importAll(recipes);
-        log.info("Đã seed {} công thức.", recipes.size());
+        log.info("Đã thêm hoặc cập nhật {} công thức mẫu.", service.importAll(loadAll()));
     }
 
     private static List<Recipe> loadAll() throws IOException {
@@ -88,13 +78,16 @@ public class RecipeSeeder implements CommandLineRunner {
             @JsonProperty("_id") String id, String name, String slug, int cookTimeMinutes, String difficulty,
             List<String> tags, List<String> dietaryFlags, List<RecipeIngredient> ingredients,
             List<RecipeStep> steps, Integer servings, RecipeNutrition nutrition,
-            String imageUrl, String videoUrl, Instant createdAt, DishType dishType
+            String imageUrl, String videoUrl, Instant createdAt, DishType dishType,
+            Integer prepTimeMinutes, Integer cookingTimeMinutes, List<RecipeSource> sources, String sourceNote,
+            String catalogVersion
     ) {
         Recipe toRecipe() {
             Recipe recipe = new Recipe(id, name, slug, cookTimeMinutes, difficulty, tags, dietaryFlags,
                     ingredients, steps, servings, nutrition, imageUrl, videoUrl, createdAt);
             recipe.setNormalizedName(VietnameseTextNormalizer.normalize(name));
             recipe.setDishType(dishType);
+            recipe.setCatalogInfo(prepTimeMinutes, cookingTimeMinutes, sources, sourceNote, catalogVersion);
             return recipe;
         }
     }

@@ -2,6 +2,7 @@ package com.dishcover.recipe;
 
 import com.dishcover.recipe.dto.RecipeDtos.UpdateRecipeRequest;
 import com.dishcover.recipe.entity.Recipe;
+import com.dishcover.recipe.entity.RecipeSource;
 import com.dishcover.recipe.exception.GlobalExceptionHandler;
 import com.dishcover.recipe.repository.RecipeRepository;
 import com.dishcover.recipe.seed.RecipeSeeder;
@@ -31,6 +32,7 @@ import java.util.stream.Collectors;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 /** Lưu trữ trên Postgres thật, schema recipe_service_test. Mỗi test bắt đầu với bảng rỗng. */
 @SpringBootTest
@@ -56,7 +58,7 @@ class RecipePersistenceTest {
     }
 
     private void seed() throws Exception {
-        new RecipeSeeder(repo, service).run();
+        new RecipeSeeder(service).run();
     }
 
     private UpdateRecipeRequest patch(String json) throws Exception {
@@ -83,7 +85,71 @@ class RecipePersistenceTest {
         assertThat(repo.countByCreatedAtAfter(Instant.now().minusSeconds(60))).isZero();
     }
 
-    /** Nạp dở dang thì lần sau thấy bảng không rỗng và bỏ qua, thiếu món mãi mãi. */
+    private static Recipe catalogRecipe(String name, String version, String imageUrl, String createdAt) {
+        Recipe recipe = new Recipe("vn_a", name, "slug-" + version, 30, "EASY", List.of("món canh"),
+                List.of("contains_soy"), List.of(), List.of(), 4, null, imageUrl, null, Instant.parse(createdAt));
+        recipe.setNormalizedName("mon a");
+        recipe.setCatalogInfo(20, 10, List.of(new RecipeSource("Trang nguồn", "https://example.com/a", "2026-12-30")),
+                "Chuẩn hóa cho 4 người", version);
+        return recipe;
+    }
+
+    /** Database đang chạy phải nhận được món mới mà không mất món người dùng tạo hay sửa. */
+    @Test
+    void seedAddsMissingRecipesAndKeepsTheRest() throws Exception {
+        seed();
+        long all = repo.count();
+        repo.deleteById("vn_ca_kho_to");
+        repo.save(recipe("cua_toi", "Món của tôi"));
+        Recipe other = repo.findAll().stream().filter(r -> r.getCatalogVersion() == null
+                && !r.getId().equals("cua_toi")).findFirst().orElseThrow();
+        other.setName("Đã sửa tay");
+        repo.save(other);
+        seed();
+        assertThat(repo.count()).isEqualTo(all + 1);
+        assertThat(repo.existsById("vn_ca_kho_to")).isTrue();
+        assertThat(repo.findById(other.getId()).orElseThrow().getName()).isEqualTo("Đã sửa tay");
+        assertThat(repo.findById("cua_toi").orElseThrow().getVersion()).isZero();
+    }
+
+    @Test
+    void newCatalogVersionReplacesContentButKeepsImageAndCreationDate() {
+        service.importAll(List.of(catalogRecipe("Bản cũ", "v1", "/da-tai-len.webp", "2026-07-21T00:00:00Z")));
+        Recipe newer = catalogRecipe("Bản mới", "v2", null, "2026-12-30T00:00:00Z");
+        assertThat(service.importAll(List.of(newer))).isEqualTo(1);
+
+        Recipe saved = repo.findById("vn_a").orElseThrow();
+        assertThat(saved).usingRecursiveComparison()
+                .ignoringFields("imageUrl", "createdAt", "updatedAt", "version", "nutrition").isEqualTo(newer);
+        assertThat(saved.getVersion()).isEqualTo(1L);
+        assertThat(saved.getImageUrl()).isEqualTo("/da-tai-len.webp");
+        assertThat(saved.getCreatedAt()).isEqualTo(Instant.parse("2026-07-21T00:00:00Z"));
+    }
+
+    @Test
+    void sameCatalogVersionKeepsLaterEdits() throws Exception {
+        Recipe seed = catalogRecipe("Bản gốc", "v1", null, "2026-12-30T00:00:00Z");
+        service.importAll(List.of(seed));
+        service.update("vn_a", patch("{\"name\":\"Admin sửa\"}"), "Bearer x");
+        assertThat(service.importAll(List.of(catalogRecipe("Bản gốc", "v1", null, "2026-12-30T00:00:00Z")))).isZero();
+        assertThat(repo.findById("vn_a").orElseThrow().getName()).isEqualTo("Admin sửa");
+    }
+
+    @Test
+    void detailReturnsTimesAndSources() throws Exception {
+        service.importAll(List.of(catalogRecipe("Món a", "v1", null, "2026-12-30T00:00:00Z"), recipe("b", "Món b")));
+        mvc.perform(get("/recipes/vn_a"))
+                .andExpect(jsonPath("$.prepTimeMinutes").value(20))
+                .andExpect(jsonPath("$.cookingTimeMinutes").value(10))
+                .andExpect(jsonPath("$.sources[0].title").value("Trang nguồn"))
+                .andExpect(jsonPath("$.sources[0].url").value("https://example.com/a"))
+                .andExpect(jsonPath("$.sources[0].accessedAt").value("2026-12-30"))
+                .andExpect(jsonPath("$.sourceNote").value("Chuẩn hóa cho 4 người"))
+                .andExpect(jsonPath("$.catalogVersion").value("v1"));
+        mvc.perform(get("/recipes/b")).andExpect(jsonPath("$.sources").isEmpty());
+    }
+
+    /** Nạp phải trọn vẹn hoặc không gì cả, không để lại danh sách thiếu món. */
     @Test
     void failedSeedLeavesTableEmpty() {
         assertThatThrownBy(() -> service.importAll(List.of(recipe("a", "Món a"), recipe("b", null))))
