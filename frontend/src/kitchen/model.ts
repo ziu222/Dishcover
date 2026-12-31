@@ -106,7 +106,7 @@ export const group = (r: RecipeSummary) => {
   if (existing !== undefined) return existing
   if (r.tags.some((t) => ['món canh', 'món súp'].includes(t))) return 1
   if (r.tags.some((t) => ['món rau', 'món chay'].includes(t))) return 2
-  if (r.tags.some((t) => ['cơm và bún mì', 'xôi và cháo', 'món bánh', 'món chè'].includes(t))) return 3
+  if (r.tags.some((t) => ['cơm và bún mì', 'xôi và cháo', 'món bánh', 'món chè', 'món lẩu', 'tráng miệng'].includes(t))) return 3
   return 0
 }
 export const imageUrl = (r: RecipeSummary) =>
