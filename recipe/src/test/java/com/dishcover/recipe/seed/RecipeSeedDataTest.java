@@ -124,7 +124,7 @@ class RecipeSeedDataTest {
             assertEquals(r.get("tags").toString().contains("món chè"), !r.hasNonNull("dish_type"), r.get("name").asText());
             count.merge(r.path("dish_type").asText(), 1, Integer::sum);
         }
-        assertEquals(java.util.Map.of("MAIN", 116, "SOUP", 15, "VEGETABLE", 26, "ONE_DISH", 30, "", 4), count);
+        assertEquals(java.util.Map.of("MAIN", 116, "SOUP", 38, "VEGETABLE", 26, "ONE_DISH", 75, "", 4), count);
     }
 
     /** Chế độ nấu hẹn giờ theo duration_minutes: "ninh 60 phút" trong bước ghi 15 phút là hẹn sai. */
