@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
@@ -122,7 +122,12 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
   const heading = useRef<HTMLHeadingElement>(null)
   const last = num === dish.steps.length
   const timerId = index + '-' + num
-  const [singlePeople, setSinglePeople] = useState(dishes[0].servings || 4)
+  const requestedServings = useLocation().state?.servings
+  const [singlePeople, setSinglePeople] = useState<number>(
+    Number.isInteger(requestedServings) && requestedServings >= 1 && requestedServings <= 12
+      ? requestedServings
+      : dishes[0].servings || 4,
+  )
   const people = date ? book.meals[date].people : singlePeople
   useEffect(() => {
     localStorage.setItem(key, JSON.stringify(progress))
