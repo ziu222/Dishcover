@@ -51,6 +51,19 @@ public class Recipe {
     /** Số khẩu phần — mẫu số chia calo/macro tổng thành calo/macro mỗi khẩu phần. Null khi không rõ. */
     private Integer servings;
 
+    /** Sơ chế và chờ. Cùng cookingTimeMinutes cộng lại bằng cookTimeMinutes; null khi không tách được. */
+    private Integer prepTimeMinutes;
+
+    private Integer cookingTimeMinutes;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    private List<RecipeSource> sources;
+
+    private String sourceNote;
+
+    /** Phiên bản danh mục mẫu đã nạp, null với món không thuộc danh mục có phiên bản. */
+    private String catalogVersion;
+
     /** Calo/macro mỗi khẩu phần (null khi thiếu servings), tính tại thời điểm ghi (create/update) qua RecipeNutritionCalculator. */
     @JdbcTypeCode(SqlTypes.JSON)
     private RecipeNutrition nutrition;
@@ -108,6 +121,44 @@ public class Recipe {
         this.imageUrl = imageUrl;
         this.videoUrl = videoUrl;
         this.createdAt = createdAt;
+    }
+
+    /**
+     * Thông tin chỉ có ở món thuộc danh mục mẫu.
+     *
+     * @param prepTimeMinutes    thời gian sơ chế và chờ
+     * @param cookingTimeMinutes thời gian chế biến
+     * @param sources            trang đã đọc khi biên soạn
+     * @param sourceNote         khác biệt so với nguồn
+     * @param catalogVersion     phiên bản danh mục
+     */
+    public void setCatalogInfo(Integer prepTimeMinutes, Integer cookingTimeMinutes, List<RecipeSource> sources,
+                               String sourceNote, String catalogVersion) {
+        this.prepTimeMinutes = prepTimeMinutes;
+        this.cookingTimeMinutes = cookingTimeMinutes;
+        this.sources = sources;
+        this.sourceNote = sourceNote;
+        this.catalogVersion = catalogVersion;
+    }
+
+    /** Thay nội dung bằng bản mới của danh mục, giữ mã, ngày tạo và ảnh đang có. */
+    public void upgradeTo(Recipe newer) {
+        name = newer.name;
+        normalizedName = newer.normalizedName;
+        slug = newer.slug;
+        cookTimeMinutes = newer.cookTimeMinutes;
+        difficulty = newer.difficulty;
+        dishType = newer.dishType;
+        tags = newer.tags;
+        dietaryFlags = newer.dietaryFlags;
+        ingredients = newer.ingredients;
+        steps = newer.steps;
+        servings = newer.servings;
+        nutrition = newer.nutrition;
+        imageUrl = imageUrl == null ? newer.imageUrl : imageUrl;
+        videoUrl = newer.videoUrl;
+        setCatalogInfo(newer.prepTimeMinutes, newer.cookingTimeMinutes, newer.sources, newer.sourceNote,
+                newer.catalogVersion);
     }
 
     /** @return id của công thức */
@@ -218,6 +269,31 @@ public class Recipe {
     /** @param servings số khẩu phần mới */
     public void setServings(Integer servings) {
         this.servings = servings;
+    }
+
+    /** @return thời gian sơ chế và chờ, null khi không tách được */
+    public Integer getPrepTimeMinutes() {
+        return prepTimeMinutes;
+    }
+
+    /** @return thời gian chế biến, null khi không tách được */
+    public Integer getCookingTimeMinutes() {
+        return cookingTimeMinutes;
+    }
+
+    /** @return trang đã đọc khi biên soạn, null khi không có */
+    public List<RecipeSource> getSources() {
+        return sources;
+    }
+
+    /** @return khác biệt so với nguồn */
+    public String getSourceNote() {
+        return sourceNote;
+    }
+
+    /** @return phiên bản danh mục đã nạp */
+    public String getCatalogVersion() {
+        return catalogVersion;
     }
 
     /** @return calo/macro mỗi khẩu phần */
