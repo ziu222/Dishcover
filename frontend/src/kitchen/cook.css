@@ -1,0 +1,284 @@
+.kitchen {
+  & .cook-page {
+    --inset: clamp(16px, 4vw, 32px);
+    width: min(100% - 28px, 700px);
+    margin: auto;
+    min-height: 100dvh;
+    padding: 6px 0 max(12px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  & .cook-side > .between {
+    color: var(--dim);
+    font-size: 13px;
+  }
+  & .cook-side > h2,
+  & .dish-tabs .photo,
+  & .dish-tabs small,
+  & .dish-tabs button > svg,
+  & .single-dish {
+    display: none;
+  }
+  & .dish-tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 6px;
+  }
+  & .dish-tabs button,
+  & .single-dish {
+    border: 1px solid var(--line);
+    background: var(--color-surface);
+    padding: 7px;
+    border-radius: 10px;
+    text-wrap: balance;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  & .dish-tabs button[aria-pressed='true'] {
+    background: var(--paper);
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+    color: var(--clay);
+    font-weight: 600;
+  }
+  & .timers > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--color-fresh-bg);
+    color: var(--olive);
+    margin: 8px 0 4px;
+    padding-left: 10px;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  & .timers > div > svg {
+    font-size: 21px;
+  }
+  & .timers strong {
+    flex: none;
+    margin-left: auto;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .timers .icon {
+    color: inherit;
+    font-size: 17px;
+  }
+  & .cook-book {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    min-width: 0;
+  }
+  & .cook-scene {
+    width: 100%;
+    height: clamp(96px, 16dvh, 200px);
+    object-fit: cover;
+    object-position: 50% 56%;
+  }
+  & .cooking-step {
+    padding: 16px var(--inset) 0;
+    flex: 1;
+  }
+  & .cooking-step .between {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--clay);
+  }
+  & .cooking-step .between span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  & .cooking-step .between svg {
+    font-size: 20px;
+  }
+  & .cooking-step strong {
+    flex: none;
+  }
+  & .step-track {
+    margin: 12px 0 16px;
+    display: flex;
+    gap: 6px;
+  }
+  & .step-track i {
+    flex: 1;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--color-line-soft);
+  }
+  & .step-track .passed {
+    background: var(--color-accent);
+  }
+  & .cooking-step h1 {
+    outline: none;
+    font-size: clamp(33px, 8vw, 48px);
+  }
+  & .cooking-step p {
+    font-size: clamp(21px, 4vw, 28px);
+    color: var(--color-ink);
+    line-height: 1.55;
+    margin: 12px 0 24px;
+  }
+  & .cooking-step .outline {
+    font-size: 17px;
+    color: var(--clay);
+    background: var(--color-accent-wash);
+    border: none;
+    min-height: 52px;
+    margin-bottom: 14px;
+  }
+  & .cooking-step .outline svg {
+    font-size: 24px;
+  }
+  & .cooking-step .outline:disabled {
+    color: var(--olive);
+    background: var(--color-fresh-bg);
+    opacity: 1;
+  }
+  & .cooking-step ul {
+    font-size: 16px;
+    margin: 4px 0 10px;
+  }
+  & .cooking-step li {
+    break-inside: avoid;
+    border-bottom: 1px dashed var(--line);
+  }
+  & .cooking-step label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 5px 0;
+    cursor: pointer;
+  }
+  & .cooking-step label small {
+    margin-left: auto;
+    font-size: 14px;
+    text-align: right;
+  }
+  & .cooking-step input:checked + span {
+    text-decoration: line-through;
+    color: var(--dim);
+  }
+  & .cook-controls {
+    display: flex;
+    gap: 12px;
+    position: sticky;
+    bottom: 0;
+    padding: 14px var(--inset) max(16px, env(safe-area-inset-bottom));
+    background: var(--paper);
+  }
+  & .cook-controls button {
+    font-size: 17px;
+    min-height: 56px;
+  }
+  & .cook-controls .outline {
+    min-width: 58px;
+    font-size: 24px;
+  }
+  @media (min-width: 600px) {
+    & .cooking-step ul {
+      columns: 2;
+      column-gap: 36px;
+      margin-block: 10px 16px;
+      font-size: 17px;
+    }
+    & .cooking-step label {
+      min-height: 52px;
+    }
+    & .cooking-step > small {
+      font-size: 14px;
+    }
+  }
+  @media (min-width: 880px) {
+    & .cook-page {
+      display: grid;
+      grid-template-columns: minmax(268px, 1fr) minmax(0, 2.1fr);
+      align-items: start;
+      gap: clamp(24px, 3vw, 44px);
+      width: min(100% - 72px, 1120px);
+      padding: clamp(28px, 6vh, 80px) 0;
+      overflow: visible;
+    }
+    & .cook-side {
+      position: sticky;
+      top: 20px;
+    }
+    & .cook-side > h2 {
+      display: block;
+      font-size: 48px;
+      margin: 22px 0 20px;
+    }
+    & .cook-side em {
+      color: var(--clay);
+    }
+    & .dish-tabs {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    & .dish-tabs button,
+    & .single-dish {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      font-size: 16px;
+      border-radius: 14px;
+      padding: 10px;
+      gap: 14px;
+    }
+    & .dish-tabs button:hover {
+      border-color: var(--color-accent);
+    }
+    & .dish-tabs .photo {
+      display: grid;
+      width: 26%;
+      min-height: 66px;
+      border-radius: 8px;
+    }
+    & .dish-tabs small {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      font-weight: 400;
+      margin-top: 6px;
+    }
+    & .dish-tabs button > svg {
+      display: block;
+      margin-left: auto;
+    }
+    & .timers:not(:empty) {
+      margin-top: 24px;
+    }
+    & .cook-book {
+      min-height: min(740px, 88dvh);
+    }
+    & .cook-scene {
+      height: clamp(150px, 27vh, 272px);
+    }
+    & .cooking-step {
+      padding-top: 24px;
+    }
+    & .cooking-step .between {
+      font-size: 16px;
+    }
+    & .step-track {
+      margin: 16px 0 26px;
+    }
+    & .cook-controls {
+      padding-block: 20px 28px;
+    }
+    & .cook-controls button {
+      font-size: 19px;
+      min-height: 60px;
+    }
+    & .cook-controls .outline {
+      min-width: 74px;
+      font-size: 26px;
+    }
+  }
+}
