@@ -138,7 +138,7 @@ Module `common` có:
 - Bảng hạn dùng mặc định theo category, dùng làm fallback cho nguyên liệu ngoài catalog.
 - `IngredientWeights` (essential=1.0, phụ=0.3) dùng chung giữa Recipe và Matching.
 
-Recipe Service có 252 công thức mẫu (101 món Việt tự soạn, có ghi nguồn tham khảo, 27 món Âu, 94 từ TheMealDB, 30 từ Spoonacular theo hướng ăn uống chay/gymer/vận động viên). Nạp mẫu không gọi AI, nên 91 món Việt mới chưa có embedding cho vector search và embedding của 10 món Việt cũ chưa theo nội dung mới. Mọi nguyên liệu của công thức phải có `essential` và `weight` để phục vụ Matching và RAG.
+Recipe Service có 451 công thức mẫu (300 món Việt tự soạn, có ghi nguồn tham khảo, 27 món Âu, 94 từ TheMealDB, 30 từ Spoonacular theo hướng ăn uống chay/gymer/vận động viên). Nạp mẫu không gọi AI, nên 290 món Việt mới chưa có embedding cho vector search và embedding của 10 món Việt cũ chưa theo nội dung mới. Mọi nguyên liệu của công thức phải có `essential` và `weight` để phục vụ Matching và RAG.
 
 ## Chạy môi trường phát triển
 
@@ -232,7 +232,7 @@ Hạ tầng có thể bật/tắt để tiết kiệm chi phí giữa các lần
 - [x] Maven multi-module, Docker Compose (Postgres + pgvector), Vietnamese normalizer + Ingredient Catalog.
 - [x] User Service — JWT, xác thực email OTP, dietary preferences, calorie goal.
 - [x] Inventory Service — tủ lạnh ảo với ba mức Còn nhiều / Sắp hết / Hết, quét hạn dùng.
-- [x] Recipe Service — CRUD công thức, 252 công thức mẫu.
+- [x] Recipe Service — CRUD công thức, 451 công thức mẫu.
 - [x] Matching Service — 6 `ScoringRule`, circuit breaker cho 3 HTTP client.
 - [x] RAG chatbot — giai đoạn A (keyword+Matching) và B (vector search pgvector).
 - [x] Image Recognition — OpenAI Vision, human-in-the-loop.

@@ -115,15 +115,34 @@ class RecipeSeedDataTest {
         }
     }
 
-    /** Bữa cơm chỉ ghép được món đã phân loại (chè thì không ghép), và chỉ tính được lượng mua khi biết khẩu phần. */
+    /** Bữa cơm chỉ ghép được món đã phân loại (chè, bánh ngọt, mứt, món ăn chơi thì không ghép), và chỉ tính được lượng mua khi biết khẩu phần. */
     @Test
     void everyVietnameseDishHasDishTypeAndServings() throws Exception {
         java.util.Map<String, Integer> count = new java.util.TreeMap<>();
         for (JsonNode r : loadVnRecipes()) {
             assertTrue(r.path("servings").asInt() >= 1, "thiếu khẩu phần: " + r.get("name").asText());
-            assertEquals(r.get("tags").toString().contains("món chè"), !r.hasNonNull("dish_type"), r.get("name").asText());
+            if (r.get("tags").toString().contains("món chè")) {
+                assertFalse(r.hasNonNull("dish_type"), r.get("name").asText());
+            }
             count.merge(r.path("dish_type").asText(), 1, Integer::sum);
         }
-        assertEquals(java.util.Map.of("MAIN", 42, "SOUP", 15, "VEGETABLE", 10, "ONE_DISH", 30, "", 4), count);
+        assertEquals(java.util.Map.of("MAIN", 116, "SOUP", 38, "VEGETABLE", 26, "ONE_DISH", 75, "", 45), count);
+    }
+
+    /** Chế độ nấu hẹn giờ theo duration_minutes: "ninh 60 phút" trong bước ghi 15 phút là hẹn sai. */
+    @Test
+    void stepTimeCoversTheTimeWrittenInItsText() throws Exception {
+        var time = java.util.regex.Pattern.compile("(\\d+)(?:[–-](\\d+))? (phút|giờ)");
+        for (JsonNode r : loadVnRecipes()) {
+            for (JsonNode step : r.get("steps")) {
+                var m = time.matcher(step.get("content").asText());
+                while (m.find()) {
+                    int written = Integer.parseInt(m.group(2) == null ? m.group(1) : m.group(2))
+                            * (m.group(3).equals("giờ") ? 60 : 1);
+                    assertTrue(step.get("duration_minutes").asInt() >= written,
+                            r.get("name").asText() + ", bước " + step.get("order").asInt() + ": " + m.group());
+                }
+            }
+        }
     }
 }
