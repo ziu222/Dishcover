@@ -4,6 +4,7 @@ import {
   ArrowsClockwise,
   ArrowRight,
   Users,
+  SunHorizon,
   CaretDown,
   Leaf,
   CheckCircle,
@@ -28,8 +29,9 @@ import {
   names,
   stockKey,
 } from './model'
-import { Sheet, Photo, Meta, BasketArt, PotArt, Notice, Back } from './ui'
+import { Sheet, Photo, Meta, Notice, Back } from './ui'
 import type { RecipeDetail } from '../types'
+import './today.css'
 
 export function Today() {
   const k = useKitchen()
@@ -129,8 +131,8 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
   if (chosen && meal.cooked) {
     const next = book.meals[day(1)]
     return (
-      <section className="notice finished">
-        <PotArt done />
+      <section className="paper finished">
+        <img alt="" src="/assets/kitchen/supper.webp" />
         <h1>Bữa tối đã xong!</h1>
         <p>Chúc cả nhà ngon miệng.</p>
         {next && (
@@ -162,40 +164,50 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
   return (
     <>
       {tomorrow && <Back to="/" label="Hôm nay" />}
-      <div className="split today">
-        <section>
-          <div className="between title-row">
-            <h1>
-              {tomorrow ? (
-                'Bữa ngày mai'
-              ) : chosen ? (
-                'Bữa tối nay'
-              ) : (
-                <>
-                  Tối nay <em>ăn gì?</em>
-                </>
-              )}
-            </h1>
-            <div className="title-actions">
+      <div className="today">
+        <header className="paper dinner-window">
+          <img alt="" src="/assets/kitchen/dusk.webp" fetchPriority="high" />
+          <time dateTime={date}>
+            <SunHorizon weight="duotone" />
+            {new Date(date + 'T12:00:00').toLocaleDateString('vi-VN', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+            })}
+          </time>
+          <h1>
+            {tomorrow ? (
+              'Bữa ngày mai'
+            ) : chosen ? (
+              'Bữa tối nay'
+            ) : (
+              <>
+                Tối nay <em>ăn gì?</em>
+              </>
+            )}
+          </h1>
+          <div className="title-actions">
+            <button
+              className="outline guests"
+              disabled={!!chosen}
+              onClick={() => setSheet('guests')}
+            >
+              <Users />
+              {guests} người{!chosen && <CaretDown />}
+            </button>
+            {dishes.length > 0 && <span className="dish-count">{dishes.length} món</span>}
+            {chosen && (
               <button
-                className="outline guests"
-                disabled={!!chosen}
-                onClick={() => setSheet('guests')}
+                className="icon"
+                aria-label="Tùy chọn bữa ăn"
+                onClick={() => setSheet('more')}
               >
-                <Users />
-                {guests} người{!chosen && <CaretDown />}
+                <DotsThree weight="bold" />
               </button>
-              {chosen && (
-                <button
-                  className="icon"
-                  aria-label="Tùy chọn bữa ăn"
-                  onClick={() => setSheet('more')}
-                >
-                  <DotsThree weight="bold" />
-                </button>
-              )}
-            </div>
+            )}
           </div>
+        </header>
+        <section>
           {chosen ? (
             <p className="hint chosen">
               <CheckCircle weight="fill" />
@@ -267,14 +279,18 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
         </section>
         <aside className="paper summary">
           <div className="shopping-preview">
-            <BasketArt />
             <h2>
+              {count || pantry.error || !dishes.length ? (
+                <Basket weight="duotone" />
+              ) : (
+                <CheckCircle weight="duotone" />
+              )}
               {pantry.error
                 ? 'Chưa rõ nguyên liệu'
                 : !dishes.length
                   ? 'Chưa có bữa phù hợp'
                   : count
-                    ? 'Phải mua'
+                    ? 'Cần mua thêm'
                     : 'Đã đủ đồ chính'}
             </h2>
             {!pantry.error && (
@@ -316,7 +332,7 @@ function Plan({ date, candidates }: { date: string; candidates: RecipeDetail[] }
                 disabled={!ids.length || pantry.error || invalid}
                 onClick={commit}
               >
-                Nấu bữa này <ArrowRight />
+                Chốt bữa này <ArrowRight />
               </button>
             ) : count ? (
               <>

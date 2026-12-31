@@ -317,17 +317,17 @@
     display: none;
   }
   @media (min-width: 880px) and (max-width: 1420px) {
-    &:has(.market, .pantry, .account-home, .preferences) .helper {
+    &:has(.today, .finished, .market, .pantry, .account-home, .preferences) .helper {
       width: 50px;
       padding: 0;
       right: 10px;
     }
-    &:has(.market, .pantry, .account-home, .preferences) .helper span {
+    &:has(.today, .finished, .market, .pantry, .account-home, .preferences) .helper span {
       display: none;
     }
   }
   @media (min-width: 880px) and (max-width: 1239px) {
-    &:has(.market, .pantry, .account-home, .preferences) .workspace {
+    &:has(.today, .finished, .market, .pantry, .account-home, .preferences) .workspace {
       width: calc(100% - 144px);
     }
   }
@@ -371,29 +371,6 @@
     margin: 12px 0;
     color: #7a4225;
   }
-  & .dish-list {
-    display: grid;
-    gap: 12px;
-  }
-  & .dish {
-    display: flex;
-    align-items: center;
-    min-height: 114px;
-    border-radius: 14px;
-    overflow: hidden;
-    background: var(--paper);
-    padding-right: 8px;
-    border: 1px solid var(--line);
-    gap: 4px;
-  }
-  & .dish > a {
-    display: flex;
-    gap: 12px;
-    align-self: stretch;
-    align-items: center;
-    flex: 1;
-    min-width: 0;
-  }
   & .photo {
     position: relative;
     overflow: hidden;
@@ -411,17 +388,6 @@
     height: 100%;
     object-fit: cover;
     transition: transform 0.35s ease-out;
-  }
-  & .dish .photo {
-    width: clamp(84px, 25vw, 150px);
-  }
-  & .dish h2 {
-    font-size: 21px;
-    line-height: 1.12;
-    margin: 6px 0;
-  }
-  & .dish a > div {
-    padding: 12px 0;
   }
   & .kind {
     color: var(--clay);
@@ -458,30 +424,12 @@
   & .swap svg {
     font-size: 19px;
   }
-  & .shopping-preview {
-    display: none;
-  }
-  & .to-buy {
-    margin: 14px 0 12px;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-  & .summary {
-    border: none;
-    background: none;
-    overflow: visible;
-  }
   & .actions {
     display: flex;
     align-items: center;
     gap: 4px;
     flex-direction: column;
     margin: 20px 0 0;
-  }
-  & .basket-art {
-    width: 190px;
-    margin: 0 auto 18px;
-    mix-blend-mode: multiply;
   }
   & .notice {
     text-align: center;
@@ -492,9 +440,6 @@
     flex-direction: column;
     gap: 16px;
     padding: 24px 8px;
-  }
-  & .notice .basket-art {
-    width: 240px;
   }
   & .group-block {
     margin-top: 24px;
@@ -692,17 +637,6 @@ body:has(.kitchen .sheet[open]) {
       min-width: 86px;
       font-size: 13px;
     }
-    & .dish {
-      min-height: 136px;
-      padding-right: 18px;
-    }
-    & .dish > a {
-      gap: 20px;
-    }
-    & .dish h2 {
-      font-size: 27px;
-      margin: 8px 0;
-    }
     & .swap {
       flex-direction: row;
       gap: 6px;
@@ -806,66 +740,6 @@ body:has(.kitchen .sheet[open]) {
       font-size: 14px;
       padding: 0 16px;
       gap: 9px;
-    }
-    & .dish-list {
-      gap: 16px;
-    }
-    & .dish .photo {
-      width: 30%;
-    }
-    & .dish {
-      min-height: clamp(135px, 17vh, 166px);
-      padding-right: 22px;
-    }
-    & .dish > a {
-      gap: clamp(16px, 2vw, 28px);
-    }
-    & .dish h2 {
-      font-size: clamp(26px, 2.3vw, 32px);
-      margin: 8px 0 10px;
-    }
-    & .shopping-preview {
-      display: block;
-    }
-    & .summary {
-      background: var(--paper);
-      padding: clamp(20px, 2.2vw, 32px);
-      border: 1px solid var(--line);
-      text-align: center;
-    }
-    & .summary {
-      align-self: stretch;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    & .basket-art {
-      width: 82%;
-      max-width: 248px;
-      margin-bottom: 22px;
-    }
-    & .summary h2 {
-      font-size: 30px;
-      margin-bottom: 16px;
-    }
-    & .mini-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--color-line-soft);
-    }
-    & .mini-line span {
-      font-weight: 500;
-    }
-    & .mini-line small {
-      text-align: right;
-    }
-    & .summary p {
-      margin-top: 16px;
-      font-size: 14px;
     }
     & .actions {
       margin-top: 24px;
