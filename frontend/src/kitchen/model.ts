@@ -101,8 +101,14 @@ export const slugs = [
   'ca-kho-to',
   'trung-chien-ca-chua',
 ]
-export const group = (r: RecipeSummary) =>
-  [0, 1, 2, 0, 1, 0, 3, 1, 0, 0][slugs.indexOf(r.slug)] ?? 3
+export const group = (r: RecipeSummary) => {
+  const existing = [0, 1, 2, 0, 1, 0, 3, 1, 0, 0][slugs.indexOf(r.slug)]
+  if (existing !== undefined) return existing
+  if (r.tags.some((t) => ['món canh', 'món súp'].includes(t))) return 1
+  if (r.tags.some((t) => ['món rau', 'món chay'].includes(t))) return 2
+  if (r.tags.some((t) => ['cơm và bún mì', 'xôi và cháo', 'món bánh', 'món chè'].includes(t))) return 3
+  return 0
+}
 export const imageUrl = (r: RecipeSummary) =>
   slugs.includes(r.slug) ? '/assets/kitchen/' + r.slug + '.webp' : r.imageUrl
 export const samples: RecipeDetail[] = seed
@@ -115,13 +121,19 @@ export const samples: RecipeDetail[] = seed
     tags: r.tags,
     imageUrl: r.image_url,
     dietaryFlags: r.dietary_flags,
-    servings: null,
+    servings: r.servings,
+    prepTimeMinutes: r.prep_time_minutes,
+    cookingTimeMinutes: r.cooking_time_minutes,
+    sources: r.sources.map((s) => ({ title: s.title, url: s.url, accessedAt: s.accessed_at })),
+    sourceNote: r.source_note,
+    catalogVersion: r.catalog_version,
     nutrition: null,
     videoUrl: null,
     ingredients: r.ingredients.map((i) => ({ ...i, normalizedName: i.normalized_name })),
     steps: r.steps.map((s) => ({ ...s, durationMinutes: s.duration_minutes })),
   }))
-  .sort((a, b) => slugs.indexOf(a.slug) - slugs.indexOf(b.slug))
+  .sort((a, b) => (slugs.indexOf(a.slug) < 0 ? 100 : slugs.indexOf(a.slug)) -
+    (slugs.indexOf(b.slug) < 0 ? 100 : slugs.indexOf(b.slug)))
 
 export const allergies = [
   'Hải sản',
@@ -223,7 +235,7 @@ export function conflicts(r: RecipeDetail, prefs: DietaryPreference[]) {
 
 export function status(i: RecipeIngredient, stock: Stock) {
   const f = stock[stockKey(i.name)]
-  if (!f && ['duong', 'muoi', 'dau an', 'tieu', 'hat nem'].includes(keyOf(i.name))) return 'plenty'
+  if (!f && ['duong', 'muoi', 'dau an', 'tieu', 'hat nem', 'nuoc'].includes(keyOf(i.name))) return 'plenty'
   return !f || expired(f) ? 'out' : f.level
 }
 export function needs(dishes: RecipeDetail[], stock: Stock, people: number) {
