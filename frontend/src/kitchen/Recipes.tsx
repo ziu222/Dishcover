@@ -250,7 +250,7 @@ function Recipe({ id }: { id: string }) {
             <button
               className={risks.length || preferences.error ? 'outline wide' : 'primary'}
               disabled={!r.steps.length || preferences.loading}
-              onClick={() => nav(url('/cong-thuc/' + id + '/nau'))}
+              onClick={() => nav(url('/cong-thuc/' + id + '/nau'), { state: { servings: people } })}
             >
               <CookingPot />
               {risks.length ? 'Vẫn nấu món này' : 'Bắt đầu nấu'}
