@@ -8,6 +8,7 @@ import com.dishcover.recipe.entity.RecipeIngredient;
 import com.dishcover.recipe.entity.RecipeSource;
 import com.dishcover.recipe.entity.RecipeStep;
 import com.dishcover.recipe.service.RecipeService;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies.LowerCamelCaseStrategy;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
@@ -42,6 +43,7 @@ public class RecipeSeeder implements CommandLineRunner {
             .findAndAddModules()
             .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
             .addMixIn(RecipeNutrition.class, CamelCase.class)
+            .addMixIn(RecipeStep.class, WithoutHeat.class)
             .build();
 
     private final RecipeService service;
@@ -74,6 +76,12 @@ public class RecipeSeeder implements CommandLineRunner {
     private interface CamelCase {
     }
 
+    /** Mức lửa đã nằm trong nội dung bước nấu. */
+    @JsonIgnoreProperties("heat")
+    private interface WithoutHeat {
+    }
+
+    @JsonIgnoreProperties("nutrition_status")
     private record SeedRecipe(
             @JsonProperty("_id") String id, String name, String slug, int cookTimeMinutes, String difficulty,
             List<String> tags, List<String> dietaryFlags, List<RecipeIngredient> ingredients,

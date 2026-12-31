@@ -50,6 +50,11 @@ export interface RecipeDetail extends RecipeSummary {
   servings: number | null
   nutrition: Nutrition | null
   videoUrl: string | null
+  prepTimeMinutes?: number | null
+  cookingTimeMinutes?: number | null
+  sources?: { title: string; url: string; accessedAt: string }[] | null
+  sourceNote?: string | null
+  catalogVersion?: string | null
 }
 
 /** Trang Spring Data (org.springframework.data.domain.Page) rút gọn phần frontend cần. */

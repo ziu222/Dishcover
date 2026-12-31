@@ -203,9 +203,9 @@ public class RecipeService {
         if (req.videoUrl() != null) {
             recipe.setVideoUrl(req.videoUrl());
         }
-        // Tính lại nutrition mỗi lần update (kể cả khi chỉ đổi field không liên quan) — đơn giản hơn
-        // theo dõi "ingredients hoặc servings có đổi không", chi phí tính không đáng kể ở quy mô 1 công thức.
-        recipe.setNutrition(computeNutrition(recipe.getIngredients(), recipe.getServings()));
+        if (req.ingredients() != null || req.servings() != null) {
+            recipe.setNutrition(computeNutrition(recipe.getIngredients(), recipe.getServings()));
+        }
         Recipe saved = write(List.of(recipe)).getFirst();
         indexer.indexAsync(bearerToken, saved); // luôn re-index -- văn bản đại diện có thể đổi dù chỉ sửa field khác
         return toDetail(saved);
@@ -225,8 +225,8 @@ public class RecipeService {
     }
 
     /**
-     * Nạp công thức có sẵn mã và nguyên liệu đã chuẩn hóa (dữ liệu mẫu). Calo có sẵn thì giữ, thiếu
-     * thì tính. Không gọi indexer vì lúc này không có token của ai.
+     * Nạp công thức có sẵn mã và nguyên liệu đã chuẩn hóa (dữ liệu mẫu). Món chưa có số dinh dưỡng thì
+     * để trống, không tự ước. Không gọi indexer vì lúc này không có token của ai.
      *
      * <p>Món chưa có thì thêm. Món đã có chỉ bị thay khi catalogVersion trong dữ liệu mẫu khác bản đang
      * lưu, nên nạp lại cùng phiên bản không đè lên chỉnh sửa của admin.
@@ -235,8 +235,6 @@ public class RecipeService {
      * @return số món đã thêm hoặc thay
      */
     public int importAll(List<Recipe> recipes) {
-        recipes.stream().filter(r -> r.getNutrition() == null)
-                .forEach(r -> r.setNutrition(computeNutrition(r.getIngredients(), r.getServings())));
         Map<String, Recipe> stored = repo.findAllById(recipes.stream().map(Recipe::getId).toList()).stream()
                 .collect(Collectors.toMap(Recipe::getId, Function.identity()));
         List<Recipe> changed = new ArrayList<>();

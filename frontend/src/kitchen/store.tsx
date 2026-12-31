@@ -103,7 +103,7 @@ function useData(demo: boolean) {
   )
   const base = useRemote<RecipeDetail[]>(demo, demo ? samples : [], async () => {
     const result = await Promise.all(
-      samples.map(async (r) => {
+      samples.filter((r) => slugs.includes(r.slug)).map(async (r) => {
         try {
           return await api<RecipeDetail>(recipes + '/' + r.id)
         } catch (e) {
