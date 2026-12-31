@@ -59,7 +59,7 @@ psql "host=$(terraform output -raw rds_endpoint) dbname=larder user=larder_app s
 (cần tạm cho `publicly_accessible = true` trong `rds.tf` HOẶC chạy từ 1 máy trong cùng VPC — VD 1 ECS task tạm hoặc EC2 bastion nhỏ.)
 
 Bảng do từng service tự tạo lúc khởi động. Riêng công thức mẫu chỉ được nạp khi Recipe Service chạy với
-`SPRING_PROFILES_ACTIVE=seed` và bảng `recipes` còn trống. Terraform chưa đặt biến này, nên cần thêm vào
+`SPRING_PROFILES_ACTIVE=seed` (chỉ thêm món thiếu hoặc món có phiên bản mới). Terraform chưa đặt biến này, nên cần thêm vào
 task definition của `recipe` cho lần chạy đầu.
 
 ## Bật/tắt hạ tầng giữa các lần demo (tiết kiệm phí, không cần destroy/apply lại)
