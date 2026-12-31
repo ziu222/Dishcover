@@ -1343,7 +1343,11 @@
     ],
     "category": "thit",
     "shelfLifeDays": 14,
-    "allergenGroups": ["gluten", "dau_nanh", "sua"],
+    "allergenGroups": [
+      "gluten",
+      "dau_nanh",
+      "sua"
+    ],
     "caloriesPer100g": 301,
     "proteinPer100g": 12,
     "carbPer100g": 3,
@@ -1361,7 +1365,9 @@
     ],
     "category": "thit",
     "shelfLifeDays": 5,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 200,
     "proteinPer100g": 17,
     "carbPer100g": 3,
@@ -1485,7 +1491,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 89,
     "proteinPer100g": 15,
     "carbPer100g": 0,
@@ -1502,7 +1510,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 90,
     "proteinPer100g": 18,
     "carbPer100g": 0,
@@ -1518,7 +1528,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 139,
     "proteinPer100g": 20,
     "carbPer100g": 0,
@@ -1534,7 +1546,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 132,
     "proteinPer100g": 28,
     "carbPer100g": 0,
@@ -1550,7 +1564,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 208,
     "proteinPer100g": 20,
     "carbPer100g": 0,
@@ -1566,7 +1582,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 96,
     "proteinPer100g": 20,
     "carbPer100g": 0,
@@ -1582,7 +1600,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 96,
     "proteinPer100g": 20,
     "carbPer100g": 0,
@@ -1598,7 +1618,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 109,
     "proteinPer100g": 19,
     "carbPer100g": 0,
@@ -1614,7 +1636,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 131,
     "proteinPer100g": 20,
     "carbPer100g": 0,
@@ -1637,7 +1661,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 99,
     "proteinPer100g": 24,
     "carbPer100g": 0.2,
@@ -1653,7 +1679,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 120,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 264,
     "proteinPer100g": 59,
     "carbPer100g": 0,
@@ -1671,7 +1699,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 92,
     "proteinPer100g": 15.6,
     "carbPer100g": 3.1,
@@ -1687,7 +1717,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 82,
     "proteinPer100g": 15,
     "carbPer100g": 2.2,
@@ -1704,7 +1736,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 86,
     "proteinPer100g": 14.8,
     "carbPer100g": 3.6,
@@ -1722,7 +1756,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 72,
     "proteinPer100g": 12,
     "carbPer100g": 3,
@@ -1738,7 +1774,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 3,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 90,
     "proteinPer100g": 16,
     "carbPer100g": 2,
@@ -1754,7 +1792,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 68,
     "proteinPer100g": 7,
     "carbPer100g": 3.9,
@@ -1771,7 +1811,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 97,
     "proteinPer100g": 19,
     "carbPer100g": 0,
@@ -1787,7 +1829,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 2,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 97,
     "proteinPer100g": 19,
     "carbPer100g": 0,
@@ -1804,7 +1848,9 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 90,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 280,
     "proteinPer100g": 55,
     "carbPer100g": 0,
@@ -1820,7 +1866,10 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 5,
-    "allergenGroups": ["ca", "gluten"],
+    "allergenGroups": [
+      "ca",
+      "gluten"
+    ],
     "caloriesPer100g": 150,
     "proteinPer100g": 15,
     "carbPer100g": 5,
@@ -1836,7 +1885,10 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 14,
-    "allergenGroups": ["ca", "gluten"],
+    "allergenGroups": [
+      "ca",
+      "gluten"
+    ],
     "caloriesPer100g": 180,
     "proteinPer100g": 12,
     "carbPer100g": 10,
@@ -1852,7 +1904,11 @@
     ],
     "category": "hai_san",
     "shelfLifeDays": 14,
-    "allergenGroups": ["hai_san", "ca", "gluten"],
+    "allergenGroups": [
+      "hai_san",
+      "ca",
+      "gluten"
+    ],
     "caloriesPer100g": 170,
     "proteinPer100g": 11,
     "carbPer100g": 10,
@@ -1891,7 +1947,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 21,
-    "allergenGroups": ["trung"],
+    "allergenGroups": [
+      "trung"
+    ],
     "caloriesPer100g": 155,
     "proteinPer100g": 13,
     "carbPer100g": 1.1,
@@ -1909,7 +1967,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 21,
-    "allergenGroups": ["trung"],
+    "allergenGroups": [
+      "trung"
+    ],
     "caloriesPer100g": 185,
     "proteinPer100g": 13,
     "carbPer100g": 1.5,
@@ -1927,7 +1987,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 21,
-    "allergenGroups": ["trung"],
+    "allergenGroups": [
+      "trung"
+    ],
     "caloriesPer100g": 158,
     "proteinPer100g": 13,
     "carbPer100g": 0.4,
@@ -1945,7 +2007,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 60,
-    "allergenGroups": ["trung"],
+    "allergenGroups": [
+      "trung"
+    ],
     "caloriesPer100g": 171,
     "proteinPer100g": 13.7,
     "carbPer100g": 3.6,
@@ -1964,7 +2028,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 7,
-    "allergenGroups": ["sua"],
+    "allergenGroups": [
+      "sua"
+    ],
     "caloriesPer100g": 61,
     "proteinPer100g": 3.2,
     "carbPer100g": 4.8,
@@ -1980,7 +2046,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 180,
-    "allergenGroups": ["sua"],
+    "allergenGroups": [
+      "sua"
+    ],
     "caloriesPer100g": 321,
     "proteinPer100g": 7.9,
     "carbPer100g": 54.4,
@@ -1996,7 +2064,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 60,
-    "allergenGroups": ["sua"],
+    "allergenGroups": [
+      "sua"
+    ],
     "caloriesPer100g": 717,
     "proteinPer100g": 0.9,
     "carbPer100g": 0.1,
@@ -2017,7 +2087,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 30,
-    "allergenGroups": ["sua"],
+    "allergenGroups": [
+      "sua"
+    ],
     "caloriesPer100g": 402,
     "proteinPer100g": 25,
     "carbPer100g": 1.3,
@@ -2036,7 +2108,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 14,
-    "allergenGroups": ["sua"],
+    "allergenGroups": [
+      "sua"
+    ],
     "caloriesPer100g": 61,
     "proteinPer100g": 3.5,
     "carbPer100g": 4.7,
@@ -2058,7 +2132,9 @@
     ],
     "category": "trung_sua",
     "shelfLifeDays": 14,
-    "allergenGroups": ["sua"],
+    "allergenGroups": [
+      "sua"
+    ],
     "caloriesPer100g": 340,
     "proteinPer100g": 2.1,
     "carbPer100g": 2.8,
@@ -2074,7 +2150,9 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 365,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 35,
     "proteinPer100g": 5.1,
     "carbPer100g": 3.6,
@@ -2091,7 +2169,10 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 365,
-    "allergenGroups": ["dau_nanh", "gluten"],
+    "allergenGroups": [
+      "dau_nanh",
+      "gluten"
+    ],
     "caloriesPer100g": 60,
     "proteinPer100g": 8.1,
     "carbPer100g": 5.6,
@@ -2225,7 +2306,10 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 365,
-    "allergenGroups": ["hai_san", "gluten"],
+    "allergenGroups": [
+      "hai_san",
+      "gluten"
+    ],
     "caloriesPer100g": 78,
     "proteinPer100g": 1.4,
     "carbPer100g": 18,
@@ -2242,7 +2326,9 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 365,
-    "allergenGroups": ["me"],
+    "allergenGroups": [
+      "me"
+    ],
     "caloriesPer100g": 884,
     "proteinPer100g": 0,
     "carbPer100g": 0,
@@ -2324,7 +2410,9 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 180,
-    "allergenGroups": ["dau_phong"],
+    "allergenGroups": [
+      "dau_phong"
+    ],
     "caloriesPer100g": 300,
     "proteinPer100g": 3,
     "carbPer100g": 15,
@@ -2340,7 +2428,9 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 180,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 90,
     "proteinPer100g": 15,
     "carbPer100g": 3,
@@ -2354,7 +2444,9 @@
     "aliases": [],
     "category": "gia_vi",
     "shelfLifeDays": 180,
-    "allergenGroups": ["hai_san"],
+    "allergenGroups": [
+      "hai_san"
+    ],
     "caloriesPer100g": 90,
     "proteinPer100g": 15,
     "carbPer100g": 3,
@@ -2370,7 +2462,11 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 180,
-    "allergenGroups": ["dau_nanh", "gluten", "me"],
+    "allergenGroups": [
+      "dau_nanh",
+      "gluten",
+      "me"
+    ],
     "caloriesPer100g": 165,
     "proteinPer100g": 5,
     "carbPer100g": 30,
@@ -2641,7 +2737,9 @@
     ],
     "category": "gia_vi",
     "shelfLifeDays": 365,
-    "allergenGroups": ["gluten"],
+    "allergenGroups": [
+      "gluten"
+    ],
     "caloriesPer100g": 361,
     "proteinPer100g": 8,
     "carbPer100g": 76,
@@ -2893,7 +2991,9 @@
     ],
     "category": "tinh_bot",
     "shelfLifeDays": 180,
-    "allergenGroups": ["gluten"],
+    "allergenGroups": [
+      "gluten"
+    ],
     "caloriesPer100g": 436,
     "proteinPer100g": 9,
     "carbPer100g": 63,
@@ -2911,7 +3011,10 @@
     ],
     "category": "tinh_bot",
     "shelfLifeDays": 90,
-    "allergenGroups": ["gluten", "trung"],
+    "allergenGroups": [
+      "gluten",
+      "trung"
+    ],
     "caloriesPer100g": 348,
     "proteinPer100g": 12,
     "carbPer100g": 68,
@@ -2929,7 +3032,9 @@
     ],
     "category": "tinh_bot",
     "shelfLifeDays": 365,
-    "allergenGroups": ["gluten"],
+    "allergenGroups": [
+      "gluten"
+    ],
     "caloriesPer100g": 371,
     "proteinPer100g": 13,
     "carbPer100g": 74.7,
@@ -2945,7 +3050,9 @@
     ],
     "category": "tinh_bot",
     "shelfLifeDays": 3,
-    "allergenGroups": ["gluten"],
+    "allergenGroups": [
+      "gluten"
+    ],
     "caloriesPer100g": 265,
     "proteinPer100g": 9,
     "carbPer100g": 49,
@@ -2964,7 +3071,9 @@
     ],
     "category": "tinh_bot",
     "shelfLifeDays": 365,
-    "allergenGroups": ["gluten"],
+    "allergenGroups": [
+      "gluten"
+    ],
     "caloriesPer100g": 364,
     "proteinPer100g": 10.3,
     "carbPer100g": 76.3,
@@ -3071,7 +3180,11 @@
     ],
     "category": "tinh_bot",
     "shelfLifeDays": 90,
-    "allergenGroups": ["gluten", "sua", "trung"],
+    "allergenGroups": [
+      "gluten",
+      "sua",
+      "trung"
+    ],
     "caloriesPer100g": 480,
     "proteinPer100g": 6,
     "carbPer100g": 65,
@@ -3210,7 +3323,9 @@
     ],
     "category": "dau_hat",
     "shelfLifeDays": 5,
-    "allergenGroups": ["dau_nanh"],
+    "allergenGroups": [
+      "dau_nanh"
+    ],
     "caloriesPer100g": 76,
     "proteinPer100g": 8,
     "carbPer100g": 1.9,
@@ -3229,7 +3344,9 @@
     ],
     "category": "dau_hat",
     "shelfLifeDays": 90,
-    "allergenGroups": ["dau_nanh"],
+    "allergenGroups": [
+      "dau_nanh"
+    ],
     "caloriesPer100g": 449,
     "proteinPer100g": 51,
     "carbPer100g": 12,
@@ -3317,7 +3434,9 @@
     ],
     "category": "dau_hat",
     "shelfLifeDays": 180,
-    "allergenGroups": ["dau_phong"],
+    "allergenGroups": [
+      "dau_phong"
+    ],
     "caloriesPer100g": 567,
     "proteinPer100g": 25.8,
     "carbPer100g": 16.1,
@@ -3333,7 +3452,9 @@
     ],
     "category": "dau_hat",
     "shelfLifeDays": 180,
-    "allergenGroups": ["dau_nanh"],
+    "allergenGroups": [
+      "dau_nanh"
+    ],
     "caloriesPer100g": 446,
     "proteinPer100g": 36.5,
     "carbPer100g": 30.2,
@@ -3353,7 +3474,9 @@
     ],
     "category": "dau_hat",
     "shelfLifeDays": 180,
-    "allergenGroups": ["me"],
+    "allergenGroups": [
+      "me"
+    ],
     "caloriesPer100g": 573,
     "proteinPer100g": 17.7,
     "carbPer100g": 23.4,
@@ -3371,7 +3494,9 @@
     ],
     "category": "dau_hat",
     "shelfLifeDays": 180,
-    "allergenGroups": ["hat"],
+    "allergenGroups": [
+      "hat"
+    ],
     "caloriesPer100g": 553,
     "proteinPer100g": 18.2,
     "carbPer100g": 30.2,
@@ -3387,7 +3512,9 @@
     ],
     "category": "dau_hat",
     "shelfLifeDays": 180,
-    "allergenGroups": ["hat"],
+    "allergenGroups": [
+      "hat"
+    ],
     "caloriesPer100g": 579,
     "proteinPer100g": 21.2,
     "carbPer100g": 21.6,
@@ -3710,7 +3837,9 @@
     ],
     "category": "do_kho",
     "shelfLifeDays": 365,
-    "allergenGroups": ["ca"],
+    "allergenGroups": [
+      "ca"
+    ],
     "caloriesPer100g": 116,
     "proteinPer100g": 25.5,
     "carbPer100g": 0,
@@ -3726,7 +3855,11 @@
     ],
     "category": "do_kho",
     "shelfLifeDays": 14,
-    "allergenGroups": ["sua", "gluten", "trung"],
+    "allergenGroups": [
+      "sua",
+      "gluten",
+      "trung"
+    ],
     "caloriesPer100g": 319,
     "proteinPer100g": 14,
     "carbPer100g": 4,
@@ -3742,7 +3875,10 @@
     ],
     "category": "do_kho",
     "shelfLifeDays": 30,
-    "allergenGroups": ["ca", "hai_san"],
+    "allergenGroups": [
+      "ca",
+      "hai_san"
+    ],
     "caloriesPer100g": 15,
     "proteinPer100g": 1.1,
     "carbPer100g": 2.4,
@@ -3783,5 +3919,402 @@
     "fatPer100g": 0,
     "defaultState": "RAW",
     "unitToGram": null
+  },
+  {
+    "canonicalName": "Nước",
+    "normalizedName": "nuoc",
+    "aliases": [
+      "nước lọc",
+      "nước uống"
+    ],
+    "category": "gia_vi",
+    "shelfLifeDays": 1,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Dọc mùng",
+    "normalizedName": "doc mung",
+    "aliases": [
+      "bạc hà nấu canh"
+    ],
+    "category": "rau_cu",
+    "shelfLifeDays": 4,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Riềng",
+    "normalizedName": "rieng",
+    "aliases": [],
+    "category": "gia_vi",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Xương bò",
+    "normalizedName": "xuong bo",
+    "aliases": [],
+    "category": "thit",
+    "shelfLifeDays": 2,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Xương gà",
+    "normalizedName": "xuong ga",
+    "aliases": [],
+    "category": "thit",
+    "shelfLifeDays": 2,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Thảo quả",
+    "normalizedName": "thao qua",
+    "aliases": [],
+    "category": "gia_vi",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Hạt ngò",
+    "normalizedName": "hat ngo",
+    "aliases": [
+      "hạt mùi"
+    ],
+    "category": "gia_vi",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Mì Quảng",
+    "normalizedName": "mi quang",
+    "aliases": [
+      "mì quảng gạo"
+    ],
+    "category": "tinh_bot",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Dầu điều",
+    "normalizedName": "dau dieu",
+    "aliases": [
+      "dầu hạt điều"
+    ],
+    "category": "gia_vi",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Hẹ",
+    "normalizedName": "he",
+    "aliases": [],
+    "category": "la_thom",
+    "shelfLifeDays": 4,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Củ đậu",
+    "normalizedName": "cu dau",
+    "aliases": [
+      "củ sắn",
+      "jicama"
+    ],
+    "category": "rau_cu",
+    "shelfLifeDays": 4,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bột gạo",
+    "normalizedName": "bot gao",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bột nếp",
+    "normalizedName": "bot nep",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Cà chua cô đặc",
+    "normalizedName": "ca chua co dac",
+    "aliases": [
+      "tomato paste"
+    ],
+    "category": "do_kho",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Tiêu xanh",
+    "normalizedName": "tieu xanh",
+    "aliases": [],
+    "category": "gia_vi",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Khoai mỡ",
+    "normalizedName": "khoai mo",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Măng tây",
+    "normalizedName": "mang tay",
+    "aliases": [],
+    "category": "rau_cu",
+    "shelfLifeDays": 4,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Măng luộc",
+    "normalizedName": "mang luoc",
+    "aliases": [
+      "măng đã luộc"
+    ],
+    "category": "rau_cu",
+    "shelfLifeDays": 4,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Cải thìa",
+    "normalizedName": "cai thia",
+    "aliases": [
+      "bok choy"
+    ],
+    "category": "rau_cu",
+    "shelfLifeDays": 4,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Hoa thiên lý",
+    "normalizedName": "hoa thien ly",
+    "aliases": [
+      "bông thiên lý"
+    ],
+    "category": "rau_cu",
+    "shelfLifeDays": 4,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Táo đỏ",
+    "normalizedName": "tao do",
+    "aliases": [
+      "táo tàu khô"
+    ],
+    "category": "do_kho",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Đậu Hà Lan",
+    "normalizedName": "dau ha lan",
+    "aliases": [],
+    "category": "dau_hat",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Trứng vịt muối",
+    "normalizedName": "trung vit muoi",
+    "aliases": [
+      "trứng muối"
+    ],
+    "category": "trung_sua",
+    "shelfLifeDays": 7,
+    "allergenGroups": [
+      "trung"
+    ],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Màng gấc",
+    "normalizedName": "mang gac",
+    "aliases": [
+      "thịt gấc",
+      "màng gấc đỏ"
+    ],
+    "category": "trai_cay",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Bột báng",
+    "normalizedName": "bot bang",
+    "aliases": [],
+    "category": "tinh_bot",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
+  },
+  {
+    "canonicalName": "Long nhãn",
+    "normalizedName": "long nhan",
+    "aliases": [
+      "nhãn nhục"
+    ],
+    "category": "do_kho",
+    "shelfLifeDays": 7,
+    "allergenGroups": [],
+    "caloriesPer100g": null,
+    "proteinPer100g": null,
+    "carbPer100g": null,
+    "fatPer100g": null,
+    "defaultState": null,
+    "unitToGram": {}
   }
 ]
