@@ -131,6 +131,10 @@ public final class RecipeDtos {
     ) {
     }
 
+    /** Trang đã đọc khi biên soạn công thức. */
+    public record RecipeSourceResponse(String title, String url, String accessedAt) {
+    }
+
     /**
      * Response đầy đủ của một công thức, dùng cho {@code GET /recipes/{id}} và sau khi
      * create/update.
@@ -140,7 +144,9 @@ public final class RecipeDtos {
             List<String> tags, List<String> dietaryFlags,
             List<RecipeIngredientResponse> ingredients, List<RecipeStepResponse> steps,
             Integer servings, NutritionResponse nutrition,
-            String imageUrl, String videoUrl, DishType dishType
+            String imageUrl, String videoUrl, DishType dishType,
+            Integer prepTimeMinutes, Integer cookingTimeMinutes,
+            List<RecipeSourceResponse> sources, String sourceNote, String catalogVersion
     ) {
     }
 }

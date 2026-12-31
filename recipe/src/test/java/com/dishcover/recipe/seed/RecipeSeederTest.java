@@ -23,12 +23,9 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
 
 /** Đối chiếu công thức RecipeSeeder ghi ra với chính các file seed. */
 class RecipeSeederTest {
@@ -57,7 +54,7 @@ class RecipeSeederTest {
 
     private static RecipeSeeder seeder(RecipeRepository repo) {
         IngredientCatalog catalog = IngredientCatalog.loadDefault();
-        return new RecipeSeeder(repo, new RecipeService(repo, catalog, new RecipeNutritionCalculator(catalog),
+        return new RecipeSeeder(new RecipeService(repo, catalog, new RecipeNutritionCalculator(catalog),
                 indexer, mock(RecipeImageStorage.class)));
     }
 
@@ -65,14 +62,6 @@ class RecipeSeederTest {
     void loadsEverySeedRecipeOnceWithoutCallingAi() {
         assertThat(saved.keySet()).isEqualTo(files.keySet());
         verifyNoInteractions(indexer);
-    }
-
-    @Test
-    void skipsWhenRecipesAlreadyExist() throws Exception {
-        RecipeRepository repo = mock(RecipeRepository.class);
-        when(repo.count()).thenReturn(1L);
-        seeder(repo).run();
-        verify(repo, never()).saveAll(any());
     }
 
     @Test

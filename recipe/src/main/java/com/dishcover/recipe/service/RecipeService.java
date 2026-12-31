@@ -13,6 +13,7 @@ import com.dishcover.recipe.dto.RecipeDtos.RecipeDetailResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeIngredientRequest;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeIngredientResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeScoringResponse;
+import com.dishcover.recipe.dto.RecipeDtos.RecipeSourceResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeStepRequest;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeStepResponse;
 import com.dishcover.recipe.dto.RecipeDtos.RecipeSummaryResponse;
@@ -31,8 +32,12 @@ import org.springframework.util.StringUtils;
 
 import java.security.SecureRandom;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Business rule đầy đủ ở specs/recipe-service.md mục 3.3: chuẩn hóa ingredient lúc ghi (KHÔNG tin
@@ -223,12 +228,30 @@ public class RecipeService {
      * Nạp công thức có sẵn mã và nguyên liệu đã chuẩn hóa (dữ liệu mẫu). Calo có sẵn thì giữ, thiếu
      * thì tính. Không gọi indexer vì lúc này không có token của ai.
      *
+     * <p>Món chưa có thì thêm. Món đã có chỉ bị thay khi catalogVersion trong dữ liệu mẫu khác bản đang
+     * lưu, nên nạp lại cùng phiên bản không đè lên chỉnh sửa của admin.
+     *
      * @param recipes công thức cần nạp
+     * @return số món đã thêm hoặc thay
      */
-    public void importAll(List<Recipe> recipes) {
+    public int importAll(List<Recipe> recipes) {
         recipes.stream().filter(r -> r.getNutrition() == null)
                 .forEach(r -> r.setNutrition(computeNutrition(r.getIngredients(), r.getServings())));
-        write(recipes);
+        Map<String, Recipe> stored = repo.findAllById(recipes.stream().map(Recipe::getId).toList()).stream()
+                .collect(Collectors.toMap(Recipe::getId, Function.identity()));
+        List<Recipe> changed = new ArrayList<>();
+        for (Recipe recipe : recipes) {
+            Recipe old = stored.get(recipe.getId());
+            if (old == null) {
+                changed.add(recipe);
+            } else if (recipe.getCatalogVersion() != null
+                    && !recipe.getCatalogVersion().equals(old.getCatalogVersion())) {
+                old.upgradeTo(recipe);
+                changed.add(old);
+            }
+        }
+        write(changed);
+        return changed.size();
     }
 
     // ---- helpers ----
@@ -306,6 +329,12 @@ public class RecipeService {
                         n.carbPerServing(), n.fatPerServing(), n.incomplete());
     }
 
+    private List<RecipeSourceResponse> toSources(Recipe r) {
+        return r.getSources() == null ? List.of() : r.getSources().stream()
+                .map(s -> new RecipeSourceResponse(s.title(), s.url(), s.accessedAt()))
+                .toList();
+    }
+
     private RecipeDetailResponse toDetail(Recipe r) {
         List<RecipeStepResponse> steps = r.getSteps().stream()
                 .map(s -> new RecipeStepResponse(s.order(), s.title(), s.content(), s.durationMinutes()))
@@ -313,6 +342,8 @@ public class RecipeService {
         return new RecipeDetailResponse(r.getId(), r.getName(), r.getSlug(), r.getCookTimeMinutes(),
                 r.getDifficulty(), r.getTags(), r.getDietaryFlags(), toIngredients(r), steps,
                 r.getServings(), toNutrition(r),
-                r.getImageUrl(), r.getVideoUrl(), r.getDishType());
+                r.getImageUrl(), r.getVideoUrl(), r.getDishType(),
+                r.getPrepTimeMinutes(), r.getCookingTimeMinutes(), toSources(r), r.getSourceNote(),
+                r.getCatalogVersion());
     }
 }
