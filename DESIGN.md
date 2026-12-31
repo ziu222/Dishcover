@@ -8,12 +8,14 @@ Dùng token từ frontend/src/index.css. Nền giấy #efe9de, bề mặt #f6f2e
 
 ## Tương tác
 
-Trên điện thoại, giữ ba mục ở đáy. Trên máy tính, đưa điều hướng lên thanh đầu trang và đặt danh sách đi chợ cạnh bữa tối. Ảnh món nằm sát cạnh trái hàng, tiêu đề lớn hơn thời gian và trạng thái. Giỏ rau minh hoạ đánh dấu phần chuẩn bị đi chợ. Một nút chính mỗi màn. Dùng bảng trượt cho thao tác cần tập trung. Ẩn menu trong chế độ nấu và khi mở liên kết chia sẻ.
+Trên điện thoại, giữ ba mục ở đáy. Trên máy tính, đưa điều hướng lên thanh đầu trang và đặt danh sách đi chợ cạnh bữa tối. Ảnh món nằm sát cạnh trái hàng, tiêu đề lớn hơn thời gian và trạng thái. Một nút chính mỗi màn. Dùng bảng trượt cho thao tác cần tập trung. Ẩn menu trong chế độ nấu và khi mở liên kết chia sẻ.
 
 ## Minh họa theo màn hình
 
-Giỏ rau chỉ xuất hiện ở Hôm nay. Bốn tranh màu nước trong `frontend/public/assets/kitchen` dùng ánh nắng và khung cảnh Việt Nam để nối các màn hình với nhau.
+Các tranh màu nước trong `frontend/public/assets/kitchen` dùng ánh sáng và khung cảnh Việt Nam để nối các màn hình với nhau.
 
+- Hôm nay mở ra khung cửa lúc hoàng hôn. Giữ tiêu đề và số người ăn trên nền sáng, mèo vàng ở mép phải. Khi nấu xong, chuyển sang cảnh mâm cơm buổi tối.
+- Chế độ nấu dùng tranh thớt rau khi chuẩn bị và nồi trên bếp khi xem từng bước. Giữ nút chuyển bước trong tầm tay. Mỗi món có danh sách nguyên liệu và tiến độ riêng, đồng hồ của mọi món cùng hiển thị.
 - Đi chợ đặt tranh sạp rau bên tiến độ mua hàng. Trên điện thoại, thu gọn chiều cao của tranh khi danh sách đã có đồ.
 - Tủ lạnh đặt tranh căn bếp cạnh phần tóm tắt. Giữ vùng chữ sáng và dành bên phải cho cánh tủ mở.
 - Tài khoản dùng bàn cơm làm ảnh bìa. Tô rau, chén cơm và tạp dề dẫn vào ba mục cài đặt.

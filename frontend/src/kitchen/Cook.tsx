@@ -1,11 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Timer, X, Check } from '@phosphor-icons/react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Timer,
+  X,
+  Check,
+  CookingPot,
+  Clock,
+  CaretRight,
+} from '@phosphor-icons/react'
 import { load, useDish, useKitchen, useSuggestions } from './store'
 import { day, food, stockKey, type Food } from './model'
 import { Photo, Notice, Back, Sheet } from './ui'
 import { Levels } from './Pantry'
 import type { RecipeDetail } from '../types'
+import './cook.css'
+import { RecipeNotes, ServingControl } from './RecipeNotes'
 
 function beep(audio: AudioContext) {
   for (const at of [0, 0.35, 0.7]) {
@@ -48,6 +59,7 @@ function useAwake() {
 interface Progress {
   index: number
   steps: number[]
+  prepared?: Record<string, boolean>
   timers: Record<string, { name: string; end: number }>
 }
 export function Cook() {
@@ -103,13 +115,15 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
   useAwake()
   const [after, set] = useState(false)
   const [changes, change] = useState<Record<string, Food>>({})
-  const { steps, index, timers } = progress
+  const { steps, index, timers, prepared = {} } = progress
   const dish = dishes[index],
     num = steps[index],
     s = dish.steps[num - 1]
+  const heading = useRef<HTMLHeadingElement>(null)
   const last = num === dish.steps.length
   const timerId = index + '-' + num
-  const people = date ? book.meals[date].people : null
+  const [singlePeople, setSinglePeople] = useState(dishes[0].servings || 4)
+  const people = date ? book.meals[date].people : singlePeople
   useEffect(() => {
     localStorage.setItem(key, JSON.stringify(progress))
   }, [key, progress])
@@ -127,14 +141,27 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
     }
   }, [now, timers])
   useEffect(() => () => void audio.current?.close(), [])
+  // Khi chuyển từ một bước dài, đưa hướng dẫn mới vào vùng đọc.
+  function showStep() {
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true })
+      window.scrollTo(0, 0)
+    })
+  }
+  function selectDish(i: number) {
+    turn(i < index)
+    save({ ...progress, index: i })
+    showStep()
+  }
   function move(n: number) {
+    showStep()
     turn(n < num)
     save({ ...progress, steps: steps.map((step, i) => (i === index ? n : step)) })
   }
   function next() {
     turn(false)
     if (!last) move(num + 1)
-    else if (index < dishes.length - 1) save({ ...progress, index: index + 1 })
+    else if (index < dishes.length - 1) selectDish(index + 1)
     else set(true)
   }
   function finish(skip: boolean) {
@@ -167,127 +194,182 @@ function Steps({ dishes, date }: { dishes: RecipeDetail[]; date?: string }) {
     )
   return (
     <section className="cook-page">
-      <div className="between">
-        <Back label="Thoát chế độ nấu" />
-        <span>
-          {index + 1} / {dishes.length} món
-        </span>
-      </div>
-      {dishes.length > 1 && (
-        <div className="dish-tabs">
-          {dishes.map((r, i) => (
-            <button
-              key={r.id}
-              aria-pressed={i === index}
-              onClick={() => save({ ...progress, index: i })}
-            >
-              <Photo dish={r} />
-              {r.name}
-            </button>
-          ))}
-        </div>
-      )}
-      <div className="timers" aria-live="polite">
-        {Object.entries(timers).map(([id, t]) => {
-          const seconds = Math.max(0, Math.ceil((t.end - now) / 1000))
-          return (
-            <button key={id} className={seconds ? '' : 'ringing'} onClick={() => stop(id)}>
-              <Timer />
-              {t.name} ·{' '}
-              {seconds
-                ? Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
-                : 'Hết giờ'}
-              <X />
-            </button>
-          )
-        })}
-      </div>
-      {Object.keys(timers).length > 0 && <small>Chuông chỉ kêu khi trang này đang mở.</small>}
-      <div
-        className="progress"
-        role="img"
-        aria-label={'Đã qua ' + num + ' trên ' + dish.steps.length + ' bước'}
-      >
-        <i style={{ transform: `scaleX(${num / dish.steps.length})` }} />
-      </div>
-      <article className={'paper cooking-step' + (back ? ' back' : '')} key={timerId}>
+      <aside className="cook-side">
         <div className="between">
-          <span>{dish.name}</span>
-          <strong>{num ? 'Bước ' + num + '/' + dish.steps.length : 'Chuẩn bị'}</strong>
+          <Back label="Thoát chế độ nấu" />
+          <span>
+            Món {index + 1}/{dishes.length}
+          </span>
         </div>
-        {s ? (
-          <>
-            <h1>{s.title}</h1>
-            <p>{s.content}</p>
-            {s.durationMinutes > 0 && (
-              <button
-                className="outline"
-                disabled={!!timers[timerId]}
-                onClick={() => {
-                  // Trình duyệt chỉ cho phát tiếng nếu mở âm thanh ngay trong lúc chạm.
-                  audio.current ??= new AudioContext()
-                  void audio.current.resume()
-                  tick(Date.now())
-                  save({
-                    ...progress,
-                    timers: {
-                      ...timers,
-                      [timerId]: {
-                        name: dish.name + ' · Bước ' + num,
-                        end: Date.now() + 60000 * s.durationMinutes,
-                      },
-                    },
-                  })
-                }}
-              >
-                <Timer />
-                {timers[timerId] ? 'Đang hẹn giờ' : 'Hẹn giờ ' + s.durationMinutes + ' phút'}
+        <h2>
+          Vào <em>bếp</em>
+        </h2>
+        <div className="dish-tabs" role="group" aria-label="Món đang nấu">
+          {dishes.map((r, i) => {
+            const info = (
+              <>
+                <Photo dish={r} />
+                <span>
+                  <span>{r.name}</span>
+                  <small>
+                    <Clock /> {r.cookTimeMinutes} phút
+                    {steps[i] > 0 && ' · Bước ' + steps[i] + '/' + r.steps.length}
+                  </small>
+                </span>
+              </>
+            )
+            return dishes.length === 1 ? (
+              <div className="single-dish" key={r.id}>
+                {info}
+              </div>
+            ) : (
+              <button key={r.id} aria-pressed={i === index} onClick={() => selectDish(i)}>
+                {info}
+                {i === index && <CaretRight weight="bold" />}
               </button>
-            )}
-          </>
-        ) : (
-          <>
-            <h1>Nguyên liệu</h1>
-            <ul>
-              {dish.ingredients.map((a, i) => (
-                <li key={i}>
-                  {a.name}{' '}
-                  {a.amount && (
-                    <small>
-                      {
-                        +(
-                          a.amount * (people && dish.servings ? people / dish.servings : 1)
-                        ).toFixed(1)
-                      }{' '}
-                      {a.unit}
-                    </small>
-                  )}
-                </li>
-              ))}
-            </ul>
-            {!dish.servings && <small>Lượng theo công thức gốc, chưa quy đổi khẩu phần.</small>}
-          </>
-        )}
-      </article>
-      <div className="cook-controls">
-        <button
-          className="outline"
-          aria-label="Bước trước"
-          disabled={!num}
-          onClick={() => move(num - 1)}
-        >
-          <ArrowLeft />
-        </button>
-        <button className="primary" onClick={next}>
-          {last
-            ? index === dishes.length - 1
-              ? 'Đã nấu xong'
-              : 'Món tiếp theo'
-            : num
-              ? 'Bước tiếp theo'
-              : 'Bắt đầu nấu'}
-          {last && index === dishes.length - 1 ? <Check /> : <ArrowRight />}
-        </button>
+            )
+          })}
+        </div>
+        <div className="timers">
+          {Object.entries(timers).map(([id, t]) => {
+            const seconds = Math.max(0, Math.ceil((t.end - now) / 1000))
+            return (
+              <div key={id} className={seconds ? '' : 'ringing'}>
+                <Timer weight="duotone" />
+                <span>{t.name}</span>
+                {seconds ? (
+                  <strong role="timer">
+                    {Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')}
+                  </strong>
+                ) : (
+                  <strong role="alert">Hết giờ</strong>
+                )}
+                <button
+                  className="icon"
+                  aria-label={'Tắt hẹn giờ ' + t.name}
+                  onClick={() => stop(id)}
+                >
+                  <X />
+                </button>
+              </div>
+            )
+          })}
+        </div>
+        {Object.keys(timers).length > 0 && <small>Chuông chỉ kêu khi trang này đang mở.</small>}
+      </aside>
+      <div className="paper cook-book">
+        <img
+          className="cook-scene"
+          src={s ? '/assets/kitchen/stove.webp' : '/assets/kitchen/prep.webp'}
+          alt=""
+        />
+        <article className={'cooking-step' + (back ? ' back' : '')} key={timerId}>
+          <div className="between">
+            <span>
+              <CookingPot weight="duotone" />
+              {dish.name}
+            </span>
+            <strong>{num ? 'Bước ' + num + '/' + dish.steps.length : 'Chuẩn bị'}</strong>
+          </div>
+          <div className="step-track" aria-hidden="true">
+            {dish.steps.map((_, i) => (
+              <i key={i} className={i < num ? 'passed' : ''} />
+            ))}
+          </div>
+          <h1 ref={heading} tabIndex={-1}>
+            {s ? s.title : 'Nguyên liệu'}
+          </h1>
+          {s ? (
+            <>
+              <p>{s.content}</p>
+              {s.durationMinutes > 0 && (
+                <button
+                  className="outline"
+                  disabled={!!timers[timerId] && timers[timerId].end > now}
+                  onClick={() => {
+                    // Trình duyệt chỉ cho phát tiếng nếu mở âm thanh ngay trong lúc chạm.
+                    audio.current ??= new AudioContext()
+                    void audio.current.resume()
+                    tick(Date.now())
+                    save({
+                      ...progress,
+                      timers: {
+                        ...timers,
+                        [timerId]: {
+                          name: dish.name + ' · Bước ' + num,
+                          end: Date.now() + 60000 * s.durationMinutes,
+                        },
+                      },
+                    })
+                  }}
+                >
+                  <Timer />
+                  {timers[timerId]
+                    ? timers[timerId].end <= now
+                      ? 'Hẹn lại ' + s.durationMinutes + ' phút'
+                      : 'Đang hẹn giờ'
+                    : 'Hẹn giờ ' + s.durationMinutes + ' phút'}
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              {!!dish.servings && !date && <ServingControl value={singlePeople} onChange={setSinglePeople} />}
+              {!!dish.servings && <p className="recipe-timing">Lượng cho {people} người. Định lượng trong từng bước theo công thức gốc {dish.servings} người; thời gian tùy số mẻ.</p>}
+              <ul>
+                {dish.ingredients.map((a, i) => (
+                  <li key={i}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!!prepared[index + '-' + i]}
+                        onChange={(e) =>
+                          save({
+                            ...progress,
+                            prepared: { ...prepared, [index + '-' + i]: e.target.checked },
+                          })
+                        }
+                      />
+                      <span>{a.name}</span>
+                      {a.amount && (
+                        <small>
+                          {
+                            +(
+                              a.amount * (people && dish.servings ? people / dish.servings : 1)
+                            ).toFixed(1)
+                          }{' '}
+                          {a.unit}
+                        </small>
+                      )}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              {!dish.servings && <small>Lượng theo công thức gốc, chưa quy đổi khẩu phần.</small>}
+              <RecipeNotes dish={dish} />
+            </>
+          )}
+        </article>
+        <div className="cook-controls">
+          <button
+            className="outline"
+            aria-label="Bước trước"
+            disabled={!num}
+            onClick={() => move(num - 1)}
+          >
+            <ArrowLeft />
+          </button>
+          <button className="primary" onClick={next}>
+            {last
+              ? index === dishes.length - 1
+                ? 'Đã nấu xong'
+                : 'Món tiếp theo'
+              : num
+                ? 'Bước tiếp theo'
+                : 'Bắt đầu nấu'}
+            {last && index === dishes.length - 1 ? <Check /> : <ArrowRight />}
+          </button>
+        </div>
       </div>
       {after && (
         <Sheet title="Sau khi nấu" close={() => set(false)}>

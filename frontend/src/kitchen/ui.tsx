@@ -26,10 +26,9 @@ export function Photo({ dish }: { dish: RecipeSummary }) {
     </span>
   )
 }
-// Nồi đất bốc khói. `done`: nắp bật ra một lần khi nấu xong.
-export function PotArt({ done }: { done?: boolean }) {
+function PotArt() {
   return (
-    <svg className={done ? 'pot done' : 'pot'} viewBox="0 0 120 104" fill="none" aria-hidden="true">
+    <svg className="pot" viewBox="0 0 120 104" fill="none" aria-hidden="true">
       <g className="steam">
         <path d="M44 32q-7-7 0-14t0-14" />
         <path d="M60 32q-7-7 0-14t0-14" />
@@ -43,9 +42,6 @@ export function PotArt({ done }: { done?: boolean }) {
       <path className="clay" d="M23 58h74v8q0 34-37 34T23 66z" />
     </svg>
   )
-}
-export function BasketArt() {
-  return <img className="basket-art" src="/assets/kitchen/basket.webp" alt="" />
 }
 export function Meta({ dish, lines }: { dish: RecipeSummary; lines?: Line[] }) {
   const must = !!lines && names(lines, 'must').length > 0

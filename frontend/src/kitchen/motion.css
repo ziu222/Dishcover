@@ -2,7 +2,7 @@
 .kitchen {
   --out: cubic-bezier(0.2, 0.8, 0.3, 1);
 
-  /* Nồi: đang tải và nấu xong */
+  /* Nồi khi đang tải */
   & .pot {
     width: 104px;
     overflow: visible;
@@ -34,18 +34,11 @@
     transform-origin: 28px 56px;
     animation: simmer 1.2s ease-in-out infinite;
   }
-  & .pot.done {
-    width: 168px;
-  }
-  & .pot.done .lid {
-    transform: translate(-5px, -4px) rotate(-16deg);
-    animation: open 0.55s var(--out) backwards;
-  }
   /* Tải nhanh thì không kịp hiện, tránh nhấp nháy. */
   & .loading {
     animation: appear 0.2s 0.25s backwards;
   }
-  & .finished > :not(.pot) {
+  & .finished > :not(img) {
     animation: rise 0.36s 0.18s var(--out) backwards;
   }
 
@@ -67,12 +60,6 @@
   }
   & .swap svg {
     transition: transform 0.28s var(--out);
-  }
-  & .title-actions {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    flex: none;
   }
 
   /* Số thứ cần mua trên menu */
@@ -253,11 +240,6 @@
 @keyframes simmer {
   50% {
     transform: rotate(-3deg);
-  }
-}
-@keyframes open {
-  from {
-    transform: none;
   }
 }
 @keyframes appear {
