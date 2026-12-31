@@ -524,3 +524,14 @@
     }
   }
 }
+/* Detailed catalog quantities and provenance share the existing kitchen typography. */
+.catalog-count, .recipe-timing { color: var(--muted, #6b6b60); font-size: .88rem; line-height: 1.7; }
+.serving-control { display: flex; align-items: center; gap: 12px; margin: 12px 0 18px; }
+.serving-control select { width: auto; min-width: 100px; padding: 8px 12px; border: 1px solid #d9d9ce; border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+.ingredient-amount { display: block; margin-top: 4px; color: var(--muted, #6b6b60); }
+.recipe-notes { margin-top: 28px; padding-top: 20px; border-top: 1px solid #deded3; font-size: .85rem; line-height: 1.8; overflow-wrap: anywhere; }
+.recipe-notes h2 { font-size: 1.15rem; }
+.recipe-notes a { text-decoration: underline; text-underline-offset: 3px; }
+.recipe-notes small { display: block; color: var(--muted, #6b6b60); }
+.recipe-notes details { margin-top: 12px; }
+.recipe-notes summary { cursor: pointer; }

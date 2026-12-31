@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   MagnifyingGlass,
@@ -11,6 +12,7 @@ import { useKitchen, useDish, useCatalog, useSuggestions } from './store'
 import { addToMeal, conflicts, day, household, keyOf, needs, slugs, status } from './model'
 import { DIET_NOTE, DIFFICULTY_VI } from '../lib/labels'
 import { Photo, Meta, Back, Notice } from './ui'
+import { RecipeNotes, ServingControl } from './RecipeNotes'
 
 export function Find() {
   const { url } = useKitchen()
@@ -39,6 +41,8 @@ export function Find() {
   return (
     <>
       <h1>Tìm món</h1>
+      {!catalog.loading && !catalog.error && <p className="catalog-count">{rows.length} món{query || level || tag ? ' phù hợp' : ' trong kho công thức'}</p>}
+      <a className="text-link" href="/downloads/100-mon-viet.xlsx" download>Tải Excel món Việt</a>
       <div className="filters">
         <label>
           <MagnifyingGlass />
@@ -107,6 +111,7 @@ export function Detail() {
   return <Recipe key={id} id={id} />
 }
 function Recipe({ id }: { id: string }) {
+  const [selectedServings, setSelectedServings] = useState<number | null>(null)
   const { book, patch, stock, pantry, url, prefs, preferences } = useKitchen()
   const safe = useSuggestions()
   const nav = useNavigate()
@@ -132,9 +137,12 @@ function Recipe({ id }: { id: string }) {
     nav(toMeal)
   }
   const picky = prefs.some((p) => p.type === 'ALLERGY' || p.type === 'DIET')
+  const people = selectedServings ?? r.servings ?? 4
+  const ratio = r.servings ? people / r.servings : 1
   const ingredients = (
     <section className="ingredients">
       <h2>Nguyên liệu</h2>
+      {!!r.servings && <ServingControl value={people} onChange={setSelectedServings} />}
       {pantry.error && (
         <button className="text-link" onClick={pantry.reload}>
           Tải lại tủ lạnh
@@ -144,7 +152,7 @@ function Recipe({ id }: { id: string }) {
         const level = status(i, stock)
         return (
           <div className="mini-line" key={j}>
-            <span>{i.name}</span>
+            <span>{i.name}{i.amount != null && <small className="ingredient-amount">{+(i.amount * ratio).toFixed(1)} {i.unit}</small>}</span>
             <small className={level === 'plenty' ? 'good' : 'need'}>
               {pantry.error || pantry.loading ? (
                 'Chưa rõ'
@@ -178,6 +186,9 @@ function Recipe({ id }: { id: string }) {
             dish={r}
             lines={pantry.error || pantry.loading ? undefined : needs([r], stock, 1)}
           />
+          {r.prepTimeMinutes != null && r.cookingTimeMinutes != null && (
+            <p className="recipe-timing">Chuẩn bị và chờ {r.prepTimeMinutes} phút, chế biến {r.cookingTimeMinutes} phút. Tổng thời gian dự kiến {r.cookTimeMinutes} phút.</p>
+          )}
           {!r.steps.length && <p className="warning">Công thức chưa có hướng dẫn nấu.</p>}
           <div className="mobile-only">{ingredients}</div>
           <h2>Cách nấu</h2>
@@ -187,8 +198,10 @@ function Recipe({ id }: { id: string }) {
                 {i + 1}. {s.title}
               </summary>
               <p>{s.content}</p>
+              <small>{s.durationMinutes} phút dự kiến</small>
             </details>
           ))}
+          <RecipeNotes dish={r} />
         </section>
         <aside className="paper recipe-info">
           <div className="desktop-only">{ingredients}</div>
