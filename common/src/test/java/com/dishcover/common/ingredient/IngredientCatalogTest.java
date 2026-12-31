@@ -96,6 +96,30 @@ class IngredientCatalogTest {
     }
 
     @Test
+    void dryGoodsDoNotExpireLikeFreshFood() {
+        // Đồ khô mà để hạn 1-2 ngày thì tủ lạnh báo "dùng sớm" sai ngay ngày hôm sau.
+        for (String name : List.of("khô bò", "mực khô", "men nở", "kỷ tử", "bột chiên xù", "bún gạo khô")) {
+            int days = catalog.lookup(name).orElseThrow().shelfLifeDays();
+            assertTrue(days >= 60, name + " chỉ để được " + days + " ngày");
+        }
+    }
+
+    @Test
+    void soyMilkIsNotDairy() {
+        assertGroups(Map.of("sữa đậu nành", Set.of("dau_nanh")));
+    }
+
+    @Test
+    void everydayWordsAreNotIngredients() {
+        // Bỏ dấu thì "chao" thành "chào"/"cháo", "lươn" thành "luôn": trợ lý sẽ hiểu nhầm câu chat thường.
+        for (String word : List.of("chào", "cháo", "luôn")) {
+            assertTrue(catalog.lookup(word).isEmpty(), word);
+        }
+        assertTrue(catalog.lookup("đậu hũ chao").isPresent());
+        assertTrue(catalog.lookup("lươn đồng").isPresent());
+    }
+
+    @Test
     void lookupUnknownReturnsEmpty() {
         assertTrue(catalog.lookup("nguyên liệu không tồn tại xyz").isEmpty());
     }
